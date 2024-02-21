@@ -13,5 +13,10 @@ namespace CSIMS.BusinessLogic.GlobalIDManager
         {
             get; set; 
         }
+
+        public int SupportTeacherID
+        {
+            get; set;
+        }
     }
 }
