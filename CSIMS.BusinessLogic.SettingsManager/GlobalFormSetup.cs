@@ -29,5 +29,14 @@ namespace CSIMS.BusinessLogic.SettingsManager
             form.Text = "Crystal: Student Information Management: " + FormText;
         }
 
+        // write a method will set the back color of all textboxes on a form to light gray
+        public void SetTextBoxBackColor(KryptonForm form)
+        {
+            foreach (Control c in form.Controls.OfType<TextBox>())
+            {
+                c.BackColor = Color.LightGray;
+            }
+        }
+
     }
 }

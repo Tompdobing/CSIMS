@@ -32,17 +32,53 @@
             this.cSIMSControlToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.studentCentreToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.searchForStudentF3ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.teacherAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.teacherManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.attendanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detentionTrackerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.detentionManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewCurrentDetentionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewDetenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cancelDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.upgradeDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.pauseDetentionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.examsAndGradingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.parentalCommunicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reporitngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.studentServicesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.uniformManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.textbookManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.schoolAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.admissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
             // 
             this.menuStrip1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.cSIMSControlToolStripMenuItem});
+            this.cSIMSControlToolStripMenuItem,
+            this.studentCentreToolStripMenuItem,
+            this.teacherAdministrationToolStripMenuItem,
+            this.attendanceToolStripMenuItem,
+            this.detentionTrackerToolStripMenuItem,
+            this.examsAndGradingToolStripMenuItem,
+            this.parentalCommunicationToolStripMenuItem,
+            this.reporitngToolStripMenuItem,
+            this.studentServicesToolStripMenuItem,
+            this.schoolAdministrationToolStripMenuItem,
+            this.cSIMSHQRESTRICTEDToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1087, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1464, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -68,18 +104,204 @@
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
+            // studentCentreToolStripMenuItem
+            // 
+            this.studentCentreToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.searchForStudentF3ToolStripMenuItem});
+            this.studentCentreToolStripMenuItem.Name = "studentCentreToolStripMenuItem";
+            this.studentCentreToolStripMenuItem.Size = new System.Drawing.Size(93, 20);
+            this.studentCentreToolStripMenuItem.Text = "Student Hubb";
+            // 
+            // searchForStudentF3ToolStripMenuItem
+            // 
+            this.searchForStudentF3ToolStripMenuItem.Name = "searchForStudentF3ToolStripMenuItem";
+            this.searchForStudentF3ToolStripMenuItem.Size = new System.Drawing.Size(194, 22);
+            this.searchForStudentF3ToolStripMenuItem.Text = "Search for Student - F3";
+            this.searchForStudentF3ToolStripMenuItem.Click += new System.EventHandler(this.searchForStudentF3ToolStripMenuItem_Click);
+            // 
+            // teacherAdministrationToolStripMenuItem
+            // 
+            this.teacherAdministrationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.teacherManagerToolStripMenuItem});
+            this.teacherAdministrationToolStripMenuItem.Name = "teacherAdministrationToolStripMenuItem";
+            this.teacherAdministrationToolStripMenuItem.Size = new System.Drawing.Size(141, 20);
+            this.teacherAdministrationToolStripMenuItem.Text = "Teacher Administration";
+            // 
+            // teacherManagerToolStripMenuItem
+            // 
+            this.teacherManagerToolStripMenuItem.Name = "teacherManagerToolStripMenuItem";
+            this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
+            this.teacherManagerToolStripMenuItem.Text = "Teacher Manager";
+            // 
+            // attendanceToolStripMenuItem
+            // 
+            this.attendanceToolStripMenuItem.Name = "attendanceToolStripMenuItem";
+            this.attendanceToolStripMenuItem.Size = new System.Drawing.Size(118, 20);
+            this.attendanceToolStripMenuItem.Text = "Attendance Centre";
+            // 
+            // detentionTrackerToolStripMenuItem
+            // 
+            this.detentionTrackerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.newDetentionToolStripMenuItem,
+            this.detentionManagerToolStripMenuItem});
+            this.detentionTrackerToolStripMenuItem.Name = "detentionTrackerToolStripMenuItem";
+            this.detentionTrackerToolStripMenuItem.Size = new System.Drawing.Size(111, 20);
+            this.detentionTrackerToolStripMenuItem.Text = "Detention Tracker";
+            // 
+            // newDetentionToolStripMenuItem
+            // 
+            this.newDetentionToolStripMenuItem.Name = "newDetentionToolStripMenuItem";
+            this.newDetentionToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.newDetentionToolStripMenuItem.Text = "New Detention";
+            // 
+            // detentionManagerToolStripMenuItem
+            // 
+            this.detentionManagerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.viewCurrentDetentionsToolStripMenuItem,
+            this.viewDetenToolStripMenuItem,
+            this.cancelDetentionToolStripMenuItem,
+            this.upgradeDetentionToolStripMenuItem,
+            this.pauseDetentionsToolStripMenuItem});
+            this.detentionManagerToolStripMenuItem.Name = "detentionManagerToolStripMenuItem";
+            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.detentionManagerToolStripMenuItem.Text = "Detention Manager";
+            // 
+            // viewCurrentDetentionsToolStripMenuItem
+            // 
+            this.viewCurrentDetentionsToolStripMenuItem.Name = "viewCurrentDetentionsToolStripMenuItem";
+            this.viewCurrentDetentionsToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
+            this.viewCurrentDetentionsToolStripMenuItem.Text = "View Current Detentions";
+            // 
+            // viewDetenToolStripMenuItem
+            // 
+            this.viewDetenToolStripMenuItem.Name = "viewDetenToolStripMenuItem";
+            this.viewDetenToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
+            this.viewDetenToolStripMenuItem.Text = "View Detention by Student";
+            // 
+            // cancelDetentionToolStripMenuItem
+            // 
+            this.cancelDetentionToolStripMenuItem.Name = "cancelDetentionToolStripMenuItem";
+            this.cancelDetentionToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
+            this.cancelDetentionToolStripMenuItem.Text = "Cancel Detention";
+            // 
+            // upgradeDetentionToolStripMenuItem
+            // 
+            this.upgradeDetentionToolStripMenuItem.Name = "upgradeDetentionToolStripMenuItem";
+            this.upgradeDetentionToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
+            this.upgradeDetentionToolStripMenuItem.Text = "Upgrade Detention";
+            // 
+            // pauseDetentionsToolStripMenuItem
+            // 
+            this.pauseDetentionsToolStripMenuItem.Name = "pauseDetentionsToolStripMenuItem";
+            this.pauseDetentionsToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
+            this.pauseDetentionsToolStripMenuItem.Text = "Pause Detentions";
+            // 
+            // examsAndGradingToolStripMenuItem
+            // 
+            this.examsAndGradingToolStripMenuItem.Name = "examsAndGradingToolStripMenuItem";
+            this.examsAndGradingToolStripMenuItem.Size = new System.Drawing.Size(121, 20);
+            this.examsAndGradingToolStripMenuItem.Text = "Exams and Grading";
+            // 
+            // parentalCommunicationToolStripMenuItem
+            // 
+            this.parentalCommunicationToolStripMenuItem.Name = "parentalCommunicationToolStripMenuItem";
+            this.parentalCommunicationToolStripMenuItem.Size = new System.Drawing.Size(152, 20);
+            this.parentalCommunicationToolStripMenuItem.Text = "Parental Communication";
+            // 
+            // reporitngToolStripMenuItem
+            // 
+            this.reporitngToolStripMenuItem.Name = "reporitngToolStripMenuItem";
+            this.reporitngToolStripMenuItem.Size = new System.Drawing.Size(71, 20);
+            this.reporitngToolStripMenuItem.Text = "Reporting";
+            this.reporitngToolStripMenuItem.Click += new System.EventHandler(this.reporitngToolStripMenuItem_Click);
+            // 
+            // studentServicesToolStripMenuItem
+            // 
+            this.studentServicesToolStripMenuItem.AutoToolTip = true;
+            this.studentServicesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.uniformManagerToolStripMenuItem,
+            this.textbookManagerToolStripMenuItem});
+            this.studentServicesToolStripMenuItem.Name = "studentServicesToolStripMenuItem";
+            this.studentServicesToolStripMenuItem.Size = new System.Drawing.Size(105, 20);
+            this.studentServicesToolStripMenuItem.Text = "Student Services";
+            this.studentServicesToolStripMenuItem.ToolTipText = "Used my Student Services for school uniform, books, medical etc";
+            this.studentServicesToolStripMenuItem.Click += new System.EventHandler(this.studentServicesToolStripMenuItem_Click);
+            // 
+            // uniformManagerToolStripMenuItem
+            // 
+            this.uniformManagerToolStripMenuItem.Name = "uniformManagerToolStripMenuItem";
+            this.uniformManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
+            this.uniformManagerToolStripMenuItem.Text = "Uniform Manager";
+            // 
+            // textbookManagerToolStripMenuItem
+            // 
+            this.textbookManagerToolStripMenuItem.Name = "textbookManagerToolStripMenuItem";
+            this.textbookManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
+            this.textbookManagerToolStripMenuItem.Text = "Textbook Manager";
+            // 
+            // schoolAdministrationToolStripMenuItem
+            // 
+            this.schoolAdministrationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.admissionsToolStripMenuItem});
+            this.schoolAdministrationToolStripMenuItem.Name = "schoolAdministrationToolStripMenuItem";
+            this.schoolAdministrationToolStripMenuItem.Size = new System.Drawing.Size(137, 20);
+            this.schoolAdministrationToolStripMenuItem.Text = "School Administration";
+            // 
+            // cSIMSHQRESTRICTEDToolStripMenuItem
+            // 
+            this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
+            this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
+            this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
+            // 
+            // statusStrip1
+            // 
+            this.statusStrip1.AutoSize = false;
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripStatusLabel1});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 568);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(1464, 22);
+            this.statusStrip1.TabIndex = 1;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabel1
+            // 
+            this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
+            this.toolStripStatusLabel1.Spring = true;
+            this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
+            // 
+            // admissionsToolStripMenuItem
+            // 
+            this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.newAdmissionToolStripMenuItem});
+            this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
+            this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.admissionsToolStripMenuItem.Text = "Admissions";
+            // 
+            // newAdmissionToolStripMenuItem
+            // 
+            this.newAdmissionToolStripMenuItem.Name = "newAdmissionToolStripMenuItem";
+            this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newAdmissionToolStripMenuItem.Text = "New Admission";
+            // 
             // WelcomeHubb
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1087, 590);
+            this.AutoScroll = true;
+            this.ClientSize = new System.Drawing.Size(1464, 590);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "WelcomeHubb";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.WelcomeHubb_KeyDown);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -91,6 +313,31 @@
         private System.Windows.Forms.ToolStripMenuItem cSIMSControlToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem studentCentreToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem teacherAdministrationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem attendanceToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem detentionTrackerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem examsAndGradingToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem parentalCommunicationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reporitngToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem studentServicesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newDetentionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem detentionManagerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewCurrentDetentionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem schoolAdministrationToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewDetenToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem teacherManagerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cancelDetentionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem upgradeDetentionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem pauseDetentionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem uniformManagerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem textbookManagerToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem cSIMSHQRESTRICTEDToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem searchForStudentF3ToolStripMenuItem;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
+        private System.Windows.Forms.ToolStripMenuItem admissionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newAdmissionToolStripMenuItem;
     }
 }
 

@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.Setting
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.GlobalIDManager", "CSIMS.BusinessLogic.GlobalIDManager\CSIMS.BusinessLogic.GlobalIDManager.csproj", "{6090DEB3-0D5A-42F1-AB59-3F18659AE5C0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.DataLayer", "CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.DataLayer.csproj", "{01388414-2D2C-4E46-B439-FB90C903DD8F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{6090DEB3-0D5A-42F1-AB59-3F18659AE5C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6090DEB3-0D5A-42F1-AB59-3F18659AE5C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6090DEB3-0D5A-42F1-AB59-3F18659AE5C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01388414-2D2C-4E46-B439-FB90C903DD8F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01388414-2D2C-4E46-B439-FB90C903DD8F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01388414-2D2C-4E46-B439-FB90C903DD8F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01388414-2D2C-4E46-B439-FB90C903DD8F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
