@@ -1,0 +1,59 @@
+﻿using Krypton.Toolkit;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CSIMS.BusinessLogic.DataLayer
+{
+    public class AdmissionsData
+    {
+        string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        public void SubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB, 
+                                            KryptonComboBox Device, KryptonTextBox Location, KryptonTextBox TelephoneNumber, KryptonCheckBox main,
+                                            KryptonTextBox AddrLine1, KryptonTextBox AddrLine2, KryptonTextBox County, KryptonTextBox postalCode)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+
+            try
+            {
+                sqlConnection.Open();
+                SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_ADHOC_STUDENT_ADMISSIONS_SP", sqlConnection)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                sqlCommand.Parameters.AddWithValue("@Forename", forename.Text);
+                sqlCommand.Parameters.AddWithValue("@Surname", surname.Text);
+                sqlCommand.Parameters.AddWithValue("@DOB", DOB.Value.ToShortDateString());
+                sqlCommand.Parameters.AddWithValue("@Gender", Gender.SelectedValue);
+                sqlCommand.Parameters.AddWithValue("@Device", Device.Text);
+                sqlCommand.Parameters.AddWithValue("@Location", Location.Text);
+                sqlCommand.Parameters.AddWithValue("@Telephone", TelephoneNumber.Text);
+                if (main.CheckState == System.Windows.Forms.CheckState.Checked)
+                {
+                    sqlCommand.Parameters.AddWithValue("@Main", 1);
+                }
+                else
+                {
+                    sqlCommand.Parameters.AddWithValue("@Main", 0);
+                }
+                sqlCommand.Parameters.AddWithValue("@AddressLine1", AddrLine1.Text);
+                sqlCommand.Parameters.AddWithValue("@AddressLine2", AddrLine2.Text);
+                sqlCommand.Parameters.AddWithValue("@County", County.Text);
+                sqlCommand.Parameters.AddWithValue("@PostalCode", postalCode.Text);
+                sqlCommand.Parameters.AddWithValue("@CreatedBy ", "CSIMS.HQ");
+                sqlCommand.ExecuteNonQuery();
+                KryptonMessageBox.Show("Student Admission has been submitted for review", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+        }
+    }
+}

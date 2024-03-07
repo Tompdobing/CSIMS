@@ -7,6 +7,7 @@ using System.Configuration;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
+using CSIMS.Admissions;
 namespace CSIMS
 {
     public partial class WelcomeHubb : KryptonForm
@@ -101,6 +102,12 @@ namespace CSIMS
         {
             ApplicationUtilities.UnderConstruction();
             
+        }
+
+        private void newAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            NewAdmission newAdmission = new NewAdmission();
+            newAdmission.ShowDialog();
         }
     }
 }

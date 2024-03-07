@@ -114,8 +114,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Developer.Utilities, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Developer.Utilities.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Developer.Utilities.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Dialogs, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.Dialogs.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Dialogs, Version=70.22.11.312, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Dialogs.70.22.11.312\lib\net481\Krypton.Toolkit.Suite.Extended.Dialogs.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Dock.Extender, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.Dock.Extender.dll</HintPath>
@@ -213,8 +213,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.TreeGridView, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.TreeGridView.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.TreeGridView.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Utilities, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.Utilities.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Utilities, Version=70.22.11.312, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Utilities.70.22.11.312\lib\net481\Krypton.Toolkit.Suite.Extended.Utilities.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.VirtualTreeColumnView, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.VirtualTreeColumnView.dll</HintPath>
@@ -244,6 +244,8 @@
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
     <Reference Include="ScintillaNET, Version=3.6.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\jacobslusser.ScintillaNET.3.6.3\lib\net40\ScintillaNET.dll</HintPath>
     </Reference>
@@ -279,6 +281,7 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
     <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\System.Security.AccessControl.dll</HintPath>
     </Reference>
@@ -308,6 +311,7 @@
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
     </Reference>
+    <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -316,6 +320,10 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
     <Reference Include="WinFormAnimation_DotNET, Version=2.0.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\WinFormAnimation_DotNET.dll</HintPath>
     </Reference>
@@ -324,6 +332,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admissions\NewAdmission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\NewAdmission.Designer.cs">
+      <DependentUpon>NewAdmission.cs</DependentUpon>
+    </Compile>
     <Compile Include="Hubb\MasterHubbs\WelcomeHubb.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -339,6 +353,9 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Admissions\NewAdmission.resx">
+      <DependentUpon>NewAdmission.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Hubb\MasterHubbs\WelcomeHubb.resx">
       <DependentUpon>WelcomeHubb.cs</DependentUpon>
     </EmbeddedResource>
@@ -372,6 +389,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.DataLayer.csproj">
+      <Project>{01388414-2D2C-4E46-B439-FB90C903DD8F}</Project>
+      <Name>CSIMS.BusinessLogic.DataLayer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\CSIMS.BusinessLogic.GlobalIDManager\CSIMS.BusinessLogic.GlobalIDManager.csproj">
       <Project>{6090deb3-0d5a-42f1-ab59-3f18659ae5c0}</Project>
       <Name>CSIMS.BusinessLogic.GlobalIDManager</Name>

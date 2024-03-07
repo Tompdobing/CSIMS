@@ -21,6 +21,9 @@ namespace CSIMS.BusinessLogic.SettingsManager
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
             myForm.PaletteMode = PaletteMode.Microsoft365Black;
+            //show scroll bars on form 
+            myForm.AutoScroll = true;
+            //myForm.ShowScrollbars = true;
             
         }
 

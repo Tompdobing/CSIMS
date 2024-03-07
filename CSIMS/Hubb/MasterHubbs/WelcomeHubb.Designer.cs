@@ -52,11 +52,11 @@
             this.uniformManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.textbookManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.schoolAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.admissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.admissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.newAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -94,13 +94,13 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -247,6 +247,21 @@
             this.schoolAdministrationToolStripMenuItem.Size = new System.Drawing.Size(137, 20);
             this.schoolAdministrationToolStripMenuItem.Text = "School Administration";
             // 
+            // admissionsToolStripMenuItem
+            // 
+            this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.newAdmissionToolStripMenuItem});
+            this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
+            this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.admissionsToolStripMenuItem.Text = "Admissions";
+            // 
+            // newAdmissionToolStripMenuItem
+            // 
+            this.newAdmissionToolStripMenuItem.Name = "newAdmissionToolStripMenuItem";
+            this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newAdmissionToolStripMenuItem.Text = "New Admission";
+            this.newAdmissionToolStripMenuItem.Click += new System.EventHandler(this.newAdmissionToolStripMenuItem_Click);
+            // 
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
@@ -270,20 +285,6 @@
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
-            // 
-            // admissionsToolStripMenuItem
-            // 
-            this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.newAdmissionToolStripMenuItem});
-            this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
-            this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.admissionsToolStripMenuItem.Text = "Admissions";
-            // 
-            // newAdmissionToolStripMenuItem
-            // 
-            this.newAdmissionToolStripMenuItem.Name = "newAdmissionToolStripMenuItem";
-            this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.newAdmissionToolStripMenuItem.Text = "New Admission";
             // 
             // WelcomeHubb
             // 
