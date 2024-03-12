@@ -28,8 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NewAdmission));
             this.basicdetailsgpbx = new System.Windows.Forms.GroupBox();
+            this.admisResetcontrols = new Krypton.Toolkit.KryptonButton();
+            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             this.agelbl = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.admidob = new Krypton.Toolkit.KryptonDateTimePicker();
@@ -42,33 +45,39 @@
             this.StudentAdmissionTextlbl = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.admisdevicecmb = new Krypton.Toolkit.KryptonComboBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.admislocationtxt = new Krypton.Toolkit.KryptonTextBox();
+            this.label9 = new System.Windows.Forms.Label();
+            this.kryptonCheckBox1 = new Krypton.Toolkit.KryptonCheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.admisTelephonetxt = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonCheckBox1 = new Krypton.Toolkit.KryptonCheckBox();
-            this.label9 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.admislocationtxt = new Krypton.Toolkit.KryptonTextBox();
+            this.admisdevicecmb = new Krypton.Toolkit.KryptonComboBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.admisLableremaining = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
+            this.admisnotes = new Krypton.Toolkit.KryptonTextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.admispostaltxt = new Krypton.Toolkit.KryptonTextBox();
+            this.admisaddrl1 = new Krypton.Toolkit.KryptonTextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.admiscountytxt = new Krypton.Toolkit.KryptonTextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.admisaddrl2 = new Krypton.Toolkit.KryptonTextBox();
-            this.admisaddrl1 = new Krypton.Toolkit.KryptonTextBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.admispostaltxt = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
+            this.admissionsErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.basicdetailsgpbx.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admisgendercmb)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admisdevicecmb)).BeginInit();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admissionsErrorProvider)).BeginInit();
             this.SuspendLayout();
             // 
             // basicdetailsgpbx
             // 
+            this.basicdetailsgpbx.Controls.Add(this.admisResetcontrols);
+            this.basicdetailsgpbx.Controls.Add(this.kryptonButton1);
             this.basicdetailsgpbx.Controls.Add(this.agelbl);
             this.basicdetailsgpbx.Controls.Add(this.label5);
             this.basicdetailsgpbx.Controls.Add(this.admidob);
@@ -86,10 +95,30 @@
             this.basicdetailsgpbx.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.basicdetailsgpbx.Name = "basicdetailsgpbx";
             this.basicdetailsgpbx.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.basicdetailsgpbx.Size = new System.Drawing.Size(1040, 209);
+            this.basicdetailsgpbx.Size = new System.Drawing.Size(1091, 209);
             this.basicdetailsgpbx.TabIndex = 0;
             this.basicdetailsgpbx.TabStop = false;
             this.basicdetailsgpbx.Text = "New Admissions - Basic Details";
+            // 
+            // admisResetcontrols
+            // 
+            this.admisResetcontrols.Location = new System.Drawing.Point(133, 22);
+            this.admisResetcontrols.Name = "admisResetcontrols";
+            this.admisResetcontrols.Size = new System.Drawing.Size(116, 25);
+            this.admisResetcontrols.TabIndex = 19;
+            this.admisResetcontrols.Values.Text = "&Reset";
+            this.admisResetcontrols.Click += new System.EventHandler(this.kryptonButton2_Click);
+            // 
+            // kryptonButton1
+            // 
+            this.kryptonButton1.Location = new System.Drawing.Point(12, 22);
+            this.kryptonButton1.Name = "kryptonButton1";
+            this.kryptonButton1.Size = new System.Drawing.Size(115, 25);
+            this.kryptonButton1.TabIndex = 18;
+            this.kryptonButton1.UseAsUACElevationButton = true;
+            this.kryptonButton1.Values.Image = ((System.Drawing.Image)(resources.GetObject("kryptonButton1.Values.Image")));
+            this.kryptonButton1.Values.Text = "Submit";
+            this.kryptonButton1.Click += new System.EventHandler(this.kryptonButton1_Click);
             // 
             // agelbl
             // 
@@ -121,7 +150,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admidob.StateCommon.Border.Width = 3;
-            this.admidob.TabIndex = 8;
+            this.admidob.TabIndex = 4;
             this.admidob.ValueChanged += new System.EventHandler(this.admidob_ValueChanged);
             // 
             // label4
@@ -148,7 +177,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admisgendercmb.StateCommon.ComboBox.Border.Width = 3;
             this.admisgendercmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.admisgendercmb.TabIndex = 6;
+            this.admisgendercmb.TabIndex = 3;
             // 
             // label3
             // 
@@ -157,7 +186,7 @@
             this.label3.Location = new System.Drawing.Point(512, 108);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(48, 11);
+            this.label3.Size = new System.Drawing.Size(72, 17);
             this.label3.TabIndex = 5;
             this.label3.Text = "Forename";
             // 
@@ -171,7 +200,8 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admisfornametxt.StateCommon.Border.Width = 3;
-            this.admisfornametxt.TabIndex = 4;
+            this.admisfornametxt.TabIndex = 2;
+            this.admisfornametxt.Enter += new System.EventHandler(this.admisfornametxt_Enter);
             // 
             // label2
             // 
@@ -194,7 +224,9 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.surnametxt.StateCommon.Border.Width = 3;
-            this.surnametxt.TabIndex = 2;
+            this.surnametxt.TabIndex = 1;
+            this.surnametxt.Tag = "";
+            this.surnametxt.Enter += new System.EventHandler(this.surnametxt_Enter);
             // 
             // StudentAdmissionTextlbl
             // 
@@ -231,60 +263,29 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(0, 215);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1040, 139);
+            this.groupBox1.Size = new System.Drawing.Size(1091, 139);
             this.groupBox1.TabIndex = 1;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "New Admissions - Contact Details";
             // 
-            // admisdevicecmb
+            // label9
             // 
-            this.admisdevicecmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.admisdevicecmb.DropDownWidth = 282;
-            this.admisdevicecmb.IntegralHeight = false;
-            this.admisdevicecmb.Location = new System.Drawing.Point(160, 38);
-            this.admisdevicecmb.Name = "admisdevicecmb";
-            this.admisdevicecmb.Size = new System.Drawing.Size(286, 25);
-            this.admisdevicecmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.admisdevicecmb.StateCommon.ComboBox.Border.Width = 3;
-            this.admisdevicecmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.admisdevicecmb.TabIndex = 11;
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(512, 94);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(90, 17);
+            this.label9.TabIndex = 16;
+            this.label9.Text = "Main Contact";
             // 
-            // label6
+            // kryptonCheckBox1
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(8, 38);
-            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(51, 17);
-            this.label6.TabIndex = 11;
-            this.label6.Text = "Device";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(512, 38);
-            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(62, 17);
-            this.label7.TabIndex = 12;
-            this.label7.Text = "Location";
-            // 
-            // admislocationtxt
-            // 
-            this.admislocationtxt.Location = new System.Drawing.Point(664, 38);
-            this.admislocationtxt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.admislocationtxt.Name = "admislocationtxt";
-            this.admislocationtxt.Size = new System.Drawing.Size(286, 27);
-            this.admislocationtxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.admislocationtxt.StateCommon.Border.Width = 3;
-            this.admislocationtxt.TabIndex = 11;
-            this.admislocationtxt.MouseHover += new System.EventHandler(this.kryptonTextBox2_MouseHover);
+            this.kryptonCheckBox1.Location = new System.Drawing.Point(664, 91);
+            this.kryptonCheckBox1.Name = "kryptonCheckBox1";
+            this.kryptonCheckBox1.Size = new System.Drawing.Size(19, 13);
+            this.kryptonCheckBox1.TabIndex = 8;
+            this.kryptonCheckBox1.Values.Text = "";
             // 
             // label8
             // 
@@ -307,30 +308,63 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admisTelephonetxt.StateCommon.Border.Width = 3;
-            this.admisTelephonetxt.TabIndex = 13;
+            this.admisTelephonetxt.TabIndex = 7;
             // 
-            // kryptonCheckBox1
+            // label7
             // 
-            this.kryptonCheckBox1.Location = new System.Drawing.Point(664, 91);
-            this.kryptonCheckBox1.Name = "kryptonCheckBox1";
-            this.kryptonCheckBox1.Size = new System.Drawing.Size(19, 13);
-            this.kryptonCheckBox1.TabIndex = 15;
-            this.kryptonCheckBox1.Values.Text = "";
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(512, 38);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(62, 17);
+            this.label7.TabIndex = 12;
+            this.label7.Text = "Location";
             // 
-            // label9
+            // label6
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.Location = new System.Drawing.Point(512, 94);
-            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(90, 17);
-            this.label9.TabIndex = 16;
-            this.label9.Text = "Main Contact";
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(8, 38);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(51, 17);
+            this.label6.TabIndex = 11;
+            this.label6.Text = "Device";
+            // 
+            // admislocationtxt
+            // 
+            this.admislocationtxt.Location = new System.Drawing.Point(664, 38);
+            this.admislocationtxt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.admislocationtxt.Name = "admislocationtxt";
+            this.admislocationtxt.Size = new System.Drawing.Size(286, 27);
+            this.admislocationtxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.admislocationtxt.StateCommon.Border.Width = 3;
+            this.admislocationtxt.TabIndex = 6;
+            this.admislocationtxt.MouseHover += new System.EventHandler(this.kryptonTextBox2_MouseHover);
+            // 
+            // admisdevicecmb
+            // 
+            this.admisdevicecmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.admisdevicecmb.DropDownWidth = 282;
+            this.admisdevicecmb.IntegralHeight = false;
+            this.admisdevicecmb.Location = new System.Drawing.Point(160, 38);
+            this.admisdevicecmb.Name = "admisdevicecmb";
+            this.admisdevicecmb.Size = new System.Drawing.Size(286, 25);
+            this.admisdevicecmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.admisdevicecmb.StateCommon.ComboBox.Border.Width = 3;
+            this.admisdevicecmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.admisdevicecmb.TabIndex = 5;
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.kryptonButton1);
+            this.groupBox2.Controls.Add(this.admisLableremaining);
+            this.groupBox2.Controls.Add(this.label14);
+            this.groupBox2.Controls.Add(this.admisnotes);
             this.groupBox2.Controls.Add(this.label10);
             this.groupBox2.Controls.Add(this.admispostaltxt);
             this.groupBox2.Controls.Add(this.admisaddrl1);
@@ -342,10 +376,77 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(0, 360);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1040, 179);
+            this.groupBox2.Size = new System.Drawing.Size(1091, 278);
             this.groupBox2.TabIndex = 17;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "New Admissions - Address Details";
+            // 
+            // admisLableremaining
+            // 
+            this.admisLableremaining.AutoSize = true;
+            this.admisLableremaining.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.admisLableremaining.Location = new System.Drawing.Point(4, 179);
+            this.admisLableremaining.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.admisLableremaining.Name = "admisLableremaining";
+            this.admisLableremaining.Size = new System.Drawing.Size(105, 17);
+            this.admisLableremaining.TabIndex = 20;
+            this.admisLableremaining.Text = "CharRemaining";
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Location = new System.Drawing.Point(9, 140);
+            this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(113, 17);
+            this.label14.TabIndex = 19;
+            this.label14.Text = "Admission Notes";
+            // 
+            // admisnotes
+            // 
+            this.admisnotes.Location = new System.Drawing.Point(160, 140);
+            this.admisnotes.Multiline = true;
+            this.admisnotes.Name = "admisnotes";
+            this.admisnotes.Size = new System.Drawing.Size(790, 113);
+            this.admisnotes.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.admisnotes.TabIndex = 18;
+            this.admisnotes.TextChanged += new System.EventHandler(this.admisnotes_TextChanged);
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Location = new System.Drawing.Point(512, 94);
+            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(84, 17);
+            this.label10.TabIndex = 17;
+            this.label10.Text = "Postal Code";
+            // 
+            // admispostaltxt
+            // 
+            this.admispostaltxt.Location = new System.Drawing.Point(664, 94);
+            this.admispostaltxt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.admispostaltxt.Name = "admispostaltxt";
+            this.admispostaltxt.Size = new System.Drawing.Size(286, 27);
+            this.admispostaltxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.admispostaltxt.StateCommon.Border.Width = 3;
+            this.admispostaltxt.TabIndex = 12;
+            // 
+            // admisaddrl1
+            // 
+            this.admisaddrl1.Location = new System.Drawing.Point(160, 38);
+            this.admisaddrl1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
+            this.admisaddrl1.Name = "admisaddrl1";
+            this.admisaddrl1.Size = new System.Drawing.Size(286, 27);
+            this.admisaddrl1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.admisaddrl1.StateCommon.Border.Width = 3;
+            this.admisaddrl1.TabIndex = 9;
             // 
             // label11
             // 
@@ -368,7 +469,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admiscountytxt.StateCommon.Border.Width = 3;
-            this.admiscountytxt.TabIndex = 13;
+            this.admiscountytxt.TabIndex = 11;
             // 
             // label12
             // 
@@ -402,60 +503,19 @@
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admisaddrl2.StateCommon.Border.Width = 3;
-            this.admisaddrl2.TabIndex = 11;
+            this.admisaddrl2.TabIndex = 10;
             // 
-            // admisaddrl1
+            // admissionsErrorProvider
             // 
-            this.admisaddrl1.Location = new System.Drawing.Point(160, 38);
-            this.admisaddrl1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.admisaddrl1.Name = "admisaddrl1";
-            this.admisaddrl1.Size = new System.Drawing.Size(286, 27);
-            this.admisaddrl1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.admisaddrl1.StateCommon.Border.Width = 3;
-            this.admisaddrl1.TabIndex = 15;
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(512, 94);
-            this.label10.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(84, 17);
-            this.label10.TabIndex = 17;
-            this.label10.Text = "Postal Code";
-            // 
-            // admispostaltxt
-            // 
-            this.admispostaltxt.Location = new System.Drawing.Point(664, 94);
-            this.admispostaltxt.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
-            this.admispostaltxt.Name = "admispostaltxt";
-            this.admispostaltxt.Size = new System.Drawing.Size(286, 27);
-            this.admispostaltxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.admispostaltxt.StateCommon.Border.Width = 3;
-            this.admispostaltxt.TabIndex = 16;
-            // 
-            // kryptonButton1
-            // 
-            this.kryptonButton1.Location = new System.Drawing.Point(772, 138);
-            this.kryptonButton1.Name = "kryptonButton1";
-            this.kryptonButton1.Size = new System.Drawing.Size(115, 25);
-            this.kryptonButton1.TabIndex = 18;
-            this.kryptonButton1.UseAsUACElevationButton = true;
-            this.kryptonButton1.Values.Image = ((System.Drawing.Image)(resources.GetObject("kryptonButton1.Values.Image")));
-            this.kryptonButton1.Values.Text = "Submit";
-            this.kryptonButton1.Click += new System.EventHandler(this.kryptonButton1_Click);
+            this.admissionsErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.AlwaysBlink;
+            this.admissionsErrorProvider.ContainerControl = this;
             // 
             // NewAdmission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1040, 551);
+            this.ClientSize = new System.Drawing.Size(1091, 650);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.basicdetailsgpbx);
@@ -472,6 +532,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.admisdevicecmb)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admissionsErrorProvider)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -509,5 +570,10 @@
         private Krypton.Toolkit.KryptonButton kryptonButton1;
         private System.Windows.Forms.Label label10;
         private Krypton.Toolkit.KryptonTextBox admispostaltxt;
+        private System.Windows.Forms.ErrorProvider admissionsErrorProvider;
+        private System.Windows.Forms.Label label14;
+        private Krypton.Toolkit.KryptonTextBox admisnotes;
+        private Krypton.Toolkit.KryptonButton admisResetcontrols;
+        private System.Windows.Forms.Label admisLableremaining;
     }
 }

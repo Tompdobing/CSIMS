@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AdmissionsData.cs" />
+    <Compile Include="AdmissionsValidations.cs" />
     <Compile Include="StudentData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

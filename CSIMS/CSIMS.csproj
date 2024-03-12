@@ -428,5 +428,8 @@
   <ItemGroup>
     <None Include="Resources\StartSearch.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetIcon.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
