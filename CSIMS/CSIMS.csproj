@@ -440,5 +440,11 @@
   <ItemGroup>
     <None Include="Resources\ResetIcon.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetIcon1.ico" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

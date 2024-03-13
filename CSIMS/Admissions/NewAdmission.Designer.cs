@@ -344,7 +344,7 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admislocationtxt.StateCommon.Border.Width = 3;
             this.admislocationtxt.TabIndex = 6;
-            this.admislocationtxt.MouseHover += new System.EventHandler(this.kryptonTextBox2_MouseHover);
+//            this.admislocationtxt.MouseHover += new System.EventHandler(this.kryptonTextBox2_MouseHover);
             // 
             // admisdevicecmb
             // 
@@ -397,7 +397,7 @@
             // 
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label14.Location = new System.Drawing.Point(9, 140);
+            this.label14.Location = new System.Drawing.Point(4, 140);
             this.label14.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(113, 17);
@@ -516,7 +516,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1091, 650);
+            this.ClientSize = new System.Drawing.Size(1091, 641);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.basicdetailsgpbx);

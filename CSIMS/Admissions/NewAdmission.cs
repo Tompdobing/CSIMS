@@ -78,10 +78,6 @@ namespace CSIMS.Admissions
             ageLabel.Text = $"{years} Years {months} Months";
         }
 
-        private void kryptonTextBox2_MouseHover(object sender, EventArgs e)
-        {
-
-        }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
