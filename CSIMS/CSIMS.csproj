@@ -338,6 +338,12 @@
     <Compile Include="Admissions\NewAdmission.Designer.cs">
       <DependentUpon>NewAdmission.cs</DependentUpon>
     </Compile>
+    <Compile Include="Admissions\ViewAdmissions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\ViewAdmissions.Designer.cs">
+      <DependentUpon>ViewAdmissions.cs</DependentUpon>
+    </Compile>
     <Compile Include="Hubb\MasterHubbs\WelcomeHubb.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -355,6 +361,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Admissions\NewAdmission.resx">
       <DependentUpon>NewAdmission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admissions\ViewAdmissions.resx">
+      <DependentUpon>ViewAdmissions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Hubb\MasterHubbs\WelcomeHubb.resx">
       <DependentUpon>WelcomeHubb.cs</DependentUpon>
@@ -430,6 +439,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ResetIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetIcon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ResetIcon1.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

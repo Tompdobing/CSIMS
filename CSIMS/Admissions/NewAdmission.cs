@@ -78,10 +78,6 @@ namespace CSIMS.Admissions
             ageLabel.Text = $"{years} Years {months} Months";
         }
 
-        private void kryptonTextBox2_MouseHover(object sender, EventArgs e)
-        {
-
-        }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
@@ -193,6 +189,11 @@ namespace CSIMS.Admissions
         {
             int RemainingCharacters = 500 - admisnotes.Text.Length;
             admisLableremaining.Text = "Remaining Characters: \n" + RemainingCharacters.ToString();
+        }
+
+        private void basicdetailsgpbx_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

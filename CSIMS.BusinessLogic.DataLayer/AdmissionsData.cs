@@ -1,12 +1,10 @@
 ﻿using Krypton.Toolkit;
+using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
 using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -15,7 +13,7 @@ namespace CSIMS.BusinessLogic.DataLayer
     /// </summary>
     public class AdmissionsData
     {
-        string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
 
         /// <summary>
         /// Submits a new student admission to the database.
@@ -32,80 +30,114 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// <param name="AddrLine2">The second line of the student's address.</param>
         /// <param name="County">The county of the student's address.</param>
         /// <param name="postalCode">The postal code of the student's address.</param>
-        public void SubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB, 
-                                            KryptonComboBox Device, KryptonTextBox Location, KryptonTextBox TelephoneNumber, KryptonCheckBox main,
-                                            KryptonTextBox AddrLine1, KryptonTextBox AddrLine2, KryptonTextBox County, KryptonTextBox postalCode,
-                                            KryptonTextBox AdmissionsNotes)
+        public void SubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB,
+                                    KryptonComboBox Device, KryptonTextBox Location, KryptonTextBox TelephoneNumber, KryptonCheckBox main,
+                                    KryptonTextBox AddrLine1, KryptonTextBox AddrLine2, KryptonTextBox County, KryptonTextBox postalCode,
+                                    KryptonTextBox AdmissionsNotes)
         {
-            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    sqlConnection.Open();
+
+                    using (SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_ADHOC_STUDENT_ADMISSIONS_SP", sqlConnection))
+                    {
+                        sqlCommand.CommandType = CommandType.StoredProcedure;
+                        sqlCommand.Parameters.AddWithValue("@Forename", forename.Text);
+                        sqlCommand.Parameters.AddWithValue("@Surname", surname.Text);
+                        sqlCommand.Parameters.AddWithValue("@DOB", DOB.Value);
+                        sqlCommand.Parameters.AddWithValue("@Gender", Gender.SelectedItem);
+                        sqlCommand.Parameters.AddWithValue("@Device", Device.Text);
+                        sqlCommand.Parameters.AddWithValue("@Location", Location.Text);
+                        sqlCommand.Parameters.AddWithValue("@Telephone", TelephoneNumber.Text);
+                        sqlCommand.Parameters.AddWithValue("@Main", main.CheckState == CheckState.Checked ? 1 : 0);
+                        sqlCommand.Parameters.AddWithValue("@AddressLine1", AddrLine1.Text);
+                        sqlCommand.Parameters.AddWithValue("@AddressLine2", AddrLine2.Text);
+                        sqlCommand.Parameters.AddWithValue("@County", County.Text);
+                        sqlCommand.Parameters.AddWithValue("@PostalCode", postalCode.Text);
+                        sqlCommand.Parameters.AddWithValue("@CreatedBy ", "CSIMS.HQ");
+                        sqlCommand.Parameters.AddWithValue("@Notes", AdmissionsNotes.Text);
+
+                        var sqlParameter = new SqlParameter("@AdmissionNumber", SqlDbType.NVarChar, 50)
+                        {
+                            Direction = ParameterDirection.Output
+                        };
+
+                        sqlCommand.Parameters.Add(sqlParameter);
+                        sqlCommand.ExecuteNonQuery();
+                        var AdmissionNumber = (string)sqlParameter.Value;
+                        KryptonMessageBox.Show($"Student Admission has been submitted for review \n\n Admission Number: {AdmissionNumber}", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
+                    }
+                }
+
+                catch (SqlException SQLException)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    return;
+                }
+                finally
+                {
+                    sqlConnection.Close();
+                }
+            }
+
+            // reset control back to blank
+            forename.Text = "";
+            surname.Text = "";
+            DOB.Value = DateTime.Now;
+            Gender.SelectedIndex = -1;
+            Device.SelectedIndex = -1;
+            Location.Text = "";
+            TelephoneNumber.Text = "";
+            main.CheckState = CheckState.Unchecked;
+            AddrLine1.Text = "";
+            AddrLine2.Text = "";
+            County.Text = "";
+            postalCode.Text = "";
+            AdmissionsNotes.Text = "";
+        }
+
+        public void GetAllStudentAdmissions(KryptonAdvancedDataGridView dataGridView)
+        {
+            var sqlConnection = new SqlConnection(connectionString);
 
             try
             {
                 sqlConnection.Open();
-                SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_ADHOC_STUDENT_ADMISSIONS_SP", sqlConnection)
+
+                var sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSIONS_SP", sqlConnection)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
                 };
-                sqlCommand.Parameters.AddWithValue("@Forename", forename.Text);
-                sqlCommand.Parameters.AddWithValue("@Surname", surname.Text);
-                sqlCommand.Parameters.AddWithValue("@DOB", DOB.Value);
-                sqlCommand.Parameters.AddWithValue("@Gender", Gender.SelectedItem);
-                sqlCommand.Parameters.AddWithValue("@Device", Device.Text);
-                sqlCommand.Parameters.AddWithValue("@Location", Location.Text);
-                sqlCommand.Parameters.AddWithValue("@Telephone", TelephoneNumber.Text);
-                if (main.CheckState == System.Windows.Forms.CheckState.Checked)
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
                 {
-                    sqlCommand.Parameters.AddWithValue("@Main", 1);
+                    var customers = new DataTable();
+                    adapter.Fill(customers);
+                    dataGridView.DataSource = customers;
                 }
-                else
-                {
-                    sqlCommand.Parameters.AddWithValue("@Main", 0);
-                }
-                sqlCommand.Parameters.AddWithValue("@AddressLine1", AddrLine1.Text);
-                sqlCommand.Parameters.AddWithValue("@AddressLine2", AddrLine2.Text);
-                sqlCommand.Parameters.AddWithValue("@County", County.Text);
-                sqlCommand.Parameters.AddWithValue("@PostalCode", postalCode.Text);
-                sqlCommand.Parameters.AddWithValue("@CreatedBy ", "CSIMS.HQ");
-                sqlCommand.Parameters.AddWithValue("@Notes", AdmissionsNotes.Text);
-                SqlParameter sqlParameter = new SqlParameter("@AdmissionNumber", SqlDbType.NVarChar, 50);
-                sqlParameter.Direction = ParameterDirection.Output;
-                sqlCommand.Parameters.Add(sqlParameter);
-                sqlCommand.ExecuteReader();
-                string AdmissionNumber = (string)sqlParameter.Value;
-                //string admissionNumber = sqlCommand.Parameters["@AdmissionNumber"].Value.ToString();
-                KryptonMessageBox.Show("Student Admission has been submitted for review \n\n Admission Number:" + AdmissionNumber, "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
-                //reset control back to blank
+
+                dataGridView.ReadOnly = true;
+                dataGridView.AllowUserToAddRows = false;
+
+                foreach (DataGridViewColumn column in dataGridView.Columns)
+                    column.SortMode = DataGridViewColumnSortMode.NotSortable;
                 
-                forename.Text = "";
-                surname.Text = "";
-                DOB.Value = DateTime.Now;
-                Gender.SelectedIndex = -1;
-                Device.SelectedIndex = -1;
-                Location.Text = "";
-                TelephoneNumber.Text = "";
-                main.CheckState = System.Windows.Forms.CheckState.Unchecked;
-                AddrLine1.Text = "";
-                AddrLine2.Text = "";
-                County.Text = "";
-                postalCode.Text = "";
-                AdmissionsNotes.Text = "";
 
+                dataGridView.AllowUserToOrderColumns = false;
+                dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             }
-            catch (SqlException SQLException)
+            catch (Exception)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
+                //
+                throw;
             }
-            catch(Exception ex)
-            {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
-            }
-            finally
-            {
-                sqlConnection.Close();
-            }
-
         }
     }
 }
