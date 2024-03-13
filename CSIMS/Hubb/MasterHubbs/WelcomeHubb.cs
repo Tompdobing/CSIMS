@@ -1,41 +1,49 @@
-﻿using Krypton.Toolkit;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using CSIMS.BusinessLogic.GlobalIDManager;
 using CSIMS.BusinessLogic.SettingsManager;
-using CSIMS.Properties;
-using System.Resources;
+using CSIMS.StudentManager;
+using Krypton.Toolkit;
+using System;
+using System.Configuration;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
+using CSIMS.Admissions;
 namespace CSIMS
 {
     public partial class WelcomeHubb : KryptonForm
     {
+
         #region Declarations
-        private static GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
-        private static localFormSetup localFormSetup = new localFormSetup();
+        private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
+        private static readonly localFormSetup localFormSetup = new localFormSetup();
+        private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
+        ExceptionCapture ExceptionCapture = new ExceptionCapture();
         #endregion
+
         public WelcomeHubb()
         {
             InitializeComponent();
             FormSetup();
-            
+            KeyPreview = true;
+            KeyDown += WelcomeHubb_KeyDown;
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            
         }
 
         private void FormSetup()
         {
             GlobalFormSetup.StaticFormSettings(this);
-            GlobalFormSetup.DynamicFormSettings(this, "Welcome Hubb");
+            GlobalFormSetup.DynamicFormSettings(this, "Welcome Hubb : Classification: Restricted");
             localFormSetup.SetFormIcon(this);
+            string server;
+            string database;
+            FormManagerLoad(out server, out database);
+            teacherIDManager.Username = "IT Development";
+            toolStripStatusLabel1.Text = "Server:" + server + " Database:" + database + " Username:" + teacherIDManager.Username;
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -43,14 +51,63 @@ namespace CSIMS
             string message = "Are you sure you wish to exit? Any open work will not be saved!";
             string caption = "Are you sure?";
             DialogResult result;
-
+            
             result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Question, KryptonMessageBoxDefaultButton.Button3);
             if (result == DialogResult.Yes)
             {
 
                 Application.Exit();
             }
+
+        }
+
+        private void studentServicesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void WelcomeHubb_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.F3)
+            {
+                //StudentSearch studentSearch = new StudentSearch();
+                //studentSearch.ShowDialog();
+            }
+        }
+
+        private void FormManagerLoad(out string server, out string database)
+        {
+            string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+            System.Data.SqlClient.SqlConnectionStringBuilder builder = new System.Data.SqlClient.SqlConnectionStringBuilder();
+            builder.ConnectionString = connectionString;
+           
+             server = builder.DataSource.ToString(); // Server name
+             database = builder.InitialCatalog.ToString(); // Database name
+
+
+        }
+
+        private void reporitngToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void searchForStudentF3ToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            StudentSearch studentSearch = new StudentSearch();
+            studentSearch.ShowDialog();
+        }
+
+        private void kryptonButton1_Click(object sender, EventArgs e)
+        {
+            ApplicationUtilities.UnderConstruction();
             
+        }
+
+        private void newAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            NewAdmission newAdmission = new NewAdmission();
+            newAdmission.ShowDialog();
         }
     }
 }

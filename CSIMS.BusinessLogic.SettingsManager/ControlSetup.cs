@@ -1,0 +1,146 @@
+﻿using Krypton.Toolkit;
+using System
+    ;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+
+namespace CSIMS.BusinessLogic.SettingsManager
+{
+    public class ControlSetup
+    {
+
+        private string SQLConnectionString = ConfigurationManager.AppSettings["SQLConnection"];
+        string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        
+        
+        public void PopulateFormNames(Krypton.Toolkit.KryptonComboBox FormName)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+               scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_FORMS_T", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                while (sqlDataReader.Read())
+                {
+                    FormName.Items.Add(sqlDataReader[0].ToString());
+
+                }
+                FormName.Items.Add("");
+                FormName.Sorted = true;
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the value of a specific control from the database.
+        /// </summary>
+        /// <param name="controlName">The name of the control.</param>
+        /// <returns>The value of the control, or null if the control does not exist.</returns>
+        public string getControlValue(string controlName)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            string result = null;
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_CONTROL_VALUES_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                sqlCommand.Parameters.AddWithValue("@ControlName", controlName);
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                while (sqlDataReader.Read())
+                {
+                    result = sqlDataReader[0].ToString();
+                }
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            finally
+            {
+                //close the connection 
+            }
+            return result;
+        }
+
+        public void PopulateGenderCombobox(Krypton.Toolkit.KryptonComboBox GenderCombo)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_GENDERS_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                GenderCombo.Items.Add("");
+                while (sqlDataReader.Read())
+                {
+                    GenderCombo.Items.Add(sqlDataReader[0].ToString());
+
+                }
+               
+                GenderCombo.Sorted = true;
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+
+        public void PopulateDeviceType(KryptonComboBox DeviceTypeCombo)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_DEVICE_TYPE_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                DeviceTypeCombo.Items.Add("");
+                while (sqlDataReader.Read())
+                {
+                    DeviceTypeCombo.Items.Add(sqlDataReader[0].ToString());
+
+                }
+                DeviceTypeCombo.Sorted = true;
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+    }
+}
