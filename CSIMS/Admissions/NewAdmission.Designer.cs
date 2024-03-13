@@ -99,6 +99,7 @@
             this.basicdetailsgpbx.TabIndex = 0;
             this.basicdetailsgpbx.TabStop = false;
             this.basicdetailsgpbx.Text = "New Admissions - Basic Details";
+            this.basicdetailsgpbx.Enter += new System.EventHandler(this.basicdetailsgpbx_Enter);
             // 
             // admisResetcontrols
             // 

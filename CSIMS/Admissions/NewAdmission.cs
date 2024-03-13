@@ -194,6 +194,11 @@ namespace CSIMS.Admissions
             int RemainingCharacters = 500 - admisnotes.Text.Length;
             admisLableremaining.Text = "Remaining Characters: \n" + RemainingCharacters.ToString();
         }
+
+        private void basicdetailsgpbx_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 // Path: CSIMS/Admissions/AdmissionSearch.cs

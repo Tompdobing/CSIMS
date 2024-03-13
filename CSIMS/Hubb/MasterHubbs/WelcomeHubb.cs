@@ -109,5 +109,11 @@ namespace CSIMS
             NewAdmission newAdmission = new NewAdmission();
             newAdmission.ShowDialog();
         }
+
+        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            ViewAdmissions viewAdmissions   = new ViewAdmissions();
+            viewAdmissions.ShowDialog();
+        }
     }
 }

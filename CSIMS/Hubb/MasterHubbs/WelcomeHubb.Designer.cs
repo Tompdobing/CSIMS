@@ -54,6 +54,7 @@
             this.schoolAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.admissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
@@ -250,7 +251,8 @@
             // admissionsToolStripMenuItem
             // 
             this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.newAdmissionToolStripMenuItem});
+            this.newAdmissionToolStripMenuItem,
+            this.toolStripMenuItem1});
             this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
             this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.admissionsToolStripMenuItem.Text = "Admissions";
@@ -261,6 +263,13 @@
             this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.newAdmissionToolStripMenuItem.Text = "New Admission";
             this.newAdmissionToolStripMenuItem.Click += new System.EventHandler(this.newAdmissionToolStripMenuItem_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
+            this.toolStripMenuItem1.Text = "View All Admissions";
+            this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
             // 
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
@@ -339,6 +348,7 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.ToolStripMenuItem admissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem newAdmissionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
     }
 }
 

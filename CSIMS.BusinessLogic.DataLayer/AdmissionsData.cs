@@ -7,6 +7,8 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
+using System.Windows.Forms;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -107,5 +109,39 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
 
         }
+
+        public void GetAllStudentAdmissions(KryptonAdvancedDataGridView dataGridView)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            try
+            {
+                sqlConnection.Open();
+              
+                SqlCommand sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSIONS_SP", sqlConnection)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
+                {
+                    DataTable customers = new DataTable();
+                    adapter.Fill(customers);
+                    dataGridView.DataSource = customers;
+                }
+                dataGridView.ReadOnly = true;
+                dataGridView.AllowUserToAddRows = false;
+                foreach (DataGridViewColumn column in dataGridView.Columns)
+                {
+                    column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                }
+                dataGridView.AllowUserToOrderColumns = false;
+                dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            }
+            catch (Exception)
+            {
+                //
+                throw;
+            }
+        }
     }
+    
 }
