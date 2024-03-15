@@ -103,6 +103,10 @@ namespace CSIMS.BusinessLogic.DataLayer
             AdmissionsNotes.Text = "";
         }
 
+        /// <summary>
+        /// Retrieves all student admissions from the database and displays them in the provided DataGridView.
+        /// </summary>
+        /// <param name="dataGridView">The DataGridView where the student admissions data will be displayed.</param>
         public void GetAllStudentAdmissions(KryptonAdvancedDataGridView dataGridView)
         {
             var sqlConnection = new SqlConnection(connectionString);
@@ -111,11 +115,12 @@ namespace CSIMS.BusinessLogic.DataLayer
             {
                 sqlConnection.Open();
 
-                var sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSIONS_SP", sqlConnection)
+                var sqlCommand = new SqlCommand("[admissions].[SELECT_ALL_STUDENT_ADMISSIONS_SP]", sqlConnection)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
+                    
                 };
-
+          
                 using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
                 {
                     var customers = new DataTable();
@@ -133,11 +138,63 @@ namespace CSIMS.BusinessLogic.DataLayer
                 dataGridView.AllowUserToOrderColumns = false;
                 dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             }
-            catch (Exception)
+            catch (SqlException SQLException)
             {
-                //
-                throw;
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            catch (Exception ex)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            finally
+            {
+                sqlConnection.Close();
             }
         }
+
+        /// <summary>
+        /// Retrieves student admission records from the database.
+        /// </summary>
+        /// <returns>A DataTable containing the student admission records.</returns>
+        public DataTable GetDataFromDatabase()
+        {
+            DataTable dt = new DataTable();
+
+            using (SqlConnection sqlConnection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    sqlConnection.Open();
+
+                    using (SqlCommand sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSION_RECORD_SP", sqlConnection))
+                    {
+                        sqlCommand.CommandType = CommandType.StoredProcedure;
+                        sqlCommand.Parameters.AddWithValue("@AdmissionID", 1);
+                        using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
+                        {
+                            adapter.Fill(dt);
+                        }
+                    }
+                    return dt;
+                }
+                catch (SqlException SQLException)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                }
+                catch (Exception ex)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                }
+                finally
+                {
+                    sqlConnection.Close();
+                }
+            }
+            return dt;
+            //return dt;
+        }
+
     }
 }

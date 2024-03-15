@@ -29,10 +29,7 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NewAdmission));
             this.basicdetailsgpbx = new System.Windows.Forms.GroupBox();
-            this.admisResetcontrols = new Krypton.Toolkit.KryptonButton();
-            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             this.agelbl = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.admidob = new Krypton.Toolkit.KryptonDateTimePicker();
@@ -66,18 +63,20 @@
             this.label13 = new System.Windows.Forms.Label();
             this.admisaddrl2 = new Krypton.Toolkit.KryptonTextBox();
             this.admissionsErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            this.kryptonToolStrip1 = new Krypton.Toolkit.KryptonToolStrip();
+            this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.basicdetailsgpbx.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admisgendercmb)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admisdevicecmb)).BeginInit();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admissionsErrorProvider)).BeginInit();
+            this.kryptonToolStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // basicdetailsgpbx
             // 
-            this.basicdetailsgpbx.Controls.Add(this.admisResetcontrols);
-            this.basicdetailsgpbx.Controls.Add(this.kryptonButton1);
             this.basicdetailsgpbx.Controls.Add(this.agelbl);
             this.basicdetailsgpbx.Controls.Add(this.label5);
             this.basicdetailsgpbx.Controls.Add(this.admidob);
@@ -89,9 +88,8 @@
             this.basicdetailsgpbx.Controls.Add(this.surnametxt);
             this.basicdetailsgpbx.Controls.Add(this.StudentAdmissionTextlbl);
             this.basicdetailsgpbx.Controls.Add(this.label1);
-            this.basicdetailsgpbx.Dock = System.Windows.Forms.DockStyle.Top;
             this.basicdetailsgpbx.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.basicdetailsgpbx.Location = new System.Drawing.Point(0, 0);
+            this.basicdetailsgpbx.Location = new System.Drawing.Point(0, 29);
             this.basicdetailsgpbx.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.basicdetailsgpbx.Name = "basicdetailsgpbx";
             this.basicdetailsgpbx.Padding = new System.Windows.Forms.Padding(4, 3, 4, 3);
@@ -100,26 +98,6 @@
             this.basicdetailsgpbx.TabStop = false;
             this.basicdetailsgpbx.Text = "New Admissions - Basic Details";
             this.basicdetailsgpbx.Enter += new System.EventHandler(this.basicdetailsgpbx_Enter);
-            // 
-            // admisResetcontrols
-            // 
-            this.admisResetcontrols.Location = new System.Drawing.Point(133, 22);
-            this.admisResetcontrols.Name = "admisResetcontrols";
-            this.admisResetcontrols.Size = new System.Drawing.Size(116, 25);
-            this.admisResetcontrols.TabIndex = 19;
-            this.admisResetcontrols.Values.Text = "&Reset";
-            this.admisResetcontrols.Click += new System.EventHandler(this.kryptonButton2_Click);
-            // 
-            // kryptonButton1
-            // 
-            this.kryptonButton1.Location = new System.Drawing.Point(12, 22);
-            this.kryptonButton1.Name = "kryptonButton1";
-            this.kryptonButton1.Size = new System.Drawing.Size(115, 25);
-            this.kryptonButton1.TabIndex = 18;
-            this.kryptonButton1.UseAsUACElevationButton = true;
-            this.kryptonButton1.Values.Image = ((System.Drawing.Image)(resources.GetObject("kryptonButton1.Values.Image")));
-            this.kryptonButton1.Values.Text = "Submit";
-            this.kryptonButton1.Click += new System.EventHandler(this.kryptonButton1_Click);
             // 
             // agelbl
             // 
@@ -262,7 +240,7 @@
             this.groupBox1.Controls.Add(this.admislocationtxt);
             this.groupBox1.Controls.Add(this.admisdevicecmb);
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(0, 215);
+            this.groupBox1.Location = new System.Drawing.Point(0, 251);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(1091, 139);
             this.groupBox1.TabIndex = 1;
@@ -344,7 +322,6 @@
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
             this.admislocationtxt.StateCommon.Border.Width = 3;
             this.admislocationtxt.TabIndex = 6;
-//            this.admislocationtxt.MouseHover += new System.EventHandler(this.kryptonTextBox2_MouseHover);
             // 
             // admisdevicecmb
             // 
@@ -375,7 +352,7 @@
             this.groupBox2.Controls.Add(this.label13);
             this.groupBox2.Controls.Add(this.admisaddrl2);
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Underline))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(0, 360);
+            this.groupBox2.Location = new System.Drawing.Point(0, 409);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(1091, 278);
             this.groupBox2.TabIndex = 17;
@@ -511,12 +488,43 @@
             this.admissionsErrorProvider.BlinkStyle = System.Windows.Forms.ErrorBlinkStyle.AlwaysBlink;
             this.admissionsErrorProvider.ContainerControl = this;
             // 
+            // kryptonToolStrip1
+            // 
+            this.kryptonToolStrip1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.kryptonToolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripButton1,
+            this.toolStripButton2});
+            this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
+            this.kryptonToolStrip1.Name = "kryptonToolStrip1";
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1091, 25);
+            this.kryptonToolStrip1.TabIndex = 18;
+            this.kryptonToolStrip1.Text = "kryptonToolStrip1";
+            // 
+            // toolStripButton1
+            // 
+            this.toolStripButton1.Image = global::CSIMS.Properties.Resources.check;
+            this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton1.Name = "toolStripButton1";
+            this.toolStripButton1.Size = new System.Drawing.Size(65, 22);
+            this.toolStripButton1.Text = "Submit";
+            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
+            // 
+            // toolStripButton2
+            // 
+            this.toolStripButton2.Image = global::CSIMS.Properties.Resources.ResetIcon1;
+            this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton2.Name = "toolStripButton2";
+            this.toolStripButton2.Size = new System.Drawing.Size(55, 22);
+            this.toolStripButton2.Text = "Reset";
+            this.toolStripButton2.Click += new System.EventHandler(this.toolStripButton2_Click);
+            // 
             // NewAdmission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1091, 641);
+            this.ClientSize = new System.Drawing.Size(1091, 699);
+            this.Controls.Add(this.kryptonToolStrip1);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.basicdetailsgpbx);
@@ -534,7 +542,10 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.admissionsErrorProvider)).EndInit();
+            this.kryptonToolStrip1.ResumeLayout(false);
+            this.kryptonToolStrip1.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -568,13 +579,14 @@
         private System.Windows.Forms.Label label13;
         private Krypton.Toolkit.KryptonTextBox admisaddrl2;
         private Krypton.Toolkit.KryptonTextBox admisaddrl1;
-        private Krypton.Toolkit.KryptonButton kryptonButton1;
         private System.Windows.Forms.Label label10;
         private Krypton.Toolkit.KryptonTextBox admispostaltxt;
         private System.Windows.Forms.ErrorProvider admissionsErrorProvider;
         private System.Windows.Forms.Label label14;
         private Krypton.Toolkit.KryptonTextBox admisnotes;
-        private Krypton.Toolkit.KryptonButton admisResetcontrols;
         private System.Windows.Forms.Label admisLableremaining;
+        private Krypton.Toolkit.KryptonToolStrip kryptonToolStrip1;
+        private System.Windows.Forms.ToolStripButton toolStripButton1;
+        private System.Windows.Forms.ToolStripButton toolStripButton2;
     }
 }

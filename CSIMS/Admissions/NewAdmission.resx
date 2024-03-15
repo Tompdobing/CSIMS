@@ -117,26 +117,10 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="kryptonButton1.Values.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        vAAADrwBlbxySQAAAsFJREFUOE+NkW9IU2EUxg+LzNTqkxp+iLZKS7BU/Dt16nK2vOnMNbJ0LsKo2Qwr
-        +wNic2ApheGHyAQtk1CTBJW2tHRWpqZUVggGtS9ikf/KNLMQ9vTe64UKjHrgcLm87/M7zzkvLSUQSTRx
-        wTs4jjOmJXNG36AkNZFZIh7/XY2e5JEe679Hnnrg6dq9V1HQ5MDkcCXay8NgMiT2SgM4HZHOQ7y+KJ1O
-        56JUc2UKjb4+UHvcITVcgeuxPtDBQVjsC8BsHdDtj+8dsWi9rESRSenIzlA1aLjEMrVavYJeErn77it2
-        rjw9BEneIChvCJT7HJT1BOb2r8BkLZz3/YFHcqAvkn2j8KNHgerCWDYpS/OeyG19ZvkU5b9lxmcg0wAo
-        px+U+Rug3R9OeyScnQxgjwAGwtFUqvhEdNJdAEgzLk3RieFfZiMP6Ia5jQEmeMBmwezsiGAVzpKE4Xax
-        COBH2Kg7N03ZL1jsXqEzb6ZkO/JbZoCxSjhbvOC0+bHyBWybgE5fVJyN/iKM0Ejkos0pHLF0fGOR54TY
-        fGczM3e9A7DwikEqgPEbLA1f14GpGpQWGEaJ2BJ5mbL1jfhwC/hcK8zMx8Z4pWB+6AAszTOw2GZhsc6g
-        yDqHC3enkJ51+I5g5uUXEJ/SXBIC9Gxh84rV6sU6X8MZZibVA1BaF2g3q7R+rN55EYnR21JFOy+zJF2r
-        sk5Y4xmELYpfGJuZj22xMQBvZs9KWQNYY2iHQq29x95wmWgW5Z0sPZWdMDJvjwEehy8ujAew2EJnZnY1
-        dCN016FRY7SXTHT9qVUbkuQFR1Qfp9sYxM62zQBF1lmWoA/uhi6EpBwd2x8nixKvL63lPkmBRr3q9Zua
-        rcB8HUrsgJumHlGc4bVe4RMkXvuXkr257aFVDdXnUVh2EwHyhKrcQPIUD/9f62RhyphgmVL8XUJEPwE5
-        A7fKpYVLngAAAABJRU5ErkJggg==
-</value>
-  </data>
   <metadata name="admissionsErrorProvider.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
+  </metadata>
+  <metadata name="kryptonToolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>199, 17</value>
   </metadata>
 </root>
