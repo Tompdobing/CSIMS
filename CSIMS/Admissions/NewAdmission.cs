@@ -81,17 +81,6 @@ namespace CSIMS.Admissions
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(surnametxt.Text) || string.IsNullOrEmpty(admisfornametxt.Text) || string.IsNullOrEmpty(admisTelephonetxt.Text) || string.IsNullOrEmpty(admisaddrl1.Text) || string.IsNullOrEmpty(admispostaltxt.Text))
-            {
-                KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
-                return;
-            }
-            if (admissionValidations.CheckForDuplicateSubmissions(admisfornametxt, surnametxt) == true)
-            {
-                admissionData.SubmitStudentAdmission(surnametxt, admisfornametxt, admisgendercmb, admidob, admisdevicecmb, admislocationtxt, 
-                                                     admisTelephonetxt, kryptonCheckBox1, admisaddrl1, admisaddrl2, admiscountytxt, 
-                                                     admispostaltxt, admisnotes);
-            }
 
 
 
@@ -165,7 +154,7 @@ namespace CSIMS.Admissions
         private void kryptonButton2_Click(object sender, EventArgs e)
         {
 
-            ResetForm();
+            
         }
 
         private void ResetForm()
@@ -194,6 +183,27 @@ namespace CSIMS.Admissions
         private void basicdetailsgpbx_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(surnametxt.Text) || string.IsNullOrEmpty(admisfornametxt.Text) || string.IsNullOrEmpty(admisTelephonetxt.Text) || string.IsNullOrEmpty(admisaddrl1.Text) || string.IsNullOrEmpty(admispostaltxt.Text))
+            {
+                KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
+                return;
+            }
+            if (admissionValidations.CheckForDuplicateSubmissions(admisfornametxt, surnametxt) == true)
+            {
+                admissionData.SubmitStudentAdmission(surnametxt, admisfornametxt, admisgendercmb, admidob, admisdevicecmb, admislocationtxt,
+                                                     admisTelephonetxt, kryptonCheckBox1, admisaddrl1, admisaddrl2, admiscountytxt,
+                                                     admispostaltxt, admisnotes);
+            }
+
+        }
+
+        private void toolStripButton2_Click(object sender, EventArgs e)
+        {
+            ResetForm();
         }
     }
 }

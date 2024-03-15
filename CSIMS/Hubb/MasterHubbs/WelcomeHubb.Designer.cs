@@ -54,10 +54,13 @@
             this.schoolAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.admissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.reportingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewAllAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewAdmissionsByYearToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -252,7 +255,7 @@
             // 
             this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newAdmissionToolStripMenuItem,
-            this.toolStripMenuItem1});
+            this.reportingToolStripMenuItem});
             this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
             this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.admissionsToolStripMenuItem.Text = "Admissions";
@@ -264,15 +267,32 @@
             this.newAdmissionToolStripMenuItem.Text = "New Admission";
             this.newAdmissionToolStripMenuItem.Click += new System.EventHandler(this.newAdmissionToolStripMenuItem_Click);
             // 
-            // toolStripMenuItem1
+            // reportingToolStripMenuItem
             // 
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
-            this.toolStripMenuItem1.Text = "View All Admissions";
-            this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
+            this.reportingToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.viewAllAdmissionsToolStripMenuItem,
+            this.viewAdmissionsByYearToolStripMenuItem});
+            this.reportingToolStripMenuItem.Name = "reportingToolStripMenuItem";
+            this.reportingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.reportingToolStripMenuItem.Text = "Reporting";
+            // 
+            // viewAllAdmissionsToolStripMenuItem
+            // 
+            this.viewAllAdmissionsToolStripMenuItem.Name = "viewAllAdmissionsToolStripMenuItem";
+            this.viewAllAdmissionsToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.viewAllAdmissionsToolStripMenuItem.Text = "View All Admissions";
+            this.viewAllAdmissionsToolStripMenuItem.Click += new System.EventHandler(this.viewAllAdmissionsToolStripMenuItem_Click);
+            // 
+            // viewAdmissionsByYearToolStripMenuItem
+            // 
+            this.viewAdmissionsByYearToolStripMenuItem.Name = "viewAdmissionsByYearToolStripMenuItem";
+            this.viewAdmissionsByYearToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.viewAdmissionsByYearToolStripMenuItem.Text = "View Admissions By Year";
             // 
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
+            this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.admissionRecordToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
@@ -294,6 +314,13 @@
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
+            // 
+            // admissionRecordToolStripMenuItem
+            // 
+            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
+            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
+            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -348,7 +375,10 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.ToolStripMenuItem admissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem newAdmissionToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem reportingToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewAllAdmissionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewAdmissionsByYearToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem admissionRecordToolStripMenuItem;
     }
 }
 

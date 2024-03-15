@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.Setting
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.GlobalIDManager", "CSIMS.BusinessLogic.GlobalIDManager\CSIMS.BusinessLogic.GlobalIDManager.csproj", "{6090DEB3-0D5A-42F1-AB59-3F18659AE5C0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.DataLayer", "CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.DataLayer.csproj", "{01388414-2D2C-4E46-B439-FB90C903DD8F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.Admissions.DataLayer", "CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.Admissions.DataLayer.csproj", "{01388414-2D2C-4E46-B439-FB90C903DD8F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

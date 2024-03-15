@@ -226,20 +226,20 @@
       <HintPath>..\packages\Krypton.Workspace.70.22.11.312\lib\net481\Krypton.Workspace.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualBasic" />
-    <Reference Include="Microsoft.WindowsAPICodePack.Core, Version=7.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\WindowsAPICodePack.7.0.1\lib\net481\Microsoft.WindowsAPICodePack.Core.dll</HintPath>
+    <Reference Include="Microsoft.WindowsAPICodePack.Core, Version=8.0.2.0, Culture=neutral, PublicKeyToken=8afb38e9204fc0a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePackCore.8.0.2\lib\net481\Microsoft.WindowsAPICodePack.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.WindowsAPICodePack.ExtendedLinguisticServices, Version=7.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\WindowsAPICodePack.7.0.1\lib\net481\Microsoft.WindowsAPICodePack.ExtendedLinguisticServices.dll</HintPath>
+    <Reference Include="Microsoft.WindowsAPICodePack.ExtendedLinguisticServices, Version=7.0.4.0, Culture=neutral, PublicKeyToken=8afb38e9204fc0a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePack.7.0.4\lib\net481\Microsoft.WindowsAPICodePack.ExtendedLinguisticServices.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.WindowsAPICodePack.Sensors, Version=7.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\WindowsAPICodePack.7.0.1\lib\net481\Microsoft.WindowsAPICodePack.Sensors.dll</HintPath>
+    <Reference Include="Microsoft.WindowsAPICodePack.Sensors, Version=7.0.4.0, Culture=neutral, PublicKeyToken=8afb38e9204fc0a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePack.7.0.4\lib\net481\Microsoft.WindowsAPICodePack.Sensors.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=7.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\WindowsAPICodePack.7.0.1\lib\net481\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=8.0.2.0, Culture=neutral, PublicKeyToken=8afb38e9204fc0a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePackShell.8.0.2\lib\net481\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.WindowsAPICodePack.ShellExtensions, Version=7.0.1.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\WindowsAPICodePackShellExtensions.7.0.1\lib\net481\Microsoft.WindowsAPICodePack.ShellExtensions.dll</HintPath>
+    <Reference Include="Microsoft.WindowsAPICodePack.ShellExtensions, Version=8.0.2.0, Culture=neutral, PublicKeyToken=8afb38e9204fc0a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\WindowsAPICodePackShellExtensions.8.0.2\lib\net481\Microsoft.WindowsAPICodePack.ShellExtensions.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Newtonsoft.Json.dll</HintPath>
@@ -276,8 +276,8 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
@@ -286,7 +286,7 @@
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\System.Security.AccessControl.dll</HintPath>
     </Reference>
     <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
@@ -300,8 +300,8 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
-    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.2\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
@@ -338,10 +338,16 @@
     <Compile Include="Admissions\NewAdmission.Designer.cs">
       <DependentUpon>NewAdmission.cs</DependentUpon>
     </Compile>
-    <Compile Include="Admissions\ViewAdmissions.cs">
+    <Compile Include="Admissions\Reporting\AdmissionRecord.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Admissions\ViewAdmissions.Designer.cs">
+    <Compile Include="Admissions\Reporting\AdmissionRecord.Designer.cs">
+      <DependentUpon>AdmissionRecord.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admissions\Reporting\ViewAdmissions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\Reporting\ViewAdmissions.Designer.cs">
       <DependentUpon>ViewAdmissions.cs</DependentUpon>
     </Compile>
     <Compile Include="Hubb\MasterHubbs\WelcomeHubb.cs">
@@ -362,7 +368,10 @@
     <EmbeddedResource Include="Admissions\NewAdmission.resx">
       <DependentUpon>NewAdmission.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Admissions\ViewAdmissions.resx">
+    <EmbeddedResource Include="Admissions\Reporting\AdmissionRecord.resx">
+      <DependentUpon>AdmissionRecord.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admissions\Reporting\ViewAdmissions.resx">
       <DependentUpon>ViewAdmissions.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Hubb\MasterHubbs\WelcomeHubb.resx">
@@ -398,9 +407,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.DataLayer.csproj">
+    <ProjectReference Include="..\CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.Admissions.DataLayer.csproj">
       <Project>{01388414-2D2C-4E46-B439-FB90C903DD8F}</Project>
-      <Name>CSIMS.BusinessLogic.DataLayer</Name>
+      <Name>CSIMS.BusinessLogic.Admissions.DataLayer</Name>
     </ProjectReference>
     <ProjectReference Include="..\CSIMS.BusinessLogic.GlobalIDManager\CSIMS.BusinessLogic.GlobalIDManager.csproj">
       <Project>{6090deb3-0d5a-42f1-ab59-3f18659ae5c0}</Project>
@@ -445,6 +454,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\ResetIcon1.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
