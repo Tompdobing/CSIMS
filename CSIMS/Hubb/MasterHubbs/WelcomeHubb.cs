@@ -127,5 +127,11 @@ namespace CSIMS
             AdmissionRecord admissionRecord = new AdmissionRecord();
             admissionRecord.ShowDialog();
         }
+
+        private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdmissionUpdate updateAdmission = new AdmissionUpdate();
+            updateAdmission.ShowDialog();
+        }
     }
 }

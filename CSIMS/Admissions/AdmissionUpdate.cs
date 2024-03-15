@@ -31,6 +31,7 @@ namespace CSIMS.Admissions
 
         void AdmissionUpdate_Load(object sender, EventArgs e)
         {
+
         }
 
         void FormSetup()
