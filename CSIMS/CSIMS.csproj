@@ -332,6 +332,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admissions\AdmissionUpdate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\AdmissionUpdate.Designer.cs">
+      <DependentUpon>AdmissionUpdate.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admissions\NewAdmission.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -365,6 +371,9 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Admissions\AdmissionUpdate.resx">
+      <DependentUpon>AdmissionUpdate.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmission.resx">
       <DependentUpon>NewAdmission.cs</DependentUpon>
     </EmbeddedResource>

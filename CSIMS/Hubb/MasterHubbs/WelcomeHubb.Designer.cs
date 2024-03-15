@@ -58,9 +58,10 @@
             this.viewAllAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewAdmissionsByYearToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.updateAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -98,13 +99,13 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -255,6 +256,7 @@
             // 
             this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newAdmissionToolStripMenuItem,
+            this.updateAdmissionToolStripMenuItem,
             this.reportingToolStripMenuItem});
             this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
             this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
@@ -297,6 +299,13 @@
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
             // 
+            // admissionRecordToolStripMenuItem
+            // 
+            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
+            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(167, 22);
+            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
+            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
+            // 
             // statusStrip1
             // 
             this.statusStrip1.AutoSize = false;
@@ -315,12 +324,11 @@
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
-            // admissionRecordToolStripMenuItem
+            // updateAdmissionToolStripMenuItem
             // 
-            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
-            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
-            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
+            this.updateAdmissionToolStripMenuItem.Name = "updateAdmissionToolStripMenuItem";
+            this.updateAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.updateAdmissionToolStripMenuItem.Text = "Update Admission";
             // 
             // WelcomeHubb
             // 
@@ -379,6 +387,7 @@
         private System.Windows.Forms.ToolStripMenuItem viewAllAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewAdmissionsByYearToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem admissionRecordToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem updateAdmissionToolStripMenuItem;
     }
 }
 
