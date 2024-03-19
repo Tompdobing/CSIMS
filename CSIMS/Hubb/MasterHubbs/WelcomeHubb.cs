@@ -130,8 +130,19 @@ namespace CSIMS
 
         private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AdmissionUpdate updateAdmission = new AdmissionUpdate();
+            ViewOpenAdmissions updateAdmission = new ViewOpenAdmissions();
             updateAdmission.ShowDialog();
+        }
+
+        private void viewAdmissionsByYearToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void viewOpenAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ViewOpenAdmissions viewOpenAdmissions = new ViewOpenAdmissions();
+            viewOpenAdmissions.ShowDialog();
         }
     }
 }
