@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ViewOpenAdmissions));
             this.admisOpendgv = new Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView();
             this.kryptonToolStrip1 = new Krypton.Toolkit.KryptonToolStrip();
             this.rowcountlbl = new System.Windows.Forms.ToolStripLabel();
@@ -35,7 +36,6 @@
             this.admisyearlbl = new System.Windows.Forms.ToolStripLabel();
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.kryptonToolStrip2 = new Krypton.Toolkit.Suite.Extended.Tool.Strip.Items.KryptonToolStrip();
             this.admisneedsreviewlbl = new System.Windows.Forms.ToolStripLabel();
             ((System.ComponentModel.ISupportInitialize)(this.admisOpendgv)).BeginInit();
             this.kryptonToolStrip1.SuspendLayout();
@@ -46,9 +46,9 @@
             this.admisOpendgv.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.admisOpendgv.FilterAndSortEnabled = true;
             this.admisOpendgv.FilterStringChangedInvokeBeforeDatasourceUpdate = true;
-            this.admisOpendgv.Location = new System.Drawing.Point(0, 28);
+            this.admisOpendgv.Location = new System.Drawing.Point(0, 4);
             this.admisOpendgv.Name = "admisOpendgv";
-            this.admisOpendgv.Size = new System.Drawing.Size(1239, 506);
+            this.admisOpendgv.Size = new System.Drawing.Size(1239, 530);
             this.admisOpendgv.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.admisOpendgv.TabIndex = 1;
             // 
@@ -74,8 +74,8 @@
             // 
             this.rowcountlbl.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.rowcountlbl.Name = "rowcountlbl";
-            this.rowcountlbl.Size = new System.Drawing.Size(86, 35);
-            this.rowcountlbl.Text = "Record Count:";
+            this.rowcountlbl.Size = new System.Drawing.Size(2527, 15);
+            this.rowcountlbl.Text = resources.GetString("rowcountlbl.Text");
             // 
             // toolStripSeparator1
             // 
@@ -99,19 +99,11 @@
             this.toolStripSeparator3.Name = "toolStripSeparator3";
             this.toolStripSeparator3.Size = new System.Drawing.Size(6, 38);
             // 
-            // kryptonToolStrip2
-            // 
-            this.kryptonToolStrip2.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.kryptonToolStrip2.Location = new System.Drawing.Point(0, 0);
-            this.kryptonToolStrip2.Name = "kryptonToolStrip2";
-            this.kryptonToolStrip2.Size = new System.Drawing.Size(1239, 25);
-            this.kryptonToolStrip2.TabIndex = 3;
-            this.kryptonToolStrip2.Text = "kryptonToolStrip2";
-            // 
             // admisneedsreviewlbl
             // 
+            this.admisneedsreviewlbl.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.admisneedsreviewlbl.Name = "admisneedsreviewlbl";
-            this.admisneedsreviewlbl.Size = new System.Drawing.Size(86, 35);
+            this.admisneedsreviewlbl.Size = new System.Drawing.Size(92, 35);
             this.admisneedsreviewlbl.Text = "toolStripLabel1";
             // 
             // ViewOpenAdmissions
@@ -119,17 +111,14 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1239, 572);
-            this.Controls.Add(this.kryptonToolStrip2);
             this.Controls.Add(this.kryptonToolStrip1);
             this.Controls.Add(this.admisOpendgv);
             this.Name = "ViewOpenAdmissions";
-            this.Text = "AdmissionUpdate";
             this.Load += new System.EventHandler(this.AdmissionUpdate_Load);
             ((System.ComponentModel.ISupportInitialize)(this.admisOpendgv)).EndInit();
             this.kryptonToolStrip1.ResumeLayout(false);
             this.kryptonToolStrip1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -141,7 +130,6 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripLabel admisyearlbl;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private Krypton.Toolkit.Suite.Extended.Tool.Strip.Items.KryptonToolStrip kryptonToolStrip2;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.ToolStripLabel admisneedsreviewlbl;
     }

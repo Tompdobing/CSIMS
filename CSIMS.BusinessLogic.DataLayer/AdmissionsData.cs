@@ -217,7 +217,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                     dataGridView.DataSource = customers;
                 }
 
-                dataGridView.ReadOnly = true;
+                //dataGridView.ReadOnly = true;
                 dataGridView.AllowUserToAddRows = false;
 
                 foreach (DataGridViewColumn column in dataGridView.Columns)

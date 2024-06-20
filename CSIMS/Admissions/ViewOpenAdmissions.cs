@@ -67,9 +67,32 @@ namespace CSIMS.Admissions
                     }
                 }
             }
-            admisneedsreviewlbl.Text = "Review Date Elapsed Count: + pastReviewDateRows.ToString();
+            
+            admisneedsreviewlbl.Text = "Review Date Elapsed Count: " + pastReviewDateRows.ToString();
             rowcountlbl.Text = "Total Admissions: " + totalRows + " | Accepted Admissions: " + acceptedRows;
             admisyearlbl.Text = "Admissions for " + DateTime.Now.Year;
+           
+            //admisOpendgv.ReadOnly = true;
+
+            // Create a new DataGridViewCheckBoxColumn
+            DataGridViewCheckBoxColumn checkboxColumn = new DataGridViewCheckBoxColumn();
+            checkboxColumn.HeaderText = "Column Name";
+            checkboxColumn.Width = 50;
+            checkboxColumn.Name = "CheckboxColumn";
+            checkboxColumn.ReadOnly = false; // This makes the checkbox column editable
+
+            // Insert the checkbox column at the first position of DataGridView
+            admisOpendgv.Columns.Insert(0, checkboxColumn);
+            foreach (DataGridViewColumn column in admisOpendgv.Columns)
+            {
+                if (column.Name != "CheckboxColumn")
+                {
+                    column.ReadOnly = true;
+                }
+            }
+
+
+
         }
     }
 }

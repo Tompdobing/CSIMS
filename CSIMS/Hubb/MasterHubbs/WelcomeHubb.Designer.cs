@@ -61,6 +61,7 @@
             this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -147,7 +148,7 @@
             // newDetentionToolStripMenuItem
             // 
             this.newDetentionToolStripMenuItem.Name = "newDetentionToolStripMenuItem";
-            this.newDetentionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newDetentionToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
             this.newDetentionToolStripMenuItem.Text = "New Detention";
             // 
             // detentionManagerToolStripMenuItem
@@ -159,7 +160,7 @@
             this.upgradeDetentionToolStripMenuItem,
             this.pauseDetentionsToolStripMenuItem});
             this.detentionManagerToolStripMenuItem.Name = "detentionManagerToolStripMenuItem";
-            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
             this.detentionManagerToolStripMenuItem.Text = "Detention Manager";
             // 
             // viewCurrentDetentionsToolStripMenuItem
@@ -295,7 +296,8 @@
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.admissionRecordToolStripMenuItem});
+            this.admissionRecordToolStripMenuItem,
+            this.newadmissionsImToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
@@ -303,7 +305,7 @@
             // admissionRecordToolStripMenuItem
             // 
             this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
-            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(167, 22);
+            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
             this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
             // 
@@ -324,6 +326,13 @@
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
+            // 
+            // newadmissionsImToolStripMenuItem
+            // 
+            this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newadmissionsImToolStripMenuItem.Text = "newadmissionsIm";
+            this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -382,6 +391,7 @@
         private System.Windows.Forms.ToolStripMenuItem admissionRecordToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem updateAdmissionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewOpenAdmissionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newadmissionsImToolStripMenuItem;
     }
 }
 
