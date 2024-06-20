@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Text.RegularExpressions;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -71,6 +72,14 @@ namespace CSIMS.BusinessLogic.DataLayer
                 sqlConnection.Close();
             }
 
+        }
+
+        //Item 259 bug fix
+        public bool IsValidUKPostcode(string postcode)
+        {
+            string pattern = @"^\s*[A-Z]{2}[1-9]{1,2}\s*[1-9][A-Z]{2}\s*$";
+            Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
+            return regex.IsMatch(postcode);
         }
 
 

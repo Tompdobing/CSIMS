@@ -127,5 +127,27 @@ namespace CSIMS
             AdmissionRecord admissionRecord = new AdmissionRecord();
             admissionRecord.ShowDialog();
         }
+
+        private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+          
+        }
+
+        private void viewAdmissionsByYearToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void viewOpenAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ViewOpenAdmissions viewOpenAdmissions = new ViewOpenAdmissions();
+            viewOpenAdmissions.ShowDialog();
+        }
+
+        private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
+            newAdmissionsImproved.ShowDialog();
+        }
     }
 }

@@ -36,7 +36,6 @@
             this.searchForStudentF3ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.teacherAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.teacherManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.attendanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.detentionTrackerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.detentionManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -45,7 +44,6 @@
             this.cancelDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.upgradeDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.pauseDetentionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.examsAndGradingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.parentalCommunicationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reporitngToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.studentServicesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -57,10 +55,13 @@
             this.reportingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewAllAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewAdmissionsByYearToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.updateAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.viewOpenAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -72,9 +73,7 @@
             this.cSIMSControlToolStripMenuItem,
             this.studentCentreToolStripMenuItem,
             this.teacherAdministrationToolStripMenuItem,
-            this.attendanceToolStripMenuItem,
             this.detentionTrackerToolStripMenuItem,
-            this.examsAndGradingToolStripMenuItem,
             this.parentalCommunicationToolStripMenuItem,
             this.reporitngToolStripMenuItem,
             this.studentServicesToolStripMenuItem,
@@ -137,12 +136,6 @@
             this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
             this.teacherManagerToolStripMenuItem.Text = "Teacher Manager";
             // 
-            // attendanceToolStripMenuItem
-            // 
-            this.attendanceToolStripMenuItem.Name = "attendanceToolStripMenuItem";
-            this.attendanceToolStripMenuItem.Size = new System.Drawing.Size(118, 20);
-            this.attendanceToolStripMenuItem.Text = "Attendance Centre";
-            // 
             // detentionTrackerToolStripMenuItem
             // 
             this.detentionTrackerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -200,12 +193,6 @@
             this.pauseDetentionsToolStripMenuItem.Size = new System.Drawing.Size(214, 22);
             this.pauseDetentionsToolStripMenuItem.Text = "Pause Detentions";
             // 
-            // examsAndGradingToolStripMenuItem
-            // 
-            this.examsAndGradingToolStripMenuItem.Name = "examsAndGradingToolStripMenuItem";
-            this.examsAndGradingToolStripMenuItem.Size = new System.Drawing.Size(121, 20);
-            this.examsAndGradingToolStripMenuItem.Text = "Exams and Grading";
-            // 
             // parentalCommunicationToolStripMenuItem
             // 
             this.parentalCommunicationToolStripMenuItem.Name = "parentalCommunicationToolStripMenuItem";
@@ -248,22 +235,24 @@
             this.schoolAdministrationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.admissionsToolStripMenuItem});
             this.schoolAdministrationToolStripMenuItem.Name = "schoolAdministrationToolStripMenuItem";
-            this.schoolAdministrationToolStripMenuItem.Size = new System.Drawing.Size(137, 20);
-            this.schoolAdministrationToolStripMenuItem.Text = "School Administration";
+            this.schoolAdministrationToolStripMenuItem.Size = new System.Drawing.Size(84, 20);
+            this.schoolAdministrationToolStripMenuItem.Text = "Office Hubb";
             // 
             // admissionsToolStripMenuItem
             // 
             this.admissionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newAdmissionToolStripMenuItem,
-            this.reportingToolStripMenuItem});
+            this.reportingToolStripMenuItem,
+            this.updateAdmissionToolStripMenuItem,
+            this.viewOpenAdmissionsToolStripMenuItem});
             this.admissionsToolStripMenuItem.Name = "admissionsToolStripMenuItem";
-            this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.admissionsToolStripMenuItem.Text = "Admissions";
+            this.admissionsToolStripMenuItem.Size = new System.Drawing.Size(185, 22);
+            this.admissionsToolStripMenuItem.Text = "Admissions Manager";
             // 
             // newAdmissionToolStripMenuItem
             // 
             this.newAdmissionToolStripMenuItem.Name = "newAdmissionToolStripMenuItem";
-            this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newAdmissionToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.newAdmissionToolStripMenuItem.Text = "New Admission";
             this.newAdmissionToolStripMenuItem.Click += new System.EventHandler(this.newAdmissionToolStripMenuItem_Click);
             // 
@@ -273,7 +262,7 @@
             this.viewAllAdmissionsToolStripMenuItem,
             this.viewAdmissionsByYearToolStripMenuItem});
             this.reportingToolStripMenuItem.Name = "reportingToolStripMenuItem";
-            this.reportingToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.reportingToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.reportingToolStripMenuItem.Text = "Reporting";
             // 
             // viewAllAdmissionsToolStripMenuItem
@@ -288,14 +277,37 @@
             this.viewAdmissionsByYearToolStripMenuItem.Name = "viewAdmissionsByYearToolStripMenuItem";
             this.viewAdmissionsByYearToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.viewAdmissionsByYearToolStripMenuItem.Text = "View Admissions By Year";
+            this.viewAdmissionsByYearToolStripMenuItem.Click += new System.EventHandler(this.viewAdmissionsByYearToolStripMenuItem_Click);
+            // 
+            // updateAdmissionToolStripMenuItem
+            // 
+            this.updateAdmissionToolStripMenuItem.Name = "updateAdmissionToolStripMenuItem";
+            this.updateAdmissionToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.updateAdmissionToolStripMenuItem.Text = "Update Admission";
+            this.updateAdmissionToolStripMenuItem.Click += new System.EventHandler(this.updateAdmissionToolStripMenuItem_Click);
+            // 
+            // viewOpenAdmissionsToolStripMenuItem
+            // 
+            this.viewOpenAdmissionsToolStripMenuItem.Name = "viewOpenAdmissionsToolStripMenuItem";
+            this.viewOpenAdmissionsToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.viewOpenAdmissionsToolStripMenuItem.Text = "View This Years Admissions";
+            this.viewOpenAdmissionsToolStripMenuItem.Click += new System.EventHandler(this.viewOpenAdmissionsToolStripMenuItem_Click);
             // 
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.admissionRecordToolStripMenuItem});
+            this.admissionRecordToolStripMenuItem,
+            this.newadmissionsImToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
+            // 
+            // admissionRecordToolStripMenuItem
+            // 
+            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
+            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
+            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
             // 
             // statusStrip1
             // 
@@ -315,12 +327,12 @@
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
-            // admissionRecordToolStripMenuItem
+            // newadmissionsImToolStripMenuItem
             // 
-            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
-            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
-            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
+            this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newadmissionsImToolStripMenuItem.Text = "newadmissionsIm";
+            this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -352,9 +364,7 @@
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem studentCentreToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem teacherAdministrationToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem attendanceToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem detentionTrackerToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem examsAndGradingToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem parentalCommunicationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reporitngToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem studentServicesToolStripMenuItem;
@@ -379,6 +389,9 @@
         private System.Windows.Forms.ToolStripMenuItem viewAllAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewAdmissionsByYearToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem admissionRecordToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem updateAdmissionToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem viewOpenAdmissionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem newadmissionsImToolStripMenuItem;
     }
 }
 

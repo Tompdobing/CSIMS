@@ -196,5 +196,53 @@ namespace CSIMS.BusinessLogic.DataLayer
             //return dt;
         }
 
+        public void PopulateAdmissionstoDataGridView(KryptonAdvancedDataGridView dataGridView)
+        {
+            var sqlConnection = new SqlConnection(connectionString);
+
+            try
+            {
+                sqlConnection.Open();
+
+                var sqlCommand = new SqlCommand("[admissions].[SELECT_ACTIVE_ADMISSIONS_FOR_CURRENT_YEAR_SP]", sqlConnection)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+
+                };
+
+                using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
+                {
+                    var customers = new DataTable();
+                    adapter.Fill(customers);
+                    dataGridView.DataSource = customers;
+                }
+
+                //dataGridView.ReadOnly = true;
+                dataGridView.AllowUserToAddRows = false;
+
+                foreach (DataGridViewColumn column in dataGridView.Columns)
+                    column.SortMode = DataGridViewColumnSortMode.NotSortable;
+
+
+                dataGridView.AllowUserToOrderColumns = false;
+                dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            }
+            catch (SqlException SQLException)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            catch (Exception ex)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            finally
+            {
+                sqlConnection.Close();
+            }
+        }
+
+
     }
 }
