@@ -109,6 +109,7 @@
             this.postcode_txt.StateCommon.Border.Width = 3;
             this.postcode_txt.TabIndex = 32;
             this.postcode_txt.Tag = "";
+            this.postcode_txt.Leave += new System.EventHandler(this.postcode_txt_Leave);
             // 
             // kryptonTextBox3
             // 

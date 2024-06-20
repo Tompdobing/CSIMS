@@ -447,6 +447,10 @@
       <Project>{d9a6fdb7-eed8-47ea-af97-6127705fa78d}</Project>
       <Name>CSIMS.BusinessLogic.SettingsManager</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.Validator\CSIMS.BusinessLogic.Validator.csproj">
+      <Project>{5268f920-d91e-49e7-86e1-5e12c50a8b26}</Project>
+      <Name>CSIMS.BusinessLogic.Validator</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\school.ico">
