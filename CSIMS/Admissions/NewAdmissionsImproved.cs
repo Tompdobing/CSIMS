@@ -5,6 +5,7 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using CSIMS.BusinessLogic.Validator;
 
 namespace CSIMS.Admissions
 {
@@ -17,6 +18,7 @@ namespace CSIMS.Admissions
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionData = new AdmissionsData();
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
+        private static readonly EntryValidator entryValidator = new EntryValidator();
         #endregion
 
         public NewAdmissionsImproved()
@@ -150,6 +152,19 @@ namespace CSIMS.Admissions
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void postcode_txt_Leave(object sender, EventArgs e)
+        {
+            if (entryValidator.IsValidUKPostcode(postcode_txt.Text))
+            {
+                MessageBox.Show("Match");
+            }
+            else
+            {
+                MessageBox.Show("no Mathc");
+            }
+            
         }
     }
 }
