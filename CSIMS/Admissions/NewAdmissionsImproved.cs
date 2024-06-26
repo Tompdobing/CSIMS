@@ -24,6 +24,8 @@ namespace CSIMS.Admissions
         public NewAdmissionsImproved()
         {
             InitializeComponent();
+            AdmiParSameAdd_ckkbox.CheckedChanged += AdmiParSameAdd_ckkbox_CheckedChanged;
+
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
@@ -37,11 +39,11 @@ namespace CSIMS.Admissions
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Update Admission Details : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
-            controlSetup.PopulateGenderCombobox(admisgendercmb);
-            admissDOB.Format = DateTimePickerFormat.Custom;
-            admissDOB.CustomFormat = "dd/MM/yyyy";
-            admissDOB.Value = DateTime.Now;
-            admissDOB.Validating += admissDOB_Validating;
+            controlSetup.PopulateGenderCombobox(AdminStuGen_cmb);
+            AdmisDOB_dtp.Format = DateTimePickerFormat.Custom;
+            AdmisDOB_dtp.CustomFormat = "dd/MM/yyyy";
+            AdmisDOB_dtp.Value = DateTime.Now;
+            AdmisDOB_dtp.Validating += admissDOB_Validating;
             // SetControlFormas();
             // StudentAdmissionTextlbl.Text = controlSetup.getControlValue(StudentAdmissionTextlbl.Name);
         }
@@ -84,7 +86,7 @@ namespace CSIMS.Admissions
 
         private void admdateofbirth_ValueChanged(object sender, EventArgs e)
         {
-            CalculateAndSetAge(admissDOB, kryptonLabel4);
+            CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
@@ -94,7 +96,7 @@ namespace CSIMS.Admissions
 
         private void admissDOB_ValueChanged(object sender, EventArgs e)
         {
-            CalculateAndSetAge(admissDOB, kryptonLabel4);
+            CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -137,9 +139,9 @@ namespace CSIMS.Admissions
             }
 
             // Reset DateTimePicker
-            admissDOB.Value = DateTime.Now;
+            AdmisDOB_dtp.Value = DateTime.Now;
             //kryptonCheckBox1.CheckState = CheckState.Unchecked;
-            admisgendercmb.SelectedIndex = -1;
+            AdminStuGen_cmb.SelectedIndex = -1;
             //conttypecmb.SelectedIndex = -1;
 
         }
@@ -156,7 +158,7 @@ namespace CSIMS.Admissions
 
         private void postcode_txt_Leave(object sender, EventArgs e)
         {
-            if (entryValidator.IsValidUKPostcode(postcode_txt.Text))
+            if (entryValidator.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
             {
                 MessageBox.Show("Match");
             }
@@ -165,7 +167,37 @@ namespace CSIMS.Admissions
                 MessageBox.Show("no Mathc");
             }
             
+            
         }
+        private void AdmiParSameAdd_ckkbox_CheckedChanged(object sender, EventArgs e)
+        {
+            //AdmiParSameAdd_ckkbox.CheckedChanged += new EventHandler(AdmiParSameAdd_ckkbox_CheckedChanged);
+            // Check if the checkbox is checked
+            if (AdmiParSameAdd_ckkbox.Checked)
+            {
+                // Copy values from student address to parent address textboxes
+                AdmiParAddr1_txt.Text = AdmiStuAddr1_txt.Text;
+                AdmiParAddr2_txt.Text = AdmiStuAddr2_txt.Text;
+                AdmiParCounty_txt.Text = AdmiStuCounty_txt.Text;
+                AdmiParPostCode_txt.Text = AdmiStuAPostcode_txt.Text;
+
+                // Lock the parent address textboxes for editing
+                AdmiParAddr1_txt.ReadOnly = true;
+                AdmiParAddr2_txt.ReadOnly = true;
+                AdmiParCounty_txt.ReadOnly = true;
+                AdmiParPostCode_txt.ReadOnly = true;
+            }
+            else
+            {
+                // Unlock the parent address textboxes for editing if the checkbox is unchecked
+                AdmiParAddr1_txt.ReadOnly = false;
+                AdmiParAddr2_txt.ReadOnly = false;
+                AdmiParCounty_txt.ReadOnly = false;
+                AdmiParPostCode_txt.ReadOnly = false;
+            }
+        }
+
+
     }
 }
 
