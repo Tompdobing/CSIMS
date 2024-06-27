@@ -142,5 +142,76 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 scon.Close();
             }
         }
+
+        public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel, 
+                                                KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.ADMISSIONS_POPULATE_ADMISSIONS_COMBOBOX_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                Nationality.Items.Add("");
+                Relationship.Items.Add("");
+                BehaviourLevel.Items.Add("");
+                Ethnicity.Items.Add("");
+                TranspotrMode.Items.Add("");
+                while (sqlDataReader.Read())
+                {
+                    Nationality.Items.Add(sqlDataReader[0].ToString());
+
+                }
+                Nationality.Sorted = true;
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        Relationship.Items.Add(sqlDataReader[0].ToString());
+
+                    }
+                    Relationship.Sorted = true;
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        BehaviourLevel.Items.Add(sqlDataReader[0].ToString());
+
+                    }
+                    BehaviourLevel.Sorted = true;
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        Ethnicity.Items.Add(sqlDataReader[0].ToString());
+
+                    }
+                    Ethnicity.Sorted = true;
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        TranspotrMode.Items.Add(sqlDataReader[0].ToString());
+
+                    }
+                    TranspotrMode.Sorted = true;
+                }
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
     }
 }

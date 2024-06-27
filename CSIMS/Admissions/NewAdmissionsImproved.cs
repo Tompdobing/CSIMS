@@ -40,6 +40,7 @@ namespace CSIMS.Admissions
             GlobalFormSetup.DynamicFormSettings(this, "Update Admission Details : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
             controlSetup.PopulateGenderCombobox(AdminStuGen_cmb);
+            controlSetup.PopulateAdmissionsComboboxes(AdmisStuNati_cmb, AdmisParRel_CMB, AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdminStuTransport_cmb);
             AdmisDOB_dtp.Format = DateTimePickerFormat.Custom;
             AdmisDOB_dtp.CustomFormat = "dd/MM/yyyy";
             AdmisDOB_dtp.Value = DateTime.Now;
