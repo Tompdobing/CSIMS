@@ -5,6 +5,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using static CSIMS.BusinessLogic.DataLayer.StudentAdmissionsConstructor;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -13,7 +14,7 @@ namespace CSIMS.BusinessLogic.DataLayer
     /// </summary>
     public class AdmissionsData
     {
-        readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
 
         /// <summary>
         /// Submits a new student admission to the database.
@@ -30,7 +31,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// <param name="AddrLine2">The second line of the student's address.</param>
         /// <param name="County">The county of the student's address.</param>
         /// <param name="postalCode">The postal code of the student's address.</param>
-        public void SubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB,
+        public void VOIDSubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB,
                                     KryptonComboBox Device, KryptonTextBox Location, KryptonTextBox TelephoneNumber, KryptonCheckBox main,
                                     KryptonTextBox AddrLine1, KryptonTextBox AddrLine2, KryptonTextBox County, KryptonTextBox postalCode,
                                     KryptonTextBox AdmissionsNotes)
@@ -118,9 +119,9 @@ namespace CSIMS.BusinessLogic.DataLayer
                 var sqlCommand = new SqlCommand("[admissions].[SELECT_ALL_STUDENT_ADMISSIONS_SP]", sqlConnection)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
-                    
+
                 };
-          
+
                 using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
                 {
                     var customers = new DataTable();
@@ -133,7 +134,7 @@ namespace CSIMS.BusinessLogic.DataLayer
 
                 foreach (DataGridViewColumn column in dataGridView.Columns)
                     column.SortMode = DataGridViewColumnSortMode.NotSortable;
-                
+
 
                 dataGridView.AllowUserToOrderColumns = false;
                 dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
@@ -242,6 +243,94 @@ namespace CSIMS.BusinessLogic.DataLayer
                 sqlConnection.Close();
             }
         }
+
+        private bool ValidateAdmissionDetails(StudentAdmissionsConstructor details)
+        {
+            var properties = details.GetType().GetProperties();
+            foreach (var property in properties)
+            {
+                var value = property.GetValue(details);
+                switch (value)
+                {
+                    case KryptonTextBox Forename when string.IsNullOrWhiteSpace(Forename.Text):
+                    case KryptonTextBox Surname when string.IsNullOrWhiteSpace(Surname.Text):
+                    case KryptonComboBox Gender when Gender.SelectedItem == null:
+                    case KryptonDateTimePicker dOB when dOB.Value == DateTime.MinValue:
+                    case KryptonComboBox Nationality when Nationality.SelectedItem == null:
+                    case KryptonTextBox AddressLine1 when string.IsNullOrWhiteSpace(AddressLine1.Text):
+                    case KryptonTextBox AddressLine2 when string.IsNullOrWhiteSpace(AddressLine2.Text):
+                    case KryptonTextBox County when string.IsNullOrWhiteSpace(County.Text):
+                    case KryptonTextBox Postcode when string.IsNullOrWhiteSpace(Postcode.Text):
+                    case KryptonTextBox ParentName when string.IsNullOrWhiteSpace(ParentName.Text):
+                    case KryptonComboBox ParentRelationship when ParentRelationship.SelectedItem == null:
+                    case KryptonTextBox ParContactNumber when string.IsNullOrWhiteSpace(ParContactNumber.Text):
+                    case KryptonTextBox ParMobileNumber when string.IsNullOrWhiteSpace(ParMobileNumber.Text):
+                    case KryptonTextBox ParWorkNumber when string.IsNullOrWhiteSpace(ParWorkNumber.Text):
+                    case KryptonTextBox ParAddrLine1 when string.IsNullOrWhiteSpace(ParAddrLine1.Text):
+                    case KryptonTextBox ParAddrLine2 when string.IsNullOrWhiteSpace(ParAddrLine2.Text):
+                    case KryptonTextBox ParCounty when string.IsNullOrWhiteSpace(ParCounty.Text):
+                    case KryptonTextBox ParPostcode when string.IsNullOrWhiteSpace(ParPostcode.Text):
+                    case KryptonTextBox PreviousSchool when string.IsNullOrWhiteSpace(PreviousSchool.Text):
+                    case KryptonTextBox PointofContact when string.IsNullOrWhiteSpace(PointofContact.Text):
+                    case KryptonTextBox ContactNumber when string.IsNullOrWhiteSpace(ContactNumber.Text):
+                    case KryptonComboBox BehaviourLevel when BehaviourLevel.SelectedItem == null:
+                    case KryptonComboBox Ethnicity when Ethnicity.SelectedItem == null:
+                    case KryptonComboBox Transport when Transport.SelectedItem == null:
+                     // Assuming DateTime.MinValue is your uninitialized state
+                        //KryptonMessageBox.Show($"The field {property.Name} is required.", "Input Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return false;
+                }
+            }
+            return true;
+        }
+
+        public void SubmitStudentAdmission(KryptonTextBox Forename, KryptonTextBox Surname, KryptonComboBox Gender, KryptonDateTimePicker dOB,
+                                            KryptonComboBox Nationality, KryptonTextBox AddressLine1, KryptonTextBox AddressLine2, KryptonTextBox County,
+                                            KryptonTextBox Postcode, KryptonTextBox ParentName, KryptonComboBox ParentRelationship, KryptonCheckBox ParentalResponsibilty,
+                                            KryptonTextBox ParContactNumber, KryptonTextBox ParMobileNumber, KryptonTextBox ParWorkNumber, KryptonTextBox ParAddrLine1,
+                                            KryptonTextBox ParAddrLine2, KryptonTextBox ParCounty, KryptonTextBox ParPostcode, KryptonTextBox PreviousSchool, KryptonTextBox PointofContact,
+                                            KryptonTextBox ContactNumber, KryptonComboBox BehaviourLevel, KryptonComboBox Ethnicity, KryptonCheckBox LearningDifficulties, KryptonComboBox Transport,
+                                            KryptonCheckBox CanWalkHome, KryptonCheckBox SocialServiceFlag, KryptonCheckBox ChildInNeedPlan, KryptonCheckBox ParentsSeperated, KryptonTextBox AdmissionNotes)
+        {
+            if (Forename == null || string.IsNullOrWhiteSpace(Forename.Text) ||
+            Surname == null || string.IsNullOrWhiteSpace(Surname.Text) ||
+            Gender == null || Gender.SelectedItem == null ||
+            dOB == null || dOB.Value == DateTime.MinValue || // Assuming DateTime.MinValue is your uninitialized state
+            Nationality == null || string.IsNullOrWhiteSpace(Nationality.Text) ||
+            AddressLine1 == null || string.IsNullOrWhiteSpace(AddressLine1.Text) ||
+            AddressLine2 == null || string.IsNullOrWhiteSpace(AddressLine2.Text) ||
+            County == null || string.IsNullOrWhiteSpace(County.Text) ||
+            Postcode == null || string.IsNullOrWhiteSpace(Postcode.Text) ||
+            ParentName == null || string.IsNullOrWhiteSpace(ParentName.Text) ||
+            ParentRelationship == null || string.IsNullOrWhiteSpace(ParentRelationship.Text) ||
+            ParContactNumber == null || string.IsNullOrWhiteSpace(ParContactNumber.Text) ||
+            ParAddrLine1 == null || string.IsNullOrWhiteSpace(ParAddrLine1.Text) ||
+            ParAddrLine2 == null || string.IsNullOrWhiteSpace(ParAddrLine2.Text) ||
+            ParCounty == null || string.IsNullOrWhiteSpace(ParCounty.Text) ||
+            ParPostcode == null || string.IsNullOrWhiteSpace(ParPostcode.Text) ||
+            PreviousSchool == null || string.IsNullOrWhiteSpace(PreviousSchool.Text) ||
+            PointofContact == null || string.IsNullOrWhiteSpace(PointofContact.Text) ||
+            ContactNumber == null || string.IsNullOrWhiteSpace(ContactNumber.Text) ||
+            BehaviourLevel == null || string.IsNullOrWhiteSpace(BehaviourLevel.Text) ||
+            Ethnicity == null || string.IsNullOrWhiteSpace(Ethnicity.Text) ||
+            Transport == null || string.IsNullOrWhiteSpace(Transport.Text))
+            {
+                KryptonMessageBox.Show("One or more fields are empty. Please check your input.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
+                return; // Exit the method if validation fails
+            }
+            MessageBox.Show("Pass");
+
+        }
+        //private void SubmitStudentAdmission(StudentAdmissionDetails admissionDetails)
+        //{
+        //    if (!ValidateAdmissionDetails(admissionDetails))
+        //    {
+        //        KryptonMessageBox.Show("One or more fields are empty. Please check your input.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
+        //        return; // Exit the method if validation fails
+        //    }
+        //    KryptonMessageBox.Show("VALID", "Input Validation VALID", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
+        //    // Proceed with the rest of the method if validation passes
+        //}
 
 
     }

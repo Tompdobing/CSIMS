@@ -79,7 +79,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         {
             string pattern = @"^\s*[A-Z]{2}[1-9]{1,2}\s*[1-9][A-Z]{2}\s*$";
             Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
-            return regex.IsMatch(postcode);
+            return regex.IsMatch(postcode); 
         }
 
 

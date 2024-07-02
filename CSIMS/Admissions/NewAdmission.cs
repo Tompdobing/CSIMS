@@ -199,9 +199,9 @@ namespace CSIMS.Admissions
             }
             if (admissionValidations.CheckForDuplicateSubmissions(admisfornametxt, surnametxt) == true)
             {
-                admissionData.SubmitStudentAdmission(surnametxt, admisfornametxt, admisgendercmb, admidob, admisdevicecmb, admislocationtxt,
-                                                     admisTelephonetxt, kryptonCheckBox1, admisaddrl1, admisaddrl2, admiscountytxt,
-                                                     admispostaltxt, admisnotes);
+                //admissionData.SubmitStudentAdmission(surnametxt, admisfornametxt, admisgendercmb, admidob, admisdevicecmb, admislocationtxt,
+                 //                                    admisTelephonetxt, kryptonCheckBox1, admisaddrl1, admisaddrl2, admiscountytxt,
+                 //                                    admispostaltxt, admisnotes);
             }
 
         }
