@@ -156,8 +156,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Memory.Box, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.Memory.Box.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Messagebox, Version=80.23.11.321, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.80.23.11.321\lib\net481\Krypton.Toolkit.Suite.Extended.Messagebox.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Messagebox, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Messagebox.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Messagebox.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Navi.Suite, Version=80.23.11.318, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Navi.Suite.80.23.11.318\lib\net481\Krypton.Toolkit.Suite.Extended.Navi.Suite.dll</HintPath>

@@ -142,6 +142,7 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(774, 793);
             this.panel1.TabIndex = 2;
+            this.panel1.Click += new System.EventHandler(this.panel1_Click);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // groupBox6
@@ -1051,6 +1052,7 @@
             this.Name = "NewAdmissionsImproved";
             this.Text = "NewAdmissionsImproved";
             this.Load += new System.EventHandler(this.NewAdmissionsImproved_Load);
+            this.Click += new System.EventHandler(this.NewAdmissionsImproved_Click);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.groupBox6.ResumeLayout(false);

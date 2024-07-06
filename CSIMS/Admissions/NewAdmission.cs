@@ -42,7 +42,7 @@ namespace CSIMS.Admissions
             admidob.Format = DateTimePickerFormat.Custom;
             admidob.CustomFormat = "dd/MM/yyyy";
             admidob.Value = DateTime.Now;
-            controlSetup.PopulateGenderCombobox(admisgendercmb);
+            //controlSetup.PopulateGenderCombobox(admisgendercmb, this);
             controlSetup.PopulateDeviceType(admisdevicecmb);
             admidob.Validating += admidob_Validating;
             admisLableremaining.Text = "Remaining Characters:\n" + "500";

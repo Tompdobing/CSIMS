@@ -7,6 +7,7 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace CSIMS.BusinessLogic.SettingsManager
@@ -18,7 +19,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
         
         
-        public void PopulateFormNames(Krypton.Toolkit.KryptonComboBox FormName)
+        public void PopulateFormNames(Krypton.Toolkit.KryptonComboBox ControlName)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -31,11 +32,11 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
                 while (sqlDataReader.Read())
                 {
-                    FormName.Items.Add(sqlDataReader[0].ToString());
+                    ControlName.Items.Add(sqlDataReader[0].ToString());
 
                 }
-                FormName.Items.Add("");
-                FormName.Sorted = true;
+                ControlName.Items.Add("");
+                ControlName.Sorted = true;
             }
             catch (Exception EX)
             {
@@ -82,7 +83,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             return result;
         }
 
-        public void PopulateGenderCombobox(Krypton.Toolkit.KryptonComboBox GenderCombo)
+        public void PopulateGenderCombobox(Krypton.Toolkit.KryptonComboBox GenderCombo, KryptonForm Form, Action onLock)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -102,11 +103,27 @@ namespace CSIMS.BusinessLogic.SettingsManager
                
                 GenderCombo.Sorted = true;
             }
+            catch (SqlException SQLEx)
+            {
+                KryptonMessageBox.Show("A SQL Server Exception Occurred and caused a fatal error within CSIMS.\n\n The form will now lock\n\nPlease " +
+                    "contact your Support Engineer at CSIMSHQ\n\nMessage: " + SQLEx.Message, "CSIMSHQ - SQLException", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                foreach (Control item in Form.Controls)
+                {
+                    item.Enabled = false;
+                }
+                onLock?.Invoke();
+            }
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-
+                foreach (Control item in Form.Controls)
+                {
+                    item.Enabled = false;
+                }
+                onLock?.Invoke();
             }
+            
+          
             finally
             {
                 scon.Close();

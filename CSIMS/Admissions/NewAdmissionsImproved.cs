@@ -6,13 +6,14 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using static ScintillaNET.Style;
 
 namespace CSIMS.Admissions
 {
-
     public partial class NewAdmissionsImproved : KryptonForm
     {
         #region Declarations
+
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly ControlSetup controlSetup = new ControlSetup();
@@ -20,9 +21,9 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
         private static readonly StudentAdmissionsConstructor studentAdmissionsConstructor = new StudentAdmissionsConstructor();
-
+        private bool isFormLocked = false;
+        private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
         #endregion
-
         public NewAdmissionsImproved()
         {
             InitializeComponent();
@@ -37,32 +38,35 @@ namespace CSIMS.Admissions
 
         private void FormLoad()
         {
-
             GlobalFormSetup.StaticFormSettings(this);
-            GlobalFormSetup.DynamicFormSettings(this, "Update Admission Details : Classification: Restricted : Area: Staff/Admin");
+            GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
-            controlSetup.PopulateGenderCombobox(AdminStuGen_cmb);
+            SetControlFormat();
+            controlSetup.PopulateGenderCombobox(AdminStuGen_cmb, this, () =>
+            {
+                isFormLocked = true;
+                this.Click += NewAdmissionsImproved_Click;
+            });
+
             controlSetup.PopulateAdmissionsComboboxes(AdmisStuNati_cmb, AdmisParRel_CMB, AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdminStuTransport_cmb);
             AdmisDOB_dtp.Format = DateTimePickerFormat.Custom;
             AdmisDOB_dtp.CustomFormat = "dd/MM/yyyy";
             AdmisDOB_dtp.Value = DateTime.Now;
             AdmisDOB_dtp.Validating += admissDOB_Validating;
-            // SetControlFormas();
-            // StudentAdmissionTextlbl.Text = controlSetup.getControlValue(StudentAdmissionTextlbl.Name);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
-        private void SetControlFormas()
+        private void SetControlFormat()
         {
             foreach (Label item in groupBox1.Controls.OfType<Label>())
             {
                 item.Font = new Font("Trebuchet MS", 10, FontStyle.Bold);
             }
         }
+
         private void CalculateAndSetAge(KryptonDateTimePicker datePicker, KryptonLabel ageLabel)
         {
             DateTime birthDate = datePicker.Value;
@@ -94,7 +98,6 @@ namespace CSIMS.Admissions
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void admissDOB_ValueChanged(object sender, EventArgs e)
@@ -104,7 +107,6 @@ namespace CSIMS.Admissions
 
         private void groupBox1_Enter(object sender, EventArgs e)
         {
-
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
@@ -112,12 +114,10 @@ namespace CSIMS.Admissions
             Controls.Clear();
             InitializeComponent();
             FormLoad();
-
         }
 
         private void kryptonLabel6_Click(object sender, EventArgs e)
         {
-
         }
 
         private void kryptonTextBox1_TextChanged(object sender, EventArgs e)
@@ -128,42 +128,27 @@ namespace CSIMS.Admissions
 
         private void admissDOB_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
-
         }
 
         private void ResetForm()
         {
-
-
         }
 
         private void kryptonScrollBar1_Scroll(object sender, ScrollEventArgs e)
         {
-
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-
             if (!admissionValidations.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
             {
-                
-
             }
-           
-
-
-
-
-
         }
 
         private void postcode_txt_Leave(object sender, EventArgs e)
         {
-
-
-
         }
+
         private void AdmiParSameAdd_ckkbox_CheckedChanged(object sender, EventArgs e)
         {
             //AdmiParSameAdd_ckkbox.CheckedChanged += new EventHandler(AdmiParSameAdd_ckkbox_CheckedChanged);
@@ -192,43 +177,22 @@ namespace CSIMS.Admissions
             }
         }
 
-        private StudentAdmissionsConstructor GatherAdmissionDetails()
-        {
-            StudentAdmissionsConstructor admissionDetails = new StudentAdmissionsConstructor
-            {
-                Forename = AdmisStuForeName_txt, // Assuming txtForename is a KryptonTextBox on your form
-                Surname = AdmisStuSur_txt, // Assuming txtSurname is a KryptonTextBox on your form
-                Gender = AdminStuGen_cmb, // Assuming cmbGender is a KryptonComboBox on your form
-                DOB = AdmisDOB_dtp, // Assuming dtpDOB is a KryptonDateTimePicker on your form
-                Nationality = AdmisStuNati_cmb,
-                AddressLine1 = AdmiStuAddr1_txt,
-                AddressLine2 = AdmiStuAddr2_txt,
-                County = AdmiStuCounty_txt,
-                Postcode = AdmiStuAPostcode_txt,
-                ParentName = AdmisParName_txt,
-                ParentRelationship = AdmisParRel_CMB,
-                ParContactNumber = AdminParCntNum_TXT,
-                ParMobileNumber = AdminParMob_txt,
-                ParWorkNumber = AdminParWorkNum_txt,
-                ParAddrLine1 = AdmiParAddr1_txt,
-                ParAddrLine2 = AdmiParAddr2_txt,
-                ParCounty = AdmiParCounty_txt,
-                ParPostcode = AdmiParPostCode_txt,
-                PreviousSchool = AdmiStuPreSch_txt,
-                PointofContact = AdmiStuPOC_txt,
-                ContactNumber = AdmiStuSchConNum_txt,
-                BehaviourLevel = AdmiStudBeh_cmb,
-                Ethnicity = AdmiStudEthni_cmb,
-                Transport = AdminStuTransport_cmb
-                // Populate other properties similarly...
-            };
 
-            return admissionDetails;
+        private void panel1_Click(object sender, EventArgs e)
+        {
+            if (panel1.Enabled == false)
+            {
+                MessageBox.Show("locked");
+            }
         }
 
+        private void NewAdmissionsImproved_Click(object sender, EventArgs e)
+        {
+            if (isFormLocked)
+            {
+                KryptonMessageBox.Show("An exception occurred during the form setup and has locked the form. \n\nClose and Reopen this form to try again.", "CSIMSHQ - Locked Form", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
 
-
-
+            }
+        }
     }
 }
-
