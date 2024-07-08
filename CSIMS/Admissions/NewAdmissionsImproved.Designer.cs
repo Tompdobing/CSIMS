@@ -920,6 +920,7 @@
             this.AdmisDOB_dtp.StateCommon.Border.Width = 3;
             this.AdmisDOB_dtp.TabIndex = 12;
             this.AdmisDOB_dtp.ValueChanged += new System.EventHandler(this.admissDOB_ValueChanged);
+            this.AdmisDOB_dtp.Leave += new System.EventHandler(this.AdmisDOB_dtp_Leave);
             this.AdmisDOB_dtp.Validating += new System.ComponentModel.CancelEventHandler(this.admissDOB_Validating);
             // 
             // kryptonLabel3

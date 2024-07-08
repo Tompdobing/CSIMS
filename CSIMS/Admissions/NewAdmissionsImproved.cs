@@ -91,9 +91,39 @@ namespace CSIMS.Admissions
             ageLabel.Text = $"{years} Years {months} Months";
         }
 
+        private bool CheckStudentAgeForSchool(KryptonDateTimePicker datePicker)
+        {
+            DateTime birthDate = datePicker.Value;
+            // Define the date ranges for school start
+            DateTime startRange2011 = new DateTime(2011, 9, 1);
+            DateTime endRange2011 = new DateTime(2012, 8, 31);
+            DateTime startRange2012 = new DateTime(2012, 9, 1);
+            DateTime endRange2012 = new DateTime(2013, 8, 31);
+
+            // Check if the birthdate falls within the 2011-2012 range
+            if (birthDate >= startRange2011 && birthDate <= endRange2011)
+            {
+                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                return true;
+            }
+            // Check if the birthdate falls within the 2012-2013 range
+            else if (birthDate >= startRange2012 && birthDate <= endRange2012)
+            {
+                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2012-2013 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                return false;
+            }
+            else
+            {
+                KryptonMessageBox.Show("The student does not fall within the correct age range for starting school in the specified academic years.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                return false;
+            }
+        }
+
+
         private void admdateofbirth_ValueChanged(object sender, EventArgs e)
         {
             CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
+            
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
@@ -103,6 +133,7 @@ namespace CSIMS.Admissions
         private void admissDOB_ValueChanged(object sender, EventArgs e)
         {
             CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
+            CheckStudentAgeForSchool(AdmisDOB_dtp);
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -142,6 +173,11 @@ namespace CSIMS.Admissions
         {
             if (!admissionValidations.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
             {
+                return;
+            }
+            if (!CheckStudentAgeForSchool(AdmisDOB_dtp))
+            {
+                return;
             }
         }
 
@@ -193,6 +229,12 @@ namespace CSIMS.Admissions
                 KryptonMessageBox.Show("An exception occurred during the form setup and has locked the form. \n\nClose and Reopen this form to try again.", "CSIMSHQ - Locked Form", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
 
             }
+        }
+
+        private void AdmisDOB_dtp_Leave(object sender, EventArgs e)
+        {
+           
+            CheckStudentAgeForSchool(AdmisDOB_dtp);
         }
     }
 }
