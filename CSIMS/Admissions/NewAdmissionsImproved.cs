@@ -67,7 +67,7 @@ namespace CSIMS.Admissions
             }
         }
 
-        private void CalculateAndSetAge(KryptonDateTimePicker datePicker, KryptonLabel ageLabel)
+        private void CalculateAndSetAge(KryptonDateTimePicker datePicker, Label ageLabel)
         {
             DateTime birthDate = datePicker.Value;
             DateTime today = DateTime.Today;
@@ -103,18 +103,24 @@ namespace CSIMS.Admissions
             // Check if the birthdate falls within the 2011-2012 range
             if (birthDate >= startRange2011 && birthDate <= endRange2011)
             {
-                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                //KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
+
+                toolStripButton1.Enabled = false;
+                AdminStuAge_lbl.ForeColor = Color.Red;
                 return true;
             }
             // Check if the birthdate falls within the 2012-2013 range
             else if (birthDate >= startRange2012 && birthDate <= endRange2012)
             {
-                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2012-2013 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2012-2013 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error);
                 return false;
             }
             else
             {
-                KryptonMessageBox.Show("The student does not fall within the correct age range for starting school in the specified academic years.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
+                KryptonMessageBox.Show("The student does not fall within the correct age range for starting school in the specified academic years.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error);
+                toolStripButton1.Enabled = true;
+                AdminStuAge_lbl.ForeColor = Color.Black;
                 return false;
             }
         }
@@ -122,7 +128,7 @@ namespace CSIMS.Admissions
 
         private void admdateofbirth_ValueChanged(object sender, EventArgs e)
         {
-            CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
+            CalculateAndSetAge(AdmisDOB_dtp, AdminStuAge_lbl);
             
         }
 
@@ -132,8 +138,8 @@ namespace CSIMS.Admissions
 
         private void admissDOB_ValueChanged(object sender, EventArgs e)
         {
-            CalculateAndSetAge(AdmisDOB_dtp, kryptonLabel4);
-            CheckStudentAgeForSchool(AdmisDOB_dtp);
+            CalculateAndSetAge(AdmisDOB_dtp, AdminStuAge_lbl);
+            //CheckStudentAgeForSchool(AdmisDOB_dtp);
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
