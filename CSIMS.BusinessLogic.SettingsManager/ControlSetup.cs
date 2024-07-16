@@ -161,7 +161,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         }
 
         public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel, 
-                                                KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode)
+                                                KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode, KryptonComboBox MotherTounge)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -218,6 +218,14 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
                     }
                     TranspotrMode.Sorted = true;
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        MotherTounge.Items.Add(sqlDataReader[0].ToString());
+
+                    }
                 }
             }
             catch (Exception EX)

@@ -6,7 +6,6 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using static ScintillaNET.Style;
 
 namespace CSIMS.Admissions
 {
@@ -20,7 +19,7 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsData admissionData = new AdmissionsData();
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
-        private static readonly StudentAdmissionsConstructor studentAdmissionsConstructor = new StudentAdmissionsConstructor();
+
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
         #endregion
@@ -48,7 +47,7 @@ namespace CSIMS.Admissions
                 this.Click += NewAdmissionsImproved_Click;
             });
 
-            controlSetup.PopulateAdmissionsComboboxes(AdmisStuNati_cmb, AdmisParRel_CMB, AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdminStuTransport_cmb);
+            controlSetup.PopulateAdmissionsComboboxes(AdmisStuNati_cmb, AdmisParRel_CMB, AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdminStuTransport_cmb, admistuMotherT_cmb);
             AdmisDOB_dtp.Format = DateTimePickerFormat.Custom;
             AdmisDOB_dtp.CustomFormat = "dd/MM/yyyy";
             AdmisDOB_dtp.Value = DateTime.Now;
@@ -106,8 +105,8 @@ namespace CSIMS.Admissions
                 //KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
                 KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
 
-                toolStripButton1.Enabled = false;
-                AdminStuAge_lbl.ForeColor = Color.Red;
+                toolStripButton1.Enabled = true;
+                AdminStuAge_lbl.ForeColor = Color.DarkGreen;
                 return true;
             }
             // Check if the birthdate falls within the 2012-2013 range
@@ -129,7 +128,7 @@ namespace CSIMS.Admissions
         private void admdateofbirth_ValueChanged(object sender, EventArgs e)
         {
             CalculateAndSetAge(AdmisDOB_dtp, AdminStuAge_lbl);
-            
+
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
@@ -148,9 +147,10 @@ namespace CSIMS.Admissions
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            Controls.Clear();
-            InitializeComponent();
-            FormLoad();
+            //Controls.Clear();
+            //InitializeComponent();
+            //FormLoad();
+            PopulateControlsRandomly(this);
         }
 
         private void kryptonLabel6_Click(object sender, EventArgs e)
@@ -181,10 +181,18 @@ namespace CSIMS.Admissions
             {
                 return;
             }
-            if (!CheckStudentAgeForSchool(AdmisDOB_dtp))
+            if (CheckStudentAgeForSchool(AdmisDOB_dtp) == false)
             {
                 return;
             }
+
+                admissionData.SubmitStudentAdmission(AdmisStuForeName_txt, AdmisStuSur_txt, AdminStuGen_cmb, AdmisDOB_dtp, AdmisStuNati_cmb, AdmiStuAddr1_txt, AdmiStuAddr2_txt, AdmiStuCounty_txt, AdmiStuAPostcode_txt, AdmisParName_txt
+            , AdmisParRel_CMB, AdmiParPR_ckbox, AdminParCntNum_TXT, AdminParMob_txt, AdminParWorkNum_txt, AdmiParAddr1_txt, AdmiParAddr2_txt, AdmiParCounty_txt, AdmiParPostCode_txt, AdmiStuPreSch_txt, AdmiStuPOC_txt, AdmiStuSchConNum_txt
+            , AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdmiStuL, AdmiStudEthni_cmb, AdminStuTransport_cmb, AdmiStuWalkHomeFlag_cmb, AdmiStuSocialSF, admistuChildNPlan, admistuParSep, AdmisStudNotes_txt,
+            admistuMotherT_cmb);
+
+
+
         }
 
         private void postcode_txt_Leave(object sender, EventArgs e)
@@ -239,8 +247,55 @@ namespace CSIMS.Admissions
 
         private void AdmisDOB_dtp_Leave(object sender, EventArgs e)
         {
-           
+
             CheckStudentAgeForSchool(AdmisDOB_dtp);
         }
+        private void PopulateControlsRandomly(Form form)
+        {
+            Random random = new Random();
+
+            // Method to generate a random string
+            string GenerateRandomString(int length)
+            {
+                const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                return new string(Enumerable.Repeat(chars, length)
+                  .Select(s => s[random.Next(s.Length)]).ToArray());
+            }
+
+            // Recursive method to handle controls within containers
+            void HandleControls(Control.ControlCollection controls)
+            {
+                foreach (Control control in controls)
+                {
+                    if (control is TextBox textBox)
+                    {
+                        // Populate TextBox with a random string
+                        textBox.Text = GenerateRandomString(10); // Example: 10 characters long
+                    }
+                    else if (control is ComboBox comboBox)
+                    {
+                        // Select a random item from the ComboBox
+                        if (comboBox.Items.Count > 0)
+                        {
+                            comboBox.SelectedIndex = random.Next(0, comboBox.Items.Count);
+                        }
+                    }
+                    else if (control is CheckBox checkBox)
+                    {
+                        // Check the CheckBox
+                        checkBox.Checked = true;
+                    }
+                    else if (control.HasChildren)
+                    {
+                        // If the control has children, recursively handle them
+                        HandleControls(control.Controls);
+                    }
+                }
+            }
+
+            HandleControls(form.Controls);
+        }
+
+
     }
 }

@@ -92,6 +92,7 @@
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.charlbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.AdminStuAge_lbl = new System.Windows.Forms.Label();
             this.AdmisStuNati_cmb = new Krypton.Toolkit.KryptonComboBox();
             this.kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             this.dobdtp = new Krypton.Toolkit.KryptonLabel();
@@ -107,7 +108,8 @@
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.AdminStuAge_lbl = new System.Windows.Forms.Label();
+            this.admistuMotherT_cmb = new Krypton.Toolkit.KryptonComboBox();
+            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             this.panel1.SuspendLayout();
             this.groupBox6.SuspendLayout();
             this.groupBox5.SuspendLayout();
@@ -124,6 +126,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.AdminStuGen_cmb)).BeginInit();
             this.kryptonToolStrip1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admistuMotherT_cmb)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -138,7 +141,7 @@
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(this.label5);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 34);
+            this.panel1.Location = new System.Drawing.Point(0, 68);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(774, 793);
             this.panel1.TabIndex = 2;
@@ -149,9 +152,9 @@
             // 
             this.groupBox6.Controls.Add(this.AdmisStudNotes_txt);
             this.groupBox6.Controls.Add(this.kryptonLabel35);
-            this.groupBox6.Location = new System.Drawing.Point(6, 1231);
+            this.groupBox6.Location = new System.Drawing.Point(6, 1221);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(743, 214);
+            this.groupBox6.Size = new System.Drawing.Size(743, 224);
             this.groupBox6.TabIndex = 34;
             this.groupBox6.TabStop = false;
             this.groupBox6.Text = "Previous School Details";
@@ -182,6 +185,8 @@
             // 
             // groupBox5
             // 
+            this.groupBox5.Controls.Add(this.admistuMotherT_cmb);
+            this.groupBox5.Controls.Add(this.kryptonLabel4);
             this.groupBox5.Controls.Add(this.kryptonLabel31);
             this.groupBox5.Controls.Add(this.admistuParSep);
             this.groupBox5.Controls.Add(this.kryptonLabel30);
@@ -196,16 +201,16 @@
             this.groupBox5.Controls.Add(this.kryptonLabel26);
             this.groupBox5.Controls.Add(this.kryptonLabel27);
             this.groupBox5.Controls.Add(this.kryptonLabel28);
-            this.groupBox5.Location = new System.Drawing.Point(6, 976);
+            this.groupBox5.Location = new System.Drawing.Point(9, 936);
             this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(743, 249);
+            this.groupBox5.Size = new System.Drawing.Size(743, 279);
             this.groupBox5.TabIndex = 35;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "AdditionalInfo";
             // 
             // kryptonLabel31
             // 
-            this.kryptonLabel31.Location = new System.Drawing.Point(1, 206);
+            this.kryptonLabel31.Location = new System.Drawing.Point(9, 246);
             this.kryptonLabel31.Name = "kryptonLabel31";
             this.kryptonLabel31.Size = new System.Drawing.Size(154, 23);
             this.kryptonLabel31.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -214,7 +219,7 @@
             // 
             // admistuParSep
             // 
-            this.admistuParSep.Location = new System.Drawing.Point(192, 206);
+            this.admistuParSep.Location = new System.Drawing.Point(193, 246);
             this.admistuParSep.Name = "admistuParSep";
             this.admistuParSep.Size = new System.Drawing.Size(19, 13);
             this.admistuParSep.TabIndex = 49;
@@ -222,7 +227,7 @@
             // 
             // kryptonLabel30
             // 
-            this.kryptonLabel30.Location = new System.Drawing.Point(2, 177);
+            this.kryptonLabel30.Location = new System.Drawing.Point(9, 217);
             this.kryptonLabel30.Name = "kryptonLabel30";
             this.kryptonLabel30.Size = new System.Drawing.Size(135, 23);
             this.kryptonLabel30.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -231,7 +236,7 @@
             // 
             // admistuChildNPlan
             // 
-            this.admistuChildNPlan.Location = new System.Drawing.Point(193, 177);
+            this.admistuChildNPlan.Location = new System.Drawing.Point(194, 217);
             this.admistuChildNPlan.Name = "admistuChildNPlan";
             this.admistuChildNPlan.Size = new System.Drawing.Size(19, 13);
             this.admistuChildNPlan.TabIndex = 47;
@@ -239,7 +244,7 @@
             // 
             // kryptonLabel29
             // 
-            this.kryptonLabel29.Location = new System.Drawing.Point(2, 148);
+            this.kryptonLabel29.Location = new System.Drawing.Point(6, 188);
             this.kryptonLabel29.Name = "kryptonLabel29";
             this.kryptonLabel29.Size = new System.Drawing.Size(166, 23);
             this.kryptonLabel29.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -248,7 +253,7 @@
             // 
             // AdmiStuSocialSF
             // 
-            this.AdmiStuSocialSF.Location = new System.Drawing.Point(193, 148);
+            this.AdmiStuSocialSF.Location = new System.Drawing.Point(194, 188);
             this.AdmiStuSocialSF.Name = "AdmiStuSocialSF";
             this.AdmiStuSocialSF.Size = new System.Drawing.Size(19, 13);
             this.AdmiStuSocialSF.TabIndex = 45;
@@ -346,7 +351,7 @@
             this.groupBox4.Controls.Add(this.kryptonLabel22);
             this.groupBox4.Controls.Add(this.kryptonLabel23);
             this.groupBox4.Controls.Add(this.kryptonLabel24);
-            this.groupBox4.Location = new System.Drawing.Point(6, 818);
+            this.groupBox4.Location = new System.Drawing.Point(9, 778);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(743, 152);
             this.groupBox4.TabIndex = 33;
@@ -468,7 +473,7 @@
             this.groupBox3.Controls.Add(this.kryptonLabel7);
             this.groupBox3.Controls.Add(this.kryptonLabel8);
             this.groupBox3.Controls.Add(this.kryptonLabel9);
-            this.groupBox3.Location = new System.Drawing.Point(6, 408);
+            this.groupBox3.Location = new System.Drawing.Point(9, 385);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(743, 387);
             this.groupBox3.TabIndex = 33;
@@ -732,7 +737,7 @@
             this.groupBox2.Controls.Add(this.kryptonLabel15);
             this.groupBox2.Controls.Add(this.kryptonLabel16);
             this.groupBox2.Controls.Add(this.kryptonLabel17);
-            this.groupBox2.Location = new System.Drawing.Point(6, 238);
+            this.groupBox2.Location = new System.Drawing.Point(9, 215);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(740, 164);
             this.groupBox2.TabIndex = 30;
@@ -804,7 +809,7 @@
             // 
             // kryptonLabel15
             // 
-            this.kryptonLabel15.Location = new System.Drawing.Point(9, 86);
+            this.kryptonLabel15.Location = new System.Drawing.Point(6, 86);
             this.kryptonLabel15.Name = "kryptonLabel15";
             this.kryptonLabel15.Size = new System.Drawing.Size(69, 23);
             this.kryptonLabel15.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -834,9 +839,9 @@
             this.statusStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.charlbl});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 2168);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 1445);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1124, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(757, 22);
             this.statusStrip1.TabIndex = 20;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -858,13 +863,23 @@
             this.groupBox1.Controls.Add(this.AdmisStuSur_txt);
             this.groupBox1.Controls.Add(this.kryptonLabel1);
             this.groupBox1.Controls.Add(this.kryptonLabel2);
-            this.groupBox1.Location = new System.Drawing.Point(6, 29);
+            this.groupBox1.Location = new System.Drawing.Point(10, 6);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(740, 203);
             this.groupBox1.TabIndex = 10;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Personal Information";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
+            // 
+            // AdminStuAge_lbl
+            // 
+            this.AdminStuAge_lbl.AutoSize = true;
+            this.AdminStuAge_lbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdminStuAge_lbl.Location = new System.Drawing.Point(479, 140);
+            this.AdminStuAge_lbl.Name = "AdminStuAge_lbl";
+            this.AdminStuAge_lbl.Size = new System.Drawing.Size(42, 20);
+            this.AdminStuAge_lbl.TabIndex = 32;
+            this.AdminStuAge_lbl.Text = "Age:";
             // 
             // AdmisStuNati_cmb
             // 
@@ -1031,25 +1046,39 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(774, 34);
+            this.panel2.Size = new System.Drawing.Size(774, 68);
             this.panel2.TabIndex = 3;
             // 
-            // AdminStuAge_lbl
+            // admistuMotherT_cmb
             // 
-            this.AdminStuAge_lbl.AutoSize = true;
-            this.AdminStuAge_lbl.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdminStuAge_lbl.Location = new System.Drawing.Point(479, 140);
-            this.AdminStuAge_lbl.Name = "AdminStuAge_lbl";
-            this.AdminStuAge_lbl.Size = new System.Drawing.Size(42, 20);
-            this.AdminStuAge_lbl.TabIndex = 32;
-            this.AdminStuAge_lbl.Text = "Age:";
+            this.admistuMotherT_cmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.admistuMotherT_cmb.DropDownWidth = 282;
+            this.admistuMotherT_cmb.IntegralHeight = false;
+            this.admistuMotherT_cmb.Location = new System.Drawing.Point(190, 149);
+            this.admistuMotherT_cmb.Name = "admistuMotherT_cmb";
+            this.admistuMotherT_cmb.Size = new System.Drawing.Size(286, 25);
+            this.admistuMotherT_cmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.admistuMotherT_cmb.StateCommon.ComboBox.Border.Width = 3;
+            this.admistuMotherT_cmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.admistuMotherT_cmb.TabIndex = 52;
+            // 
+            // kryptonLabel4
+            // 
+            this.kryptonLabel4.Location = new System.Drawing.Point(7, 151);
+            this.kryptonLabel4.Name = "kryptonLabel4";
+            this.kryptonLabel4.Size = new System.Drawing.Size(123, 23);
+            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel4.TabIndex = 51;
+            this.kryptonLabel4.Values.Text = "Mother Tounge";
             // 
             // NewAdmissionsImproved
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(774, 827);
+            this.ClientSize = new System.Drawing.Size(774, 861);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "NewAdmissionsImproved";
@@ -1082,6 +1111,7 @@
             this.kryptonToolStrip1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.admistuMotherT_cmb)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1167,5 +1197,7 @@
         private Krypton.Toolkit.KryptonTextBox AdmisStudNotes_txt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel35;
         private System.Windows.Forms.Label AdminStuAge_lbl;
+        private Krypton.Toolkit.KryptonComboBox admistuMotherT_cmb;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel4;
     }
 }
