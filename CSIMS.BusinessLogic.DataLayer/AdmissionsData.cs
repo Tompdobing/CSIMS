@@ -1,11 +1,13 @@
 ﻿using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
+using Krypton.Toolkit.Suite.Extended.Data.Visualisation.ScottPlot;
 using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Security.Cryptography.X509Certificates;
 using System.Windows.Forms;
-using static CSIMS.BusinessLogic.DataLayer.StudentAdmissionsConstructor;
+using static Microsoft.WindowsAPICodePack.Shell.PropertySystem.SystemProperties.System;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -31,6 +33,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// <param name="AddrLine2">The second line of the student's address.</param>
         /// <param name="County">The county of the student's address.</param>
         /// <param name="postalCode">The postal code of the student's address.</param>
+        /// <param name="AdmissionsNotes">The admissions notes for the student.</param>
         public void VOIDSubmitStudentAdmission(KryptonTextBox surname, KryptonTextBox forename, KryptonComboBox Gender, KryptonDateTimePicker DOB,
                                     KryptonComboBox Device, KryptonTextBox Location, KryptonTextBox TelephoneNumber, KryptonCheckBox main,
                                     KryptonTextBox AddrLine1, KryptonTextBox AddrLine2, KryptonTextBox County, KryptonTextBox postalCode,
@@ -159,6 +162,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// Retrieves student admission records from the database.
         /// </summary>
         /// <returns>A DataTable containing the student admission records.</returns>
+        /// <example> </example>
         public DataTable GetDataFromDatabase()
         {
             DataTable dt = new DataTable();
@@ -194,9 +198,12 @@ namespace CSIMS.BusinessLogic.DataLayer
                 }
             }
             return dt;
-            //return dt;
         }
 
+        /// <summary>
+        /// Retrieves all student admissions from the database and displays them in the provided DataGridView.
+        /// </summary>
+        /// <param name="dataGridView">The DataGridView where the student admissions data will be displayed.</param>
         public void PopulateAdmissionstoDataGridView(KryptonAdvancedDataGridView dataGridView)
         {
             var sqlConnection = new SqlConnection(connectionString);
@@ -218,7 +225,6 @@ namespace CSIMS.BusinessLogic.DataLayer
                     dataGridView.DataSource = customers;
                 }
 
-                //dataGridView.ReadOnly = true;
                 dataGridView.AllowUserToAddRows = false;
 
                 foreach (DataGridViewColumn column in dataGridView.Columns)
@@ -244,59 +250,58 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-        private bool ValidateAdmissionDetails(StudentAdmissionsConstructor details)
-        {
-            var properties = details.GetType().GetProperties();
-            foreach (var property in properties)
-            {
-                var value = property.GetValue(details);
-                switch (value)
-                {
-                    case KryptonTextBox Forename when string.IsNullOrWhiteSpace(Forename.Text):
-                    case KryptonTextBox Surname when string.IsNullOrWhiteSpace(Surname.Text):
-                    case KryptonComboBox Gender when Gender.SelectedItem == null:
-                    case KryptonDateTimePicker dOB when dOB.Value == DateTime.MinValue:
-                    case KryptonComboBox Nationality when Nationality.SelectedItem == null:
-                    case KryptonTextBox AddressLine1 when string.IsNullOrWhiteSpace(AddressLine1.Text):
-                    case KryptonTextBox AddressLine2 when string.IsNullOrWhiteSpace(AddressLine2.Text):
-                    case KryptonTextBox County when string.IsNullOrWhiteSpace(County.Text):
-                    case KryptonTextBox Postcode when string.IsNullOrWhiteSpace(Postcode.Text):
-                    case KryptonTextBox ParentName when string.IsNullOrWhiteSpace(ParentName.Text):
-                    case KryptonComboBox ParentRelationship when ParentRelationship.SelectedItem == null:
-                    case KryptonTextBox ParContactNumber when string.IsNullOrWhiteSpace(ParContactNumber.Text):
-                    case KryptonTextBox ParMobileNumber when string.IsNullOrWhiteSpace(ParMobileNumber.Text):
-                    case KryptonTextBox ParWorkNumber when string.IsNullOrWhiteSpace(ParWorkNumber.Text):
-                    case KryptonTextBox ParAddrLine1 when string.IsNullOrWhiteSpace(ParAddrLine1.Text):
-                    case KryptonTextBox ParAddrLine2 when string.IsNullOrWhiteSpace(ParAddrLine2.Text):
-                    case KryptonTextBox ParCounty when string.IsNullOrWhiteSpace(ParCounty.Text):
-                    case KryptonTextBox ParPostcode when string.IsNullOrWhiteSpace(ParPostcode.Text):
-                    case KryptonTextBox PreviousSchool when string.IsNullOrWhiteSpace(PreviousSchool.Text):
-                    case KryptonTextBox PointofContact when string.IsNullOrWhiteSpace(PointofContact.Text):
-                    case KryptonTextBox ContactNumber when string.IsNullOrWhiteSpace(ContactNumber.Text):
-                    case KryptonComboBox BehaviourLevel when BehaviourLevel.SelectedItem == null:
-                    case KryptonComboBox Ethnicity when Ethnicity.SelectedItem == null:
-                    case KryptonComboBox Transport when Transport.SelectedItem == null:
-                     // Assuming DateTime.MinValue is your uninitialized state
-                        //KryptonMessageBox.Show($"The field {property.Name} is required.", "Input Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return false;
-                }
-            }
-            return true;
-        }
+       
 
-        public void SubmitStudentAdmission(KryptonTextBox Forename, KryptonTextBox Surname, KryptonComboBox Gender, KryptonDateTimePicker dOB,
+        
+        /// Submits a student admission to the database.
+        /// </summary>
+        /// <param name="Forename">The forename of the student.</param>
+        /// <param name="Surname">The surname of the student.</param>
+        /// <param name="Gender">The gender of the student.</param>
+        /// <param name="DOB">The date of birth of the student.</param>
+        /// <param name="Nationality">The nationality of the student.</param>
+        /// <param name="AddressLine1">The first line of the student's address.</param>
+        /// <param name="AddressLine2">The second line of the student's address.</param>
+        /// <param name="County">The county of the student's address.</param>
+        /// <param name="Postcode">The postcode of the student's address.</param>
+        /// <param name="ParentName">The name of the student's parent.</param>
+        /// <param name="ParentRelationship">The relationship of the student's parent.</param>
+        /// <param name="ParentalResponsibilty">Indicates if the student's parent has parental responsibility.</param>
+        /// <param name="ParContactNumber">The contact number of the student's parent.</param>
+        /// <param name="ParMobileNumber">The mobile number of the student's parent.</param>
+        /// <param name="ParWorkNumber">The work number of the student's parent.</param>
+        /// <param name="ParAddrLine1">The first line of the student's parent's address.</param>
+        /// <param name="ParAddrLine2">The second line of the student's parent's address.</param>
+        /// <param name="ParCounty">The county of the student's parent's address.</param>
+        /// <param name="ParPostcode">The postcode of the student's parent's address.</param>
+        /// <param name="PreviousSchool">The previous school of the student.</param>
+        /// <param name="PointofContact">The point of contact for the student.</param>
+        /// <param name="ContactNumber">The contact number for the student.</param>
+        /// <param name="BehaviourLevel">The behavior level of the student.</param>
+        /// <param name="Ethnicity">The ethnicity of the student.</param>
+        /// <param name="LearningDifficulties">Indicates if the student has learning difficulties.</param>
+        /// <param name="Religion">The religion of the student.</param>
+        /// <param name="Transport">The mode of transport for the student.</param>
+        /// <param name="CanWalkHome">Indicates if the student can walk home.</param>
+        /// <param name="SocialServiceFlag">Indicates if the student has a social service flag.</param>
+        /// <param name="ChildInNeedPlan">Indicates if the student has a child in need plan.</param>
+        /// <param name="ParentsSeperated">Indicates if the student's parents are separated.</param>
+        /// <param name="AdmissionNotes">The admission notes for the student.</param>
+        /// <param name="MotherTongue">The mother tongue of the student.</param>
+        public void SubmitStudentAdmission(KryptonTextBox Forename, KryptonTextBox Surname, KryptonComboBox Gender, KryptonDateTimePicker DOB,
                                             KryptonComboBox Nationality, KryptonTextBox AddressLine1, KryptonTextBox AddressLine2, KryptonTextBox County,
                                             KryptonTextBox Postcode, KryptonTextBox ParentName, KryptonComboBox ParentRelationship, KryptonCheckBox ParentalResponsibilty,
                                             KryptonTextBox ParContactNumber, KryptonTextBox ParMobileNumber, KryptonTextBox ParWorkNumber, KryptonTextBox ParAddrLine1,
                                             KryptonTextBox ParAddrLine2, KryptonTextBox ParCounty, KryptonTextBox ParPostcode, KryptonTextBox PreviousSchool, KryptonTextBox PointofContact,
-                                            KryptonTextBox ContactNumber, KryptonComboBox BehaviourLevel, KryptonComboBox Ethnicity, KryptonCheckBox LearningDifficulties, KryptonComboBox Transport,
-                                            KryptonCheckBox CanWalkHome, KryptonCheckBox SocialServiceFlag, KryptonCheckBox ChildInNeedPlan, KryptonCheckBox ParentsSeperated, KryptonTextBox AdmissionNotes)
+                                            KryptonTextBox ContactNumber, KryptonComboBox BehaviourLevel, KryptonComboBox Ethnicity, KryptonCheckBox LearningDifficulties, KryptonComboBox Religion, KryptonComboBox Transport,
+                                            KryptonCheckBox CanWalkHome, KryptonCheckBox SocialServiceFlag, KryptonCheckBox ChildInNeedPlan, KryptonCheckBox ParentsSeperated, KryptonTextBox AdmissionNotes,
+                                            KryptonComboBox MotherTongue)
         {
             if (Forename == null || string.IsNullOrWhiteSpace(Forename.Text) ||
             Surname == null || string.IsNullOrWhiteSpace(Surname.Text) ||
             Gender == null || Gender.SelectedItem == null ||
-            dOB == null || dOB.Value == DateTime.MinValue || // Assuming DateTime.MinValue is your uninitialized state
-            Nationality == null || string.IsNullOrWhiteSpace(Nationality.Text) ||
+            DOB == null || DOB.Value == DateTime.MinValue ||
+            Nationality == null || Nationality.SelectedItem == null ||
             AddressLine1 == null || string.IsNullOrWhiteSpace(AddressLine1.Text) ||
             AddressLine2 == null || string.IsNullOrWhiteSpace(AddressLine2.Text) ||
             County == null || string.IsNullOrWhiteSpace(County.Text) ||
@@ -318,20 +323,79 @@ namespace CSIMS.BusinessLogic.DataLayer
                 KryptonMessageBox.Show("One or more fields are empty. Please check your input.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
                 return; // Exit the method if validation fails
             }
-            MessageBox.Show("Pass");
+            var sqlConnection = new SqlConnection(connectionString);
+            try
+                {
+                    sqlConnection.Open();
+                    SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
+                    {
+                        CommandType = CommandType.StoredProcedure
+                    };
 
-        }
-        //private void SubmitStudentAdmission(StudentAdmissionDetails admissionDetails)
-        //{
-        //    if (!ValidateAdmissionDetails(admissionDetails))
-        //    {
-        //        KryptonMessageBox.Show("One or more fields are empty. Please check your input.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
-        //        return; // Exit the method if validation fails
-        //    }
-        //    KryptonMessageBox.Show("VALID", "Input Validation VALID", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
-        //    // Proceed with the rest of the method if validation passes
-        //}
+                                              
+                         sqlCommand.Parameters.Add("@AddressLine1", SqlDbType.NVarChar).Value = AddressLine1.Text;
+                        sqlCommand.Parameters.Add("@AddressLine2", SqlDbType.NVarChar).Value = AddressLine2.Text;
+                        sqlCommand.Parameters.Add("@AdmissionNotes", SqlDbType.NVarChar).Value = AdmissionNotes.Text;
+                        sqlCommand.Parameters.Add("@BehaviourLevel", SqlDbType.Int).Value = BehaviourLevel.SelectedIndex;
+                        sqlCommand.Parameters.Add("@CanWalkHome", SqlDbType.Int).Value = CanWalkHome.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@ChildInNeedPlan", SqlDbType.Int).Value = ChildInNeedPlan.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@County", SqlDbType.NVarChar).Value = County.Text;
+                        sqlCommand.Parameters.Add("@CreatedBy", SqlDbType.NVarChar).Value = "CSIMS.HQ";
+                        sqlCommand.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = DOB.Value;
+                        sqlCommand.Parameters.Add("@Ethnicity", SqlDbType.Int).Value = Ethnicity.SelectedIndex;
+                        sqlCommand.Parameters.Add("@Forename", SqlDbType.NVarChar).Value = Forename.Text;
+                        sqlCommand.Parameters.Add("@Gender", SqlDbType.Int).Value = Gender.SelectedIndex;
+                        sqlCommand.Parameters.Add("@LearningDifficulties", SqlDbType.Int).Value = LearningDifficulties.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@MiddleName", SqlDbType.NVarChar).Value = "";
+                        sqlCommand.Parameters.Add("@ModeOfTransport", SqlDbType.Int).Value = Transport.SelectedIndex;
+                        sqlCommand.Parameters.Add("@MotherLanguage", SqlDbType.Int).Value = MotherTongue.SelectedIndex;
+                        sqlCommand.Parameters.Add("@Nationality", SqlDbType.Int).Value = Nationality.SelectedIndex;
+                        sqlCommand.Parameters.Add("@ParentAddressLine1", SqlDbType.NVarChar).Value = ParAddrLine1.Text;
+                        sqlCommand.Parameters.Add("@ParentAddressLine2", SqlDbType.NVarChar).Value = ParAddrLine2.Text;
+                        sqlCommand.Parameters.Add("@ParentContactNumber", SqlDbType.NVarChar).Value = ParContactNumber.Text;
+                        sqlCommand.Parameters.Add("@ParentCounty", SqlDbType.NVarChar).Value = ParCounty.Text;
+                        sqlCommand.Parameters.Add("@ParentMobileNumber", SqlDbType.NVarChar).Value = ParMobileNumber.Text;
+                        sqlCommand.Parameters.Add("@ParentName", SqlDbType.NVarChar).Value = ParentName.Text;
+                        sqlCommand.Parameters.Add("@ParentPostalCode", SqlDbType.NVarChar).Value = ParPostcode.Text;
+                        sqlCommand.Parameters.Add("@ParentResponsibility", SqlDbType.Int).Value = ParentalResponsibilty.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@Parentseperated", SqlDbType.Int).Value = ParentsSeperated.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@ParentWorkNumber", SqlDbType.NVarChar).Value = ParWorkNumber.Text;
+                        sqlCommand.Parameters.Add("@PointofContact", SqlDbType.NVarChar).Value = PointofContact.Text;
+                        sqlCommand.Parameters.Add("@PostalCode", SqlDbType.NVarChar).Value = Postcode.Text;
+                        sqlCommand.Parameters.Add("@PreviousSchool", SqlDbType.NVarChar).Value = PreviousSchool.Text;
+                        sqlCommand.Parameters.Add("@relationship", SqlDbType.Int).Value = ParentRelationship.SelectedIndex;
+                        //sqlCommand.Parameters.Add("@Religion", SqlDbType.Int).Value = Religion.SelectedIndex;
+                        sqlCommand.Parameters.Add("@SchoolContactNumber", SqlDbType.NVarChar).Value = ContactNumber.Text;
+                        sqlCommand.Parameters.Add("@SocialServiceFlag", SqlDbType.Int).Value = SocialServiceFlag.Checked ? 1 : 0;
+                        sqlCommand.Parameters.Add("@Surname", SqlDbType.NVarChar).Value = Surname.Text;
+                        sqlCommand.ExecuteReader();
 
 
-    }
-}
+                KryptonMessageBox.Show($"Student Admission has been submitted for review", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
+                        
+                    
+                }
+
+                catch (SqlException SQLException)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    return;
+                }
+                finally
+                {
+                    sqlConnection.Close();
+                }
+          
+
+        } // End of SubmitStudentAdmission method
+
+    } // End of AdmissionsData class
+
+} // End of CSIMS.BusinessLogic.DataLayer namespace
+
+
