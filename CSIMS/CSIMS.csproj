@@ -321,6 +321,7 @@
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
     </Reference>
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -378,6 +379,12 @@
     <Compile Include="Hubb\MasterHubbs\WelcomeHubb.Designer.cs">
       <DependentUpon>WelcomeHubb.cs</DependentUpon>
     </Compile>
+    <Compile Include="Maintenance\MaintenanceWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Maintenance\MaintenanceWindow.Designer.cs">
+      <DependentUpon>MaintenanceWindow.cs</DependentUpon>
+    </Compile>
     <Compile Include="StudentManager\StudentSearch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -404,6 +411,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Hubb\MasterHubbs\WelcomeHubb.resx">
       <DependentUpon>WelcomeHubb.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Maintenance\MaintenanceWindow.resx">
+      <DependentUpon>MaintenanceWindow.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -451,6 +461,10 @@
       <Project>{5268f920-d91e-49e7-86e1-5e12c50a8b26}</Project>
       <Name>CSIMS.BusinessLogic.Validator</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CSIMS.Maintenance.Manager\CSIMS.Maintenance.Manager.csproj">
+      <Project>{3a790e1b-9837-4fbe-9588-fb21ecfc8bea}</Project>
+      <Name>CSIMS.Maintenance.Manager</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\school.ico">
@@ -492,6 +506,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="MetroFramework.txt" />
+    <None Include="Resources\cogwheel.png" />
+    <None Include="Resources\production.png" />
+    <None Include="Resources\cogs-settings.svg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -9,6 +9,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
 using CSIMS.Admissions;
 using CSIMS.Admissions.Reporting;
+using CSIMS.Maintenance.Manager;
+using CSIMS.Maintenance;
 namespace CSIMS
 {
     public partial class WelcomeHubb : KryptonForm
@@ -19,6 +21,7 @@ namespace CSIMS
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         ExceptionCapture ExceptionCapture = new ExceptionCapture();
+        private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
         #endregion
 
         public WelcomeHubb()
@@ -84,10 +87,19 @@ namespace CSIMS
            
              server = builder.DataSource.ToString(); // Server name
              database = builder.InitialCatalog.ToString(); // Database name
-
+            if (MaintenanceDataLayer.CheckIfInMaintenance() == true)
+            {
+                MaintenanceWindow maintenanceWindow = new MaintenanceWindow();
+                maintenanceWindow.FormClosed += MaintenanceWindow_FormClosed;
+                maintenanceWindow.ShowDialog();
+               
+            }
 
         }
-
+        private void MaintenanceWindow_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
         private void reporitngToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
@@ -124,8 +136,7 @@ namespace CSIMS
 
         private void admissionRecordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AdmissionRecord admissionRecord = new AdmissionRecord();
-            admissionRecord.ShowDialog();
+
         }
 
         private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
@@ -146,8 +157,10 @@ namespace CSIMS
 
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
-            newAdmissionsImproved.ShowDialog();
+            //NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
+            //newAdmissionsImproved.ShowDialog();
+            Maintenance.MaintenanceWindow maintenanceWindow = new Maintenance.MaintenanceWindow();
+            maintenanceWindow.ShowDialog();
         }
     }
 }

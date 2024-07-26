@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.Admissi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.BusinessLogic.Validator", "CSIMS.BusinessLogic.Validator\CSIMS.BusinessLogic.Validator.csproj", "{5268F920-D91E-49E7-86E1-5E12C50A8B26}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSIMS.Maintenance.Manager", "CSIMS.Maintenance.Manager\CSIMS.Maintenance.Manager.csproj", "{3A790E1B-9837-4FBE-9588-FB21ECFC8BEA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{5268F920-D91E-49E7-86E1-5E12C50A8B26}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5268F920-D91E-49E7-86E1-5E12C50A8B26}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5268F920-D91E-49E7-86E1-5E12C50A8B26}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A790E1B-9837-4FBE-9588-FB21ECFC8BEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A790E1B-9837-4FBE-9588-FB21ECFC8BEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A790E1B-9837-4FBE-9588-FB21ECFC8BEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A790E1B-9837-4FBE-9588-FB21ECFC8BEA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
