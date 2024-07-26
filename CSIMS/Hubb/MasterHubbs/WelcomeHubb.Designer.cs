@@ -58,10 +58,9 @@
             this.updateAdmissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewOpenAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.admissionRecordToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -296,18 +295,17 @@
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.admissionRecordToolStripMenuItem,
             this.newadmissionsImToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
             // 
-            // admissionRecordToolStripMenuItem
+            // newadmissionsImToolStripMenuItem
             // 
-            this.admissionRecordToolStripMenuItem.Name = "admissionRecordToolStripMenuItem";
-            this.admissionRecordToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.admissionRecordToolStripMenuItem.Text = "AdmissionRecord";
-            this.admissionRecordToolStripMenuItem.Click += new System.EventHandler(this.admissionRecordToolStripMenuItem_Click);
+            this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newadmissionsImToolStripMenuItem.Text = "Maintenance";
+            this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
             // statusStrip1
             // 
@@ -326,13 +324,6 @@
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
-            // 
-            // newadmissionsImToolStripMenuItem
-            // 
-            this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
-            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.newadmissionsImToolStripMenuItem.Text = "newadmissionsIm";
-            this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -388,7 +379,6 @@
         private System.Windows.Forms.ToolStripMenuItem reportingToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewAllAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewAdmissionsByYearToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem admissionRecordToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem updateAdmissionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewOpenAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem newadmissionsImToolStripMenuItem;

@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Krypton.Toolkit;
 using Microsoft.Win32;
+using CSIMS.Maintenance.Manager;
 namespace CSIMS.Maintenance
 {
 
@@ -18,11 +19,13 @@ namespace CSIMS.Maintenance
         #region Declarations
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
+        private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
         #endregion
 
         public MaintenanceWindow()
         {
             InitializeComponent();
+            FormLoad();
         }
 
         private void MaintenanceWindowcs_Load(object sender, EventArgs e)
@@ -36,6 +39,7 @@ namespace CSIMS.Maintenance
             GlobalFormSetup.DynamicFormSettings(this, "CSIMS Maintenance Window: Classification: PUBLIC : Area: CSIMS.HQ - IT");
             localFormSetup.SetFormIcon(this);
             SetControlFormat();
+            MaintenanceDataLayer.PopulateMaintenanceData(mainstartlbl, mainendtxt, mainDesctxt);
         }
 
         private void SetControlFormat()

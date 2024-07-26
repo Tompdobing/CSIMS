@@ -117,4 +117,13 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="label2.Text" xml:space="preserve">
+    <value>The CSIMS application is currently undergoing maintenance and is temporarily unavailable. This maintenance is necessary to ensure the continued reliability and performance of the system.
+
+We apologize for any inconvenience this may cause and appreciate your understanding and patience.
+For urgent assistance or further information, please contact the CSIMS HQ support team 
+
+Thank you for your cooperation.
+- The CSIMS Team</value>
+  </data>
 </root>
