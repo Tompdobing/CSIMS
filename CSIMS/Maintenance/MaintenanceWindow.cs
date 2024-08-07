@@ -39,7 +39,7 @@ namespace CSIMS.Maintenance
             GlobalFormSetup.DynamicFormSettings(this, "CSIMS Maintenance Window: Classification: PUBLIC : Area: CSIMS.HQ - IT");
             localFormSetup.SetFormIcon(this);
             SetControlFormat();
-            MaintenanceDataLayer.PopulateMaintenanceData(mainstartlbl, mainendtxt, mainDesctxt);
+            MaintenanceDataLayer.PopulateMaintenanceData(mainstartlbl, mainendtxt, "");
         }
 
         private void SetControlFormat()

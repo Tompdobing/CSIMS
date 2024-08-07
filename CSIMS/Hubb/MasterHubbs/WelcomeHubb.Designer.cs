@@ -37,7 +37,6 @@
             this.teacherAdministrationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.teacherManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.detentionTrackerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.newDetentionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.detentionManagerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewCurrentDetentionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.viewDetenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -96,13 +95,13 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -132,23 +131,16 @@
             // teacherManagerToolStripMenuItem
             // 
             this.teacherManagerToolStripMenuItem.Name = "teacherManagerToolStripMenuItem";
-            this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
+            this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.teacherManagerToolStripMenuItem.Text = "Teacher Manager";
             // 
             // detentionTrackerToolStripMenuItem
             // 
             this.detentionTrackerToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.newDetentionToolStripMenuItem,
             this.detentionManagerToolStripMenuItem});
             this.detentionTrackerToolStripMenuItem.Name = "detentionTrackerToolStripMenuItem";
-            this.detentionTrackerToolStripMenuItem.Size = new System.Drawing.Size(111, 20);
-            this.detentionTrackerToolStripMenuItem.Text = "Detention Tracker";
-            // 
-            // newDetentionToolStripMenuItem
-            // 
-            this.newDetentionToolStripMenuItem.Name = "newDetentionToolStripMenuItem";
-            this.newDetentionToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
-            this.newDetentionToolStripMenuItem.Text = "New Detention";
+            this.detentionTrackerToolStripMenuItem.Size = new System.Drawing.Size(122, 20);
+            this.detentionTrackerToolStripMenuItem.Text = "Behaviour Manager";
             // 
             // detentionManagerToolStripMenuItem
             // 
@@ -159,7 +151,7 @@
             this.upgradeDetentionToolStripMenuItem,
             this.pauseDetentionsToolStripMenuItem});
             this.detentionManagerToolStripMenuItem.Name = "detentionManagerToolStripMenuItem";
-            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.detentionManagerToolStripMenuItem.Text = "Detention Manager";
             // 
             // viewCurrentDetentionsToolStripMenuItem
@@ -220,13 +212,13 @@
             // uniformManagerToolStripMenuItem
             // 
             this.uniformManagerToolStripMenuItem.Name = "uniformManagerToolStripMenuItem";
-            this.uniformManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
+            this.uniformManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.uniformManagerToolStripMenuItem.Text = "Uniform Manager";
             // 
             // textbookManagerToolStripMenuItem
             // 
             this.textbookManagerToolStripMenuItem.Name = "textbookManagerToolStripMenuItem";
-            this.textbookManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
+            this.textbookManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.textbookManagerToolStripMenuItem.Text = "Textbook Manager";
             // 
             // schoolAdministrationToolStripMenuItem
@@ -303,7 +295,7 @@
             // newadmissionsImToolStripMenuItem
             // 
             this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
-            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
             this.newadmissionsImToolStripMenuItem.Text = "Maintenance";
             this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
@@ -359,7 +351,6 @@
         private System.Windows.Forms.ToolStripMenuItem parentalCommunicationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reporitngToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem studentServicesToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem newDetentionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem detentionManagerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewCurrentDetentionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem schoolAdministrationToolStripMenuItem;

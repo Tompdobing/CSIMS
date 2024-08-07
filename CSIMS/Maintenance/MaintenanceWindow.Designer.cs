@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MaintenanceWindow));
-            this.mainDesctxt = new Krypton.Toolkit.KryptonTextBox();
             this.imageBoxExtended1 = new Krypton.Toolkit.Suite.Extended.Drawing.Utilities.ImageBoxExtended();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -39,24 +38,11 @@
             this.mainendtxt = new Krypton.Toolkit.KryptonLabel();
             this.SuspendLayout();
             // 
-            // mainDesctxt
-            // 
-            this.mainDesctxt.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.mainDesctxt.Location = new System.Drawing.Point(0, 356);
-            this.mainDesctxt.Multiline = true;
-            this.mainDesctxt.Name = "mainDesctxt";
-            this.mainDesctxt.ReadOnly = true;
-            this.mainDesctxt.Size = new System.Drawing.Size(799, 192);
-            this.mainDesctxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mainDesctxt.TabIndex = 0;
-            this.mainDesctxt.Text = "### Reason for Maintenance:";
-            this.mainDesctxt.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // imageBoxExtended1
             // 
             this.imageBoxExtended1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.imageBoxExtended1.Image = global::CSIMS.Properties.Resources.cogwheel;
-            this.imageBoxExtended1.Location = new System.Drawing.Point(306, 257);
+            this.imageBoxExtended1.Location = new System.Drawing.Point(334, 256);
             this.imageBoxExtended1.Name = "imageBoxExtended1";
             this.imageBoxExtended1.Size = new System.Drawing.Size(110, 93);
             this.imageBoxExtended1.TabIndex = 1;
@@ -85,7 +71,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(12, 274);
+            this.label3.Location = new System.Drawing.Point(12, 280);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(218, 20);
             this.label3.TabIndex = 4;
@@ -95,7 +81,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(12, 305);
+            this.label4.Location = new System.Drawing.Point(12, 311);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(186, 20);
             this.label4.TabIndex = 5;
@@ -103,7 +89,7 @@
             // 
             // mainstartlbl
             // 
-            this.mainstartlbl.Location = new System.Drawing.Point(437, 271);
+            this.mainstartlbl.Location = new System.Drawing.Point(474, 274);
             this.mainstartlbl.Name = "mainstartlbl";
             this.mainstartlbl.Size = new System.Drawing.Size(155, 23);
             this.mainstartlbl.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -112,7 +98,7 @@
             // 
             // mainendtxt
             // 
-            this.mainendtxt.Location = new System.Drawing.Point(437, 305);
+            this.mainendtxt.Location = new System.Drawing.Point(474, 308);
             this.mainendtxt.Name = "mainendtxt";
             this.mainendtxt.Size = new System.Drawing.Size(145, 23);
             this.mainendtxt.StateCommon.ShortText.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -123,7 +109,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(799, 548);
+            this.ClientSize = new System.Drawing.Size(799, 361);
             this.Controls.Add(this.mainendtxt);
             this.Controls.Add(this.mainstartlbl);
             this.Controls.Add(this.label4);
@@ -131,7 +117,6 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.imageBoxExtended1);
-            this.Controls.Add(this.mainDesctxt);
             this.Name = "MaintenanceWindow";
             this.Text = "MaintenanceWindowcs";
             this.Load += new System.EventHandler(this.MaintenanceWindowcs_Load);
@@ -141,8 +126,6 @@
         }
 
         #endregion
-
-        private Krypton.Toolkit.KryptonTextBox mainDesctxt;
         private Krypton.Toolkit.Suite.Extended.Drawing.Utilities.ImageBoxExtended imageBoxExtended1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;

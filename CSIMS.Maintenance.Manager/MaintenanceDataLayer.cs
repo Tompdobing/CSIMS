@@ -19,7 +19,7 @@ namespace CSIMS.Maintenance.Manager
         
 
 
-        public void PopulateMaintenanceData(KryptonLabel mainstartlbl, KryptonLabel mainendlbl, KryptonTextBox MessageDesc)
+        public void PopulateMaintenanceData(KryptonLabel mainstartlbl, KryptonLabel mainendlbl, string MessageDesc)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             string startlbl = mainstartlbl.Text;;
@@ -33,7 +33,7 @@ namespace CSIMS.Maintenance.Manager
                 SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
                 while (sqlDataReader.Read())
                 {
-                    MessageDesc.Text = MessageDesc.Text + Environment.NewLine + Environment.NewLine + sqlDataReader[0].ToString();
+                    MessageDesc = MessageDesc + Environment.NewLine + Environment.NewLine + sqlDataReader[0].ToString();
 
                     DateTime Start = DateTime.Parse(sqlDataReader[1].ToString());
                     mainstartlbl.Text = mainstartlbl.Text + ' ' + Start;
