@@ -119,8 +119,8 @@ namespace CSIMS
 
         private void newAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            NewAdmission newAdmission = new NewAdmission();
-            newAdmission.ShowDialog();
+           Admissions.NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
+            newAdmissionsImproved.ShowDialog();
         }
 
         private void toolStripMenuItem1_Click(object sender, EventArgs e)

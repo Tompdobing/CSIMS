@@ -27,7 +27,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             
         }
 
-        public void DynamicFormSettings(KryptonForm form, string FormText = "")
+        public void DynamicFormSettings(KryptonForm form, string FormText = "", string Version = "")
         {
             form.Text = "Crystal: Student Information Management: " + FormText;
         }

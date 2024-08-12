@@ -40,8 +40,10 @@
             // 
             // imageBoxExtended1
             // 
+            this.imageBoxExtended1.BackColor = System.Drawing.Color.Black;
             this.imageBoxExtended1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.imageBoxExtended1.Image = global::CSIMS.Properties.Resources.cogwheel;
+            this.imageBoxExtended1.ImageBorderColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.imageBoxExtended1.Location = new System.Drawing.Point(334, 256);
             this.imageBoxExtended1.Name = "imageBoxExtended1";
             this.imageBoxExtended1.Size = new System.Drawing.Size(110, 93);
