@@ -130,8 +130,7 @@ namespace CSIMS
 
         private void viewAllAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ViewAdmissions viewAdmissions = new ViewAdmissions();
-            viewAdmissions.ShowDialog();
+            
         }
 
         private void admissionRecordToolStripMenuItem_Click(object sender, EventArgs e)
@@ -151,16 +150,20 @@ namespace CSIMS
 
         private void viewOpenAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            ViewOpenAdmissions viewOpenAdmissions = new ViewOpenAdmissions();
-            viewOpenAdmissions.ShowDialog();
-        }
 
+        }
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
         {
             //NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
             //newAdmissionsImproved.ShowDialog();
             Maintenance.MaintenanceWindow maintenanceWindow = new Maintenance.MaintenanceWindow();
             maintenanceWindow.ShowDialog();
+        }
+
+        private void reportingToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AdmissionsOverview admissionsOverview = new AdmissionsOverview();
+            admissionsOverview.ShowDialog();
         }
     }
 }

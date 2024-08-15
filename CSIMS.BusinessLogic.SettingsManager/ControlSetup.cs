@@ -1,14 +1,9 @@
 ﻿using Krypton.Toolkit;
 using System
     ;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace CSIMS.BusinessLogic.SettingsManager
 {
@@ -17,14 +12,14 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
         private string SQLConnectionString = ConfigurationManager.AppSettings["SQLConnection"];
         string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
-        
-        
+
+
         public void PopulateFormNames(Krypton.Toolkit.KryptonComboBox ControlName)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
             {
-               scon.Open();
+                scon.Open();
                 SqlCommand sqlCommand = new SqlCommand("config.SELECT_FORMS_T", scon)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
@@ -41,7 +36,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
+
             }
             finally
             {
@@ -100,7 +95,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     GenderCombo.Items.Add(sqlDataReader[0].ToString());
 
                 }
-               
+
                 GenderCombo.Sorted = true;
             }
             catch (SqlException SQLEx)
@@ -122,8 +117,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 }
                 onLock?.Invoke();
             }
-            
-          
+
+
             finally
             {
                 scon.Close();
@@ -160,7 +155,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
         }
 
-        public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel, 
+        public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel,
                                                 KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode, KryptonComboBox MotherTounge)
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -227,6 +222,47 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
                     }
                 }
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+
+        public void PopulateSearchAdmissionsCombos(KryptonComboBox ComboType, KryptonComboBox ComboStatus)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SElECT_CONTROL_VALUES_FOR_ADMISSIONS_SEARCH_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                ComboType.Items.Add("");
+                 ComboStatus.Items.Add("");
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                while (sqlDataReader.Read())
+                {
+                    //AdmissionsType.Items.Add(sqlDataReader[0].ToString());
+                    
+                    ComboType.Items.Add(sqlDataReader[0].ToString());
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        ComboStatus.Items.Add(sqlDataReader[0].ToString());
+
+                    }
+                    ComboStatus.Sorted = true;
+                }
+                //AdmissionsType.Sorted = true;
             }
             catch (Exception EX)
             {

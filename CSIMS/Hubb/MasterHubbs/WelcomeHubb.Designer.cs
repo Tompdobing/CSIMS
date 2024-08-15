@@ -95,13 +95,13 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
             // 
@@ -131,7 +131,7 @@
             // teacherManagerToolStripMenuItem
             // 
             this.teacherManagerToolStripMenuItem.Name = "teacherManagerToolStripMenuItem";
-            this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.teacherManagerToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
             this.teacherManagerToolStripMenuItem.Text = "Teacher Manager";
             // 
             // detentionTrackerToolStripMenuItem
@@ -151,7 +151,7 @@
             this.upgradeDetentionToolStripMenuItem,
             this.pauseDetentionsToolStripMenuItem});
             this.detentionManagerToolStripMenuItem.Name = "detentionManagerToolStripMenuItem";
-            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.detentionManagerToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
             this.detentionManagerToolStripMenuItem.Text = "Detention Manager";
             // 
             // viewCurrentDetentionsToolStripMenuItem
@@ -255,6 +255,7 @@
             this.reportingToolStripMenuItem.Name = "reportingToolStripMenuItem";
             this.reportingToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
             this.reportingToolStripMenuItem.Text = "Reporting";
+            this.reportingToolStripMenuItem.Click += new System.EventHandler(this.reportingToolStripMenuItem_Click);
             // 
             // viewAllAdmissionsToolStripMenuItem
             // 
@@ -295,7 +296,7 @@
             // newadmissionsImToolStripMenuItem
             // 
             this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
-            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(143, 22);
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.newadmissionsImToolStripMenuItem.Text = "Maintenance";
             this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
