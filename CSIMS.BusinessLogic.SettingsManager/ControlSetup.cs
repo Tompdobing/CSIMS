@@ -1,30 +1,31 @@
 ﻿using Krypton.Toolkit;
 using System
     ;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace CSIMS.BusinessLogic.SettingsManager
 {
     public class ControlSetup
     {
-
         private string SQLConnectionString = ConfigurationManager.AppSettings["SQLConnection"];
         string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
-        
-        
-        public void PopulateFormNames(Krypton.Toolkit.KryptonComboBox ControlName)
+
+        /// <summary>
+        /// Populates the given combo box with form names from the database.
+        /// </summary>
+        /// <param name="ControlName">The combo box to populate with form names.</param>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
+        public void PopulateFormNames(KryptonComboBox ControlName)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
             {
-               scon.Open();
+                scon.Open();
                 SqlCommand sqlCommand = new SqlCommand("config.SELECT_FORMS_T", scon)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
@@ -33,7 +34,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 while (sqlDataReader.Read())
                 {
                     ControlName.Items.Add(sqlDataReader[0].ToString());
-
                 }
                 ControlName.Items.Add("");
                 ControlName.Sorted = true;
@@ -41,7 +41,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
             }
             finally
             {
@@ -54,6 +53,10 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// </summary>
         /// <param name="controlName">The name of the control.</param>
         /// <returns>The value of the control, or null if the control does not exist.</returns>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
         public string getControlValue(string controlName)
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -83,7 +86,17 @@ namespace CSIMS.BusinessLogic.SettingsManager
             return result;
         }
 
-        public void PopulateGenderCombobox(Krypton.Toolkit.KryptonComboBox GenderCombo, KryptonForm Form, Action onLock)
+        /// <summary>
+        /// Populates the given combo box with gender values from the database and handles form locking on error.
+        /// </summary>
+        /// <param name="GenderCombo">The combo box to populate with gender values.</param>
+        /// <param name="Form">The form to lock on error.</param>
+        /// <param name="onLock">The action to perform when the form is locked.</param>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
+        public void PopulateGenderCombobox(KryptonComboBox GenderCombo, KryptonForm Form, Action onLock)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -98,9 +111,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 while (sqlDataReader.Read())
                 {
                     GenderCombo.Items.Add(sqlDataReader[0].ToString());
-
                 }
-               
                 GenderCombo.Sorted = true;
             }
             catch (SqlException SQLEx)
@@ -122,14 +133,20 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 }
                 onLock?.Invoke();
             }
-            
-          
             finally
             {
                 scon.Close();
             }
         }
 
+        /// <summary>
+        /// Populates the given combo box with device type values from the database.
+        /// </summary>
+        /// <param name="DeviceTypeCombo">The combo box to populate with device type values.</param>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
         public void PopulateDeviceType(KryptonComboBox DeviceTypeCombo)
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -145,14 +162,12 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 while (sqlDataReader.Read())
                 {
                     DeviceTypeCombo.Items.Add(sqlDataReader[0].ToString());
-
                 }
                 DeviceTypeCombo.Sorted = true;
             }
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-
             }
             finally
             {
@@ -160,7 +175,20 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
         }
 
-        public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel, 
+        /// <summary>
+        /// Populates the given combo boxes with admissions-related values from the database.
+        /// </summary>
+        /// <param name="Nationality">The combo box to populate with nationality values.</param>
+        /// <param name="Relationship">The combo box to populate with relationship values.</param>
+        /// <param name="BehaviourLevel">The combo box to populate with behavior level values.</param>
+        /// <param name="Ethnicity">The combo box to populate with ethnicity values.</param>
+        /// <param name="TranspotrMode">The combo box to populate with transport mode values.</param>
+        /// <param name="MotherTounge">The combo box to populate with mother tongue values.</param>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
+        public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel,
                                                 KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode, KryptonComboBox MotherTounge)
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -180,7 +208,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 while (sqlDataReader.Read())
                 {
                     Nationality.Items.Add(sqlDataReader[0].ToString());
-
                 }
                 Nationality.Sorted = true;
                 if (sqlDataReader.NextResult())
@@ -188,7 +215,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         Relationship.Items.Add(sqlDataReader[0].ToString());
-
                     }
                     Relationship.Sorted = true;
                 }
@@ -197,7 +223,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         BehaviourLevel.Items.Add(sqlDataReader[0].ToString());
-
                     }
                     BehaviourLevel.Sorted = true;
                 }
@@ -206,7 +231,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         Ethnicity.Items.Add(sqlDataReader[0].ToString());
-
                     }
                     Ethnicity.Sorted = true;
                 }
@@ -215,7 +239,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         TranspotrMode.Items.Add(sqlDataReader[0].ToString());
-
                     }
                     TranspotrMode.Sorted = true;
                 }
@@ -224,14 +247,57 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         MotherTounge.Items.Add(sqlDataReader[0].ToString());
-
                     }
                 }
             }
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
 
+        /// <summary>
+        /// Populates the given combo boxes with control values for admissions search from the database.
+        /// </summary>
+        /// <param name="ComboType">The combo box to populate with control types.</param>
+        /// <param name="ComboStatus">The combo box to populate with control statuses.</param>
+        /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
+        /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
+        /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
+        /// <exception cref="Exception">Thrown when a general error occurs.</exception>
+        public void PopulateSearchAdmissionsCombos(KryptonComboBox ComboType, KryptonComboBox ComboStatus)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SElECT_CONTROL_VALUES_FOR_ADMISSIONS_SEARCH_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                ComboType.Items.Add("");
+                ComboStatus.Items.Add("");
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                while (sqlDataReader.Read())
+                {
+                    ComboType.Items.Add(sqlDataReader[0].ToString());
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        ComboStatus.Items.Add(sqlDataReader[0].ToString());
+                    }
+                    ComboStatus.Sorted = true;
+                }
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
