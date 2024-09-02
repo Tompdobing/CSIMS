@@ -39,6 +39,7 @@ namespace CSIMS.Admissions
             localFormSetup.SetFormIcon(this);
             controlSetup.PopulateSearchAdmissionsCombos(AdmisOvvrAdmiTypecmb, AdmisOvvrStatuscmb);
             SetControlFormat();
+            DisableComboBoxIfEmpty(AdmisOvvrAdmiTypecmb, AdmisOvvrStatuscmb);
         }
 
         private void AdmiViewresettxt_Click(object sender, EventArgs e)
@@ -54,6 +55,33 @@ namespace CSIMS.Admissions
             {
                 item.Font = new Font("Trebuchet MS", 10, FontStyle.Regular);
             }
+        }
+
+        public void DisableComboBoxIfEmpty(KryptonComboBox comboBox1, KryptonComboBox comboBox2)
+        {
+            bool comboBox1HasValidItems = false;
+            bool comboBox2HasValidItems = false;
+
+            foreach (var item in comboBox1.Items)
+            {
+                if (!string.IsNullOrEmpty(item.ToString()))
+                {
+                    comboBox1HasValidItems = true;
+                    break;
+                }
+            }
+
+            foreach (var item in comboBox2.Items)
+            {
+                if (!string.IsNullOrEmpty(item.ToString()))
+                {
+                    comboBox2HasValidItems = true;
+                    break;
+                }
+            }
+
+            comboBox1.Enabled = comboBox1HasValidItems;
+            comboBox2.Enabled = comboBox2HasValidItems;
         }
     }
 }

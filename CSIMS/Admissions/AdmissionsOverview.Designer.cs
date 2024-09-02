@@ -90,12 +90,13 @@
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.Location = new System.Drawing.Point(488, 66);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(116, 17);
+            this.label4.Size = new System.Drawing.Size(108, 17);
             this.label4.TabIndex = 7;
-            this.label4.Text = "Admission Status";
+            this.label4.Text = "Admission Type";
             // 
             // AdmisOvvrAdmiTypecmb
             // 
+            this.AdmisOvvrAdmiTypecmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmisOvvrAdmiTypecmb.DropDownWidth = 222;
             this.AdmisOvvrAdmiTypecmb.IntegralHeight = false;
             this.AdmisOvvrAdmiTypecmb.Location = new System.Drawing.Point(610, 68);
@@ -116,6 +117,7 @@
             // 
             // AdmisOvvrStatuscmb
             // 
+            this.AdmisOvvrStatuscmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmisOvvrStatuscmb.DropDownWidth = 222;
             this.AdmisOvvrStatuscmb.IntegralHeight = false;
             this.AdmisOvvrStatuscmb.Location = new System.Drawing.Point(126, 68);
@@ -128,7 +130,7 @@
             // 
             this.AdmisOvwForenametxt.Location = new System.Drawing.Point(610, 30);
             this.AdmisOvwForenametxt.Name = "AdmisOvwForenametxt";
-            this.AdmisOvwForenametxt.Size = new System.Drawing.Size(222, 24);
+            this.AdmisOvwForenametxt.Size = new System.Drawing.Size(222, 23);
             this.AdmisOvwForenametxt.TabIndex = 3;
             // 
             // AdmisOvwSurnametxt
