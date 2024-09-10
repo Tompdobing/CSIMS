@@ -83,6 +83,7 @@
             this.AdmiViewSearbnt.Size = new System.Drawing.Size(122, 25);
             this.AdmiViewSearbnt.TabIndex = 8;
             this.AdmiViewSearbnt.Values.Text = "Search";
+            this.AdmiViewSearbnt.Click += new System.EventHandler(this.AdmiViewSearbnt_Click);
             // 
             // label4
             // 

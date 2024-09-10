@@ -1,4 +1,5 @@
-﻿using CSIMS.BusinessLogic.GlobalIDManager;
+﻿using CSIMS.BusinessLogic.DataLayer;
+using CSIMS.BusinessLogic.GlobalIDManager;
 using CSIMS.BusinessLogic.SettingsManager;
 using Krypton.Toolkit;
 using System;
@@ -20,6 +21,7 @@ namespace CSIMS.Admissions
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly ControlSetup controlSetup = new ControlSetup();
+        private static readonly AdmissionsData admissionsDataAccess = new AdmissionsData();
 
         #endregion
         public AdmissionsOverview()
@@ -47,6 +49,7 @@ namespace CSIMS.Admissions
             Controls.Clear();
             InitializeComponent();
             FormSetup();
+
         }
 
         private void SetControlFormat()
@@ -68,6 +71,7 @@ namespace CSIMS.Admissions
                 {
                     comboBox1HasValidItems = true;
                     break;
+                    
                 }
             }
 
@@ -83,5 +87,28 @@ namespace CSIMS.Admissions
             comboBox1.Enabled = comboBox1HasValidItems;
             comboBox2.Enabled = comboBox2HasValidItems;
         }
+
+        private void AdmiViewSearbnt_Click(object sender, EventArgs e)
+        {
+            admissionsDataAccess.GetStudentAdmissionsForSearch(kryptonDataGridView1, AdmisOvwForenametxt.Text, AdmisOvwSurnametxt.Text, AdmisOvvrAdmiTypecmb.Text, AdmisOvvrStatuscmb.Text);
+            HighlightEmptyCells(kryptonDataGridView1);
+        }
+
+        private void HighlightEmptyCells(KryptonDataGridView dataGridView)
+        {
+            foreach (DataGridViewRow row in dataGridView.Rows)
+            {
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    if (cell.Value == null || string.IsNullOrEmpty(cell.Value.ToString()))
+                    {
+                        cell.Style.BackColor = Color.LightGoldenrodYellow;
+                        cell.Style.ForeColor = Color.Gray;
+                        cell.Value = "NULL";
+                    }
+                }
+            }
+        }
+
     }
 }
