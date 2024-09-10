@@ -1,13 +1,10 @@
 ﻿using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
-using Krypton.Toolkit.Suite.Extended.Data.Visualisation.ScottPlot;
 using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Security.Cryptography.X509Certificates;
 using System.Windows.Forms;
-using static Microsoft.WindowsAPICodePack.Shell.PropertySystem.SystemProperties.System;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -18,7 +15,7 @@ namespace CSIMS.BusinessLogic.DataLayer
     {
         private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
 
-        
+
         /// <summary>
         /// Retrieves all student admissions from the database and displays them in the provided DataGridView.
         /// </summary>
@@ -48,7 +45,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                 dataGridView.AllowUserToAddRows = false;
 
                 foreach (DataGridViewColumn column in dataGridView.Columns)
-                    column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
 
 
                 dataGridView.AllowUserToOrderColumns = false;
@@ -162,12 +159,12 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-       private void Encrypt(string password = "asdb123")
+        private void Encrypt(string password = "asdb123")
         {
-            MessageBox.Show(password); 
+            MessageBox.Show(password);
         }
 
-        
+
         /// Submits a student admission to the database.
         /// </summary>
         /// <param name="Forename">The forename of the student.</param>
@@ -240,77 +237,132 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             var sqlConnection = new SqlConnection(connectionString);
             try
+            {
+                sqlConnection.Open();
+                SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
                 {
-                    sqlConnection.Open();
-                    SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
-                    {
-                        CommandType = CommandType.StoredProcedure
-                    };
+                    CommandType = CommandType.StoredProcedure
+                };
 
-                                              
-                         sqlCommand.Parameters.Add("@AddressLine1", SqlDbType.NVarChar).Value = AddressLine1.Text;
-                        sqlCommand.Parameters.Add("@AddressLine2", SqlDbType.NVarChar).Value = AddressLine2.Text;
-                        sqlCommand.Parameters.Add("@AdmissionNotes", SqlDbType.NVarChar).Value = AdmissionNotes.Text;
-                        sqlCommand.Parameters.Add("@BehaviourLevel", SqlDbType.Int).Value = BehaviourLevel.SelectedIndex;
-                        sqlCommand.Parameters.Add("@CanWalkHome", SqlDbType.Int).Value = CanWalkHome.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@ChildInNeedPlan", SqlDbType.Int).Value = ChildInNeedPlan.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@County", SqlDbType.NVarChar).Value = County.Text;
-                        sqlCommand.Parameters.Add("@CreatedBy", SqlDbType.NVarChar).Value = "CSIMS.HQ";
-                        sqlCommand.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = DOB.Value;
-                        sqlCommand.Parameters.Add("@Ethnicity", SqlDbType.Int).Value = Ethnicity.SelectedIndex;
-                        sqlCommand.Parameters.Add("@Forename", SqlDbType.NVarChar).Value = Forename.Text;
-                        sqlCommand.Parameters.Add("@Gender", SqlDbType.Int).Value = Gender.SelectedIndex;
-                        sqlCommand.Parameters.Add("@LearningDifficulties", SqlDbType.Int).Value = LearningDifficulties.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@MiddleName", SqlDbType.NVarChar).Value = "";
-                        sqlCommand.Parameters.Add("@ModeOfTransport", SqlDbType.Int).Value = Transport.SelectedIndex;
-                        sqlCommand.Parameters.Add("@MotherLanguage", SqlDbType.Int).Value = MotherTongue.SelectedIndex;
-                        sqlCommand.Parameters.Add("@Nationality", SqlDbType.Int).Value = Nationality.SelectedIndex;
-                        sqlCommand.Parameters.Add("@ParentAddressLine1", SqlDbType.NVarChar).Value = ParAddrLine1.Text;
-                        sqlCommand.Parameters.Add("@ParentAddressLine2", SqlDbType.NVarChar).Value = ParAddrLine2.Text;
-                        sqlCommand.Parameters.Add("@ParentContactNumber", SqlDbType.NVarChar).Value = ParContactNumber.Text;
-                        sqlCommand.Parameters.Add("@ParentCounty", SqlDbType.NVarChar).Value = ParCounty.Text;
-                        sqlCommand.Parameters.Add("@ParentMobileNumber", SqlDbType.NVarChar).Value = ParMobileNumber.Text;
-                        sqlCommand.Parameters.Add("@ParentName", SqlDbType.NVarChar).Value = ParentName.Text;
-                        sqlCommand.Parameters.Add("@ParentPostalCode", SqlDbType.NVarChar).Value = ParPostcode.Text;
-                        sqlCommand.Parameters.Add("@ParentResponsibility", SqlDbType.Int).Value = ParentalResponsibilty.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@Parentseperated", SqlDbType.Int).Value = ParentsSeperated.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@ParentWorkNumber", SqlDbType.NVarChar).Value = ParWorkNumber.Text;
-                        sqlCommand.Parameters.Add("@PointofContact", SqlDbType.NVarChar).Value = PointofContact.Text;
-                        sqlCommand.Parameters.Add("@PostalCode", SqlDbType.NVarChar).Value = Postcode.Text;
-                        sqlCommand.Parameters.Add("@PreviousSchool", SqlDbType.NVarChar).Value = PreviousSchool.Text;
-                        sqlCommand.Parameters.Add("@relationship", SqlDbType.Int).Value = ParentRelationship.SelectedIndex;
-                        //sqlCommand.Parameters.Add("@Religion", SqlDbType.Int).Value = Religion.SelectedIndex;
-                        sqlCommand.Parameters.Add("@SchoolContactNumber", SqlDbType.NVarChar).Value = ContactNumber.Text;
-                        sqlCommand.Parameters.Add("@SocialServiceFlag", SqlDbType.Int).Value = SocialServiceFlag.Checked ? 1 : 0;
-                        sqlCommand.Parameters.Add("@Surname", SqlDbType.NVarChar).Value = Surname.Text;
-                        sqlCommand.ExecuteReader();
+
+                sqlCommand.Parameters.Add("@AddressLine1", SqlDbType.NVarChar).Value = AddressLine1.Text;
+                sqlCommand.Parameters.Add("@AddressLine2", SqlDbType.NVarChar).Value = AddressLine2.Text;
+                sqlCommand.Parameters.Add("@AdmissionNotes", SqlDbType.NVarChar).Value = AdmissionNotes.Text;
+                sqlCommand.Parameters.Add("@BehaviourLevel", SqlDbType.Int).Value = BehaviourLevel.SelectedIndex;
+                sqlCommand.Parameters.Add("@CanWalkHome", SqlDbType.Int).Value = CanWalkHome.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@ChildInNeedPlan", SqlDbType.Int).Value = ChildInNeedPlan.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@County", SqlDbType.NVarChar).Value = County.Text;
+                sqlCommand.Parameters.Add("@CreatedBy", SqlDbType.NVarChar).Value = "CSIMS.HQ";
+                sqlCommand.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = DOB.Value;
+                sqlCommand.Parameters.Add("@Ethnicity", SqlDbType.Int).Value = Ethnicity.SelectedIndex;
+                sqlCommand.Parameters.Add("@Forename", SqlDbType.NVarChar).Value = Forename.Text;
+                sqlCommand.Parameters.Add("@Gender", SqlDbType.Int).Value = Gender.SelectedIndex;
+                sqlCommand.Parameters.Add("@LearningDifficulties", SqlDbType.Int).Value = LearningDifficulties.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@MiddleName", SqlDbType.NVarChar).Value = "";
+                sqlCommand.Parameters.Add("@ModeOfTransport", SqlDbType.Int).Value = Transport.SelectedIndex;
+                sqlCommand.Parameters.Add("@MotherLanguage", SqlDbType.Int).Value = MotherTongue.SelectedIndex;
+                sqlCommand.Parameters.Add("@Nationality", SqlDbType.Int).Value = Nationality.SelectedIndex;
+                sqlCommand.Parameters.Add("@ParentAddressLine1", SqlDbType.NVarChar).Value = ParAddrLine1.Text;
+                sqlCommand.Parameters.Add("@ParentAddressLine2", SqlDbType.NVarChar).Value = ParAddrLine2.Text;
+                sqlCommand.Parameters.Add("@ParentContactNumber", SqlDbType.NVarChar).Value = ParContactNumber.Text;
+                sqlCommand.Parameters.Add("@ParentCounty", SqlDbType.NVarChar).Value = ParCounty.Text;
+                sqlCommand.Parameters.Add("@ParentMobileNumber", SqlDbType.NVarChar).Value = ParMobileNumber.Text;
+                sqlCommand.Parameters.Add("@ParentName", SqlDbType.NVarChar).Value = ParentName.Text;
+                sqlCommand.Parameters.Add("@ParentPostalCode", SqlDbType.NVarChar).Value = ParPostcode.Text;
+                sqlCommand.Parameters.Add("@ParentResponsibility", SqlDbType.Int).Value = ParentalResponsibilty.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@Parentseperated", SqlDbType.Int).Value = ParentsSeperated.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@ParentWorkNumber", SqlDbType.NVarChar).Value = ParWorkNumber.Text;
+                sqlCommand.Parameters.Add("@PointofContact", SqlDbType.NVarChar).Value = PointofContact.Text;
+                sqlCommand.Parameters.Add("@PostalCode", SqlDbType.NVarChar).Value = Postcode.Text;
+                sqlCommand.Parameters.Add("@PreviousSchool", SqlDbType.NVarChar).Value = PreviousSchool.Text;
+                sqlCommand.Parameters.Add("@relationship", SqlDbType.Int).Value = ParentRelationship.SelectedIndex;
+                //sqlCommand.Parameters.Add("@Religion", SqlDbType.Int).Value = Religion.SelectedIndex;
+                sqlCommand.Parameters.Add("@SchoolContactNumber", SqlDbType.NVarChar).Value = ContactNumber.Text;
+                sqlCommand.Parameters.Add("@SocialServiceFlag", SqlDbType.Int).Value = SocialServiceFlag.Checked ? 1 : 0;
+                sqlCommand.Parameters.Add("@Surname", SqlDbType.NVarChar).Value = Surname.Text;
+                sqlCommand.ExecuteReader();
 
 
                 KryptonMessageBox.Show($"Student Admission has been submitted for review", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
-                        
-                    
-                }
 
-                catch (SqlException SQLException)
-                {
-                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                    return;
-                }
-                catch (Exception ex)
-                {
-                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                    return;
-                }
-                finally
-                {
-                    sqlConnection.Close();
-                }
-          
+
+            }
+
+            catch (SqlException SQLException)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            catch (Exception ex)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            finally
+            {
+                sqlConnection.Close();
+            }
+
 
         } // End of SubmitStudentAdmission method
 
+        public void GetStudentAdmissionsForSearch(KryptonDataGridView KDataGridview, string Forename, string surname, string AdmissionType, string AdmissionsStatus)
+        {
+
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+
+            try
+            {
+                sqlConnection.Open();
+
+                using (SqlCommand sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSIONS_SEARCH_SP", sqlConnection))
+                {
+                    sqlCommand.CommandType = CommandType.StoredProcedure;
+                    sqlCommand.Parameters.AddWithValue("@Forename", Forename);
+                    sqlCommand.Parameters.AddWithValue("@Surname", surname);
+                    sqlCommand.Parameters.AddWithValue("@AdmissionType", AdmissionType);
+                    sqlCommand.Parameters.AddWithValue("@AdmissionStatus", AdmissionsStatus);
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        KDataGridview.DataSource = dt;
+                    }
+                    KDataGridview.ReadOnly = true;
+                    KDataGridview.AllowUserToAddRows = false;
+                    foreach (DataGridViewColumn column in KDataGridview.Columns)
+                    {
+                        column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                    }
+                    KDataGridview.AllowUserToOrderColumns = false;
+                    KDataGridview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+                }
+
+
+            }
+
+            catch (SqlException SQLException)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            catch (Exception ex)
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
+            finally
+            {
+                sqlConnection.Close();
+            }
+
+
+        }
+
+        }
+
     } // End of AdmissionsData class
 
-} // End of CSIMS.BusinessLogic.DataLayer namespace
+ // End of CSIMS.BusinessLogic.DataLayer namespace
 
 
