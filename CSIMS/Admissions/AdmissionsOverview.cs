@@ -90,6 +90,14 @@ namespace CSIMS.Admissions
 
         private void AdmiViewSearbnt_Click(object sender, EventArgs e)
         {
+            // Check if both Forename and Surname are empty
+            if (string.IsNullOrWhiteSpace(AdmisOvwForenametxt.Text) && string.IsNullOrWhiteSpace(AdmisOvwSurnametxt.Text))
+            {
+                KryptonMessageBox.Show("Both Forename and Surname cannot be empty.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
+                return; // Exit the method if validation fails
+            }
+
+            // Proceed with the search if validation passes
             admissionsDataAccess.GetStudentAdmissionsForSearch(kryptonDataGridView1, AdmisOvwForenametxt.Text, AdmisOvwSurnametxt.Text, AdmisOvvrAdmiTypecmb.Text, AdmisOvvrStatuscmb.Text);
             HighlightEmptyCells(kryptonDataGridView1);
         }
