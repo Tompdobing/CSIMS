@@ -45,7 +45,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                 dataGridView.AllowUserToAddRows = false;
 
                 foreach (DataGridViewColumn column in dataGridView.Columns)
-                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                    column.SortMode = DataGridViewColumnSortMode.NotSortable;
 
 
                 dataGridView.AllowUserToOrderColumns = false;
@@ -306,9 +306,16 @@ namespace CSIMS.BusinessLogic.DataLayer
 
         } // End of SubmitStudentAdmission method
 
+        /// <summary>
+        /// Retrieves student admissions based on the search criteria and populates the provided DataGridView.
+        /// </summary>
+        /// <param name="KDataGridview">The DataGridView to populate with the search results.</param>
+        /// <param name="Forename">The forename of the student to search for. If null or whitespace, it will be ignored in the search.</param>
+        /// <param name="surname">The surname of the student to search for. If null or whitespace, it will be ignored in the search.</param>
+        /// <param name="AdmissionType">The type of admission to search for. If null or whitespace, it will be ignored in the search.</param>
+        /// <param name="AdmissionsStatus">The status of the admission to search for. If null or whitespace, it will be ignored in the search.</param>
         public void GetStudentAdmissionsForSearch(KryptonDataGridView KDataGridview, string Forename, string surname, string AdmissionType, string AdmissionsStatus)
         {
-
             SqlConnection sqlConnection = new SqlConnection(connectionString);
 
             try
@@ -318,10 +325,11 @@ namespace CSIMS.BusinessLogic.DataLayer
                 using (SqlCommand sqlCommand = new SqlCommand("admissions.SELECT_STUDENT_ADMISSIONS_SEARCH_SP", sqlConnection))
                 {
                     sqlCommand.CommandType = CommandType.StoredProcedure;
-                    sqlCommand.Parameters.AddWithValue("@Forename", Forename);
-                    sqlCommand.Parameters.AddWithValue("@Surname", surname);
-                    sqlCommand.Parameters.AddWithValue("@AdmissionType", AdmissionType);
-                    sqlCommand.Parameters.AddWithValue("@AdmissionStatus", AdmissionsStatus);
+                    sqlCommand.Parameters.AddWithValue("@Forename", string.IsNullOrWhiteSpace(Forename) ? (object)DBNull.Value : Forename);
+                    sqlCommand.Parameters.AddWithValue("@Surname", string.IsNullOrWhiteSpace(surname) ? (object)DBNull.Value : surname);
+                    sqlCommand.Parameters.AddWithValue("@AdmissionType", string.IsNullOrWhiteSpace(AdmissionType) ? (object)DBNull.Value : AdmissionType);
+                    sqlCommand.Parameters.AddWithValue("@AdmissionStatus", string.IsNullOrWhiteSpace(AdmissionsStatus) ? (object)DBNull.Value : AdmissionsStatus);
+
                     using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
                     {
                         DataTable dt = new DataTable();
@@ -337,10 +345,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                     KDataGridview.AllowUserToOrderColumns = false;
                     KDataGridview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
                 }
-
-
             }
-
             catch (SqlException SQLException)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
@@ -355,14 +360,12 @@ namespace CSIMS.BusinessLogic.DataLayer
             {
                 sqlConnection.Close();
             }
-
-
         }
 
-        }
+    }
 
-    } // End of AdmissionsData class
+} // End of AdmissionsData class
 
- // End of CSIMS.BusinessLogic.DataLayer namespace
+// End of CSIMS.BusinessLogic.DataLayer namespace
 
 
