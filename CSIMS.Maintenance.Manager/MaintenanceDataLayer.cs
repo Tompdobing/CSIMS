@@ -16,14 +16,9 @@ namespace CSIMS.Maintenance.Manager
     public class MaintenanceDataLayer
     {
         private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
-
-
         
-        /// Populates maintenance data into the provided labels.
-        /// </summary>
-        /// <param name="mainstartlbl">The label to display the maintenance start date.</param>
-        /// <param name="mainendlbl">The label to display the maintenance end date.</param>
-        /// <param name="MessageDesc">The message description to be updated with maintenance details.</param>
+
+
         public void PopulateMaintenanceData(KryptonLabel mainstartlbl, KryptonLabel mainendlbl, string MessageDesc)
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -67,11 +62,6 @@ namespace CSIMS.Maintenance.Manager
 
         }
 
-
-        /// <summary>
-        /// Checks if the application is currently in maintenance mode.
-        /// </summary>
-        /// <returns>True if the application is in maintenance mode, otherwise false.</returns>
         public bool CheckIfInMaintenance()
         {
             SqlConnection scon = new SqlConnection(connectionString);
@@ -82,7 +72,7 @@ namespace CSIMS.Maintenance.Manager
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
                 };
-
+                
                 SqlDataReader reader = sqlCommand.ExecuteReader();
                 if (reader.Read())
                 {

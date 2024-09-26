@@ -11,24 +11,18 @@ namespace CSIMS.BusinessLogic.DataLayer
     public class AdmissionsValidations
     {
         string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
-
-        /// <summary>
-        /// Checks for duplicate submissions in the admissions.
-        /// </summary>
-        /// <param name="LegalForename">The legal forename of the student.</param>
-        /// <param name="LegalSurname">The legal surname of the student.</param>
-        /// <returns>True if a duplicate submission is found, otherwise false.</returns>
         public bool CheckForDuplicateSubmissions(KryptonTextBox LegalForename, KryptonTextBox LegalSurname)
         {
+
             if (string.IsNullOrWhiteSpace(LegalForename.Text) || string.IsNullOrWhiteSpace(LegalSurname.Text))
             {
                 KryptonMessageBox.Show("You must provide a forename and surname", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
                 return false;
             }
-
             SqlConnection sqlConnection = new SqlConnection(connectionString);
             try
             {
+
                 sqlConnection.Open();
                 SqlCommand sqlCommand = new SqlCommand("admissions.SELECT_DUPLICATE_ADHOC_ADMISSIONS_SP", sqlConnection)
                 {
@@ -51,9 +45,11 @@ namespace CSIMS.BusinessLogic.DataLayer
                     {
                         return false;
                     }
+
                 }
                 else
                 {
+
                     return true;
                 }
             }
@@ -71,18 +67,17 @@ namespace CSIMS.BusinessLogic.DataLayer
             {
                 sqlConnection.Close();
             }
+
         }
 
-        /// <summary>
-        /// Validates if the given string is a valid UK postcode.
-        /// </summary>
-        /// <param name="postcode">The string to validate.</param>
-        /// <returns>True if the string is a valid UK postcode, otherwise false.</returns>
+        //Item 259 bug fix
         public bool IsValidUKPostcode(string postcode)
         {
             string pattern = @"^\s*[A-Z]{2}[1-9]{1,2}\s*[1-9][A-Z]{2}\s*$";
             Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);
             return regex.IsMatch(postcode);
         }
+
+
     }
 }

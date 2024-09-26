@@ -66,19 +66,12 @@ namespace CSIMS.BusinessLogic.DataLayer
                 sqlConnection.Close();
             }
         }
+
         /// <summary>
         /// Retrieves student admission records from the database.
         /// </summary>
         /// <returns>A DataTable containing the student admission records.</returns>
-        /// <example>
-        /// <code>
-        /// AdmissionsData admissionsData = new AdmissionsData();
-        /// DataTable studentAdmissions = admissionsData.GetDataFromDatabase();
-        /// 
-        /// // Assuming you have a DataGridView named dataGridView on your form
-        /// dataGridView.DataSource = studentAdmissions;
-        /// </code>
-        /// </example>
+        /// <example> </example>
         public DataTable GetDataFromDatabase()
         {
             DataTable dt = new DataTable();

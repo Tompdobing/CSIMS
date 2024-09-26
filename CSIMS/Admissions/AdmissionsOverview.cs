@@ -60,11 +60,6 @@ namespace CSIMS.Admissions
             }
         }
 
-        /// <summary>  
-        /// Disables the specified combo boxes if they do not contain any valid items.  
-        /// </summary>  
-        /// <param name="comboBox1">The first combo box to check and potentially disable.</param>  
-        /// <param name="comboBox2">The second combo box to check and potentially disable.</param>  
         public void DisableComboBoxIfEmpty(KryptonComboBox comboBox1, KryptonComboBox comboBox2)
         {
             bool comboBox1HasValidItems = false;
@@ -76,6 +71,7 @@ namespace CSIMS.Admissions
                 {
                     comboBox1HasValidItems = true;
                     break;
+                    
                 }
             }
 
