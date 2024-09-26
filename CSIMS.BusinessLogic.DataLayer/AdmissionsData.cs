@@ -17,7 +17,7 @@ namespace CSIMS.BusinessLogic.DataLayer
 
 
         /// <summary>
-        /// Retrieves all student admissions from the database and displays them in the provided DataGridView.
+        ///  Retrieves all student admissions from the database and displays them in the provided DataGridView.
         /// </summary>
         /// <param name="dataGridView">The DataGridView where the student admissions data will be displayed.</param>
         public void GetAllStudentAdmissions(KryptonAdvancedDataGridView dataGridView)
