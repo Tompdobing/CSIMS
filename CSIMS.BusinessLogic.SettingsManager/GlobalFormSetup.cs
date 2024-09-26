@@ -10,8 +10,15 @@ using Krypton.Toolkit;
 
 namespace CSIMS.BusinessLogic.SettingsManager
 {
+    /// <summary>  
+    /// Provides global settings for forms in the application.  
+    /// </summary>  
     public class GlobalFormSetup
     {
+        /// <summary>  
+        /// Applies static settings to the specified form.  
+        /// </summary>  
+        /// <param name="myForm">The form to apply settings to.</param>  
         public void StaticFormSettings(KryptonForm myForm)
         {
             myForm.MaximizeBox = false;
@@ -21,18 +28,24 @@ namespace CSIMS.BusinessLogic.SettingsManager
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
             myForm.PaletteMode = PaletteMode.Microsoft365Black;
-            //show scroll bars on form 
             myForm.AutoScroll = true;
-            //myForm.ShowScrollbars = true;
-            
         }
 
+        /// <summary>  
+        /// Applies dynamic settings to the specified form.  
+        /// </summary>  
+        /// <param name="form">The form to apply settings to.</param>  
+        /// <param name="FormText">The text to display in the form's title bar.</param>  
+        /// <param name="Version">The version information to display in the form's title bar.</param>  
         public void DynamicFormSettings(KryptonForm form, string FormText = "", string Version = "")
         {
             form.Text = "Crystal: Student Information Management: " + FormText;
         }
 
-        // write a method will set the back color of all textboxes on a form to light gray
+        /// <summary>  
+        /// Sets the background color of all textboxes on the specified form to light gray.  
+        /// </summary>  
+        /// <param name="form">The form containing the textboxes.</param>  
         public void SetTextBoxBackColor(KryptonForm form)
         {
             foreach (Control c in form.Controls.OfType<TextBox>())
@@ -40,6 +53,5 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 c.BackColor = Color.LightGray;
             }
         }
-
     }
 }
