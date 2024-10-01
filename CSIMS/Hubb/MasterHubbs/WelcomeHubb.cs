@@ -11,6 +11,7 @@ using CSIMS.Admissions;
 using CSIMS.Admissions.Reporting;
 using CSIMS.Maintenance.Manager;
 using CSIMS.Maintenance;
+using CSIMS.CSIMSHQ;
 namespace CSIMS
 {
     public partial class WelcomeHubb : KryptonForm
@@ -20,7 +21,6 @@ namespace CSIMS
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
-        ExceptionCapture ExceptionCapture = new ExceptionCapture();
         private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
         #endregion
 
@@ -102,7 +102,8 @@ namespace CSIMS
         }
         private void reporitngToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            // This method is intentionally left empty because the reporting functionality is not yet implemented.
+            // Future implementation will go here.
         }
 
         private void searchForStudentF3ToolStripMenuItem_Click(object sender, EventArgs e)
@@ -154,10 +155,9 @@ namespace CSIMS
         }
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //NewAdmissionsImproved newAdmissionsImproved = new NewAdmissionsImproved();
-            //newAdmissionsImproved.ShowDialog();
-            Maintenance.MaintenanceWindow maintenanceWindow = new Maintenance.MaintenanceWindow();
-            maintenanceWindow.ShowDialog();
+
+            CSIMSAppAssembly assembly = new CSIMSAppAssembly();
+            assembly.ShowDialog();
         }
 
         private void reportingToolStripMenuItem_Click(object sender, EventArgs e)
