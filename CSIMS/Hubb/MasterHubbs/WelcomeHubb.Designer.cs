@@ -212,13 +212,13 @@
             // uniformManagerToolStripMenuItem
             // 
             this.uniformManagerToolStripMenuItem.Name = "uniformManagerToolStripMenuItem";
-            this.uniformManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.uniformManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
             this.uniformManagerToolStripMenuItem.Text = "Uniform Manager";
             // 
             // textbookManagerToolStripMenuItem
             // 
             this.textbookManagerToolStripMenuItem.Name = "textbookManagerToolStripMenuItem";
-            this.textbookManagerToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.textbookManagerToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
             this.textbookManagerToolStripMenuItem.Text = "Textbook Manager";
             // 
             // schoolAdministrationToolStripMenuItem
@@ -296,8 +296,8 @@
             // newadmissionsImToolStripMenuItem
             // 
             this.newadmissionsImToolStripMenuItem.Name = "newadmissionsImToolStripMenuItem";
-            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.newadmissionsImToolStripMenuItem.Text = "Maintenance";
+            this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.newadmissionsImToolStripMenuItem.Text = "Application Assembly";
             this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
             // 
             // statusStrip1

@@ -159,10 +159,6 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-        private void Encrypt(string password = "asdb123")
-        {
-            MessageBox.Show(password);
-        }
 
 
         /// Submits a student admission to the database.
