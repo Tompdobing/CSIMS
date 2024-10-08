@@ -60,6 +60,7 @@
             this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -288,7 +289,8 @@
             // cSIMSHQRESTRICTEDToolStripMenuItem
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.newadmissionsImToolStripMenuItem});
+            this.newadmissionsImToolStripMenuItem,
+            this.testToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
@@ -317,6 +319,13 @@
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
+            // 
+            // testToolStripMenuItem
+            // 
+            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
+            this.testToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.testToolStripMenuItem.Text = "Test";
+            this.testToolStripMenuItem.Click += new System.EventHandler(this.testToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -374,6 +383,7 @@
         private System.Windows.Forms.ToolStripMenuItem updateAdmissionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem viewOpenAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem newadmissionsImToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem testToolStripMenuItem;
     }
 }
 

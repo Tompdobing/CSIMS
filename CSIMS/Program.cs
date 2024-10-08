@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CSIMS.CSIMSHQ;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace CSIMS
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new WelcomeHubb());
+            Application.Run(new CSIMSLogin());
         }
     }
 }

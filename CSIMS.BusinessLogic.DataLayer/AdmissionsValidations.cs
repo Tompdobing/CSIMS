@@ -1,6 +1,6 @@
-﻿using Krypton.Toolkit;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using Krypton.Toolkit;
 using System;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Text.RegularExpressions;
@@ -10,7 +10,8 @@ namespace CSIMS.BusinessLogic.DataLayer
 {
     public class AdmissionsValidations
     {
-        string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        readonly string connectionString = GlobalSettings.ConnectionString;
+
         public bool CheckForDuplicateSubmissions(KryptonTextBox LegalForename, KryptonTextBox LegalSurname)
         {
 
@@ -71,7 +72,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         }
 
         //Item 259 bug fix
-        public bool IsValidUKPostcode(string postcode)
+        public static bool IsValidUKPostcode(string postcode)
         {
             string pattern = @"^\s*[A-Z]{2}[1-9]{1,2}\s*[1-9][A-Z]{2}\s*$";
             Regex regex = new Regex(pattern, RegexOptions.IgnoreCase);

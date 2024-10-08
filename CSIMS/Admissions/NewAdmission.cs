@@ -192,7 +192,7 @@ namespace CSIMS.Admissions
                 KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
                 return;
             }
-            if (admissionValidations.IsValidUKPostcode(admispostaltxt.Text) == false)
+            if (AdmissionsValidations.IsValidUKPostcode(admispostaltxt.Text) == false)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
                 return;
