@@ -177,7 +177,7 @@ namespace CSIMS.Admissions
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            if (!admissionValidations.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
+            if (!AdmissionsValidations.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
             {
                 return;
             }

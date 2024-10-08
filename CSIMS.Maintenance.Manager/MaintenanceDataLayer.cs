@@ -10,13 +10,14 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Label = System.Windows.Forms.Label;
+using CSIMS.BusinessLogic.SettingsManager;
 
 namespace CSIMS.Maintenance.Manager
 {
     public class MaintenanceDataLayer
     {
-        private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
         
+        private readonly string connectionString = GlobalSettings.ConnectionString;
 
 
         public void PopulateMaintenanceData(KryptonLabel mainstartlbl, KryptonLabel mainendlbl, string MessageDesc)

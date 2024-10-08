@@ -5,6 +5,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
+using CSIMS.BusinessLogic.SettingsManager;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -13,8 +14,8 @@ namespace CSIMS.BusinessLogic.DataLayer
     /// </summary>
     public class AdmissionsData
     {
-        private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
-
+        //private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        private readonly string connectionString = GlobalSettings.ConnectionString;
 
         /// <summary>
         ///  Retrieves all student admissions from the database and displays them in the provided DataGridView.

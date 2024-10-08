@@ -1,6 +1,5 @@
 ﻿using Krypton.Toolkit;
-using System
-    ;
+using System;
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -9,8 +8,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
 {
     public class ControlSetup
     {
-        private string SQLConnectionString = ConfigurationManager.AppSettings["SQLConnection"];
-        string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+        
+        private readonly string connectionString = GlobalSettings.ConnectionString;
 
         /// <summary>
         /// Populates the given combo box with form names from the database.

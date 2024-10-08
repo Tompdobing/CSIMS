@@ -45,9 +45,9 @@ namespace CSIMS
             localFormSetup.SetFormIcon(this);
             string server;
             string database;
-            FormManagerLoad(out server, out database);
+            //FormManagerLoad(out server, out database);
             teacherIDManager.Username = "IT Development";
-            toolStripStatusLabel1.Text = "Server:" + server + " Database:" + database + " Username:" + teacherIDManager.Username;
+            //toolStripStatusLabel1.Text = "Server:" + server + " Database:" + database + " Username:" + teacherIDManager.Username;
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -81,7 +81,8 @@ namespace CSIMS
 
         private void FormManagerLoad(out string server, out string database)
         {
-            string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
+            string connectionString1 = ConfigurationManager.ConnectionStrings["Development"].ConnectionString;
+            string connectionString = GlobalSettings.ConnectionString;
             System.Data.SqlClient.SqlConnectionStringBuilder builder = new System.Data.SqlClient.SqlConnectionStringBuilder();
             builder.ConnectionString = connectionString;
            
@@ -164,6 +165,11 @@ namespace CSIMS
         {
             AdmissionsOverview admissionsOverview = new AdmissionsOverview();
             admissionsOverview.ShowDialog();
+        }
+
+        private void testToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            kryptonButton1_Click(sender, e);
         }
     }
 }
