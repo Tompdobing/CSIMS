@@ -14,6 +14,7 @@ using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
 using Krypton.Toolkit.Suite.Extended.Messagebox;
 using CSIMS.BusinessLogic.SettingsManager;
 using System.Configuration;
+using System.Threading;
 
 
 namespace CSIMS.CSIMSHQ
@@ -33,6 +34,7 @@ namespace CSIMS.CSIMSHQ
         public CSIMSLogin()
         {
             InitializeComponent();
+            SecLoginBtn.Enabled = false; // Disable the button initially
         }
 
         /// <summary>
@@ -52,10 +54,31 @@ namespace CSIMS.CSIMSHQ
             GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Login : Classification: Confidential Restricted");
             kryptonComboBox1.Items.Add("CSIMS : Production");
             kryptonComboBox1.Items.Add("CSIMS : Development");
-            kryptonComboBox1.SelectedItem = "CSIMS : Development";
+            //kryptonComboBox1.SelectedItem = "CSIMS : Development";
         }
 
         private void KryptonComboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SetGlobalConnectionString(string connectionString)
+        {
+            GlobalSettings.ConnectionString = connectionString;
+            // Enable the button once the connection string is set
+            SecLoginBtn.Enabled = true;
+        }
+
+        private void kryptonButton1_Click(object sender, EventArgs e)
+        {
+
+            WelcomeHubb welcomeHubb = new WelcomeHubb();
+            welcomeHubb.Show();
+            Thread.Sleep(1000);
+            this.Close();
+        }
+
+        private void kryptonComboBox1_SelectedValueChanged(object sender, EventArgs e)
         {
             string selectedValue = kryptonComboBox1.SelectedItem.ToString();
             if (selectedValue == "CSIMS : Production")
@@ -69,18 +92,7 @@ namespace CSIMS.CSIMSHQ
 
             // Set the connection string globally for the project
             SetGlobalConnectionString(currentConnectionString);
-        }
 
-        private static void SetGlobalConnectionString(string connectionString)
-        {
-            GlobalSettings.ConnectionString = connectionString;
-        }
-
-        private void kryptonButton1_Click(object sender, EventArgs e)
-        {
-            WelcomeHubb welcomeHubb = new WelcomeHubb();
-            welcomeHubb.Show();
-            Close();
         }
     }
 }

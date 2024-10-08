@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             this.kryptonComboBox1 = new Krypton.Toolkit.KryptonComboBox();
-            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
+            this.SecLoginBtn = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonComboBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -43,22 +43,23 @@
             this.kryptonComboBox1.Size = new System.Drawing.Size(283, 22);
             this.kryptonComboBox1.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.kryptonComboBox1.TabIndex = 0;
+            this.kryptonComboBox1.SelectedValueChanged += new System.EventHandler(this.kryptonComboBox1_SelectedValueChanged);
             // 
-            // kryptonButton1
+            // SecLoginBtn
             // 
-            this.kryptonButton1.Location = new System.Drawing.Point(202, 72);
-            this.kryptonButton1.Name = "kryptonButton1";
-            this.kryptonButton1.Size = new System.Drawing.Size(152, 25);
-            this.kryptonButton1.TabIndex = 1;
-            this.kryptonButton1.Values.Text = "&Login";
-            this.kryptonButton1.Click += new System.EventHandler(this.kryptonButton1_Click);
+            this.SecLoginBtn.Location = new System.Drawing.Point(202, 72);
+            this.SecLoginBtn.Name = "SecLoginBtn";
+            this.SecLoginBtn.Size = new System.Drawing.Size(152, 25);
+            this.SecLoginBtn.TabIndex = 1;
+            this.SecLoginBtn.Values.Text = "&Login";
+            this.SecLoginBtn.Click += new System.EventHandler(this.kryptonButton1_Click);
             // 
             // CSIMSLogin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(447, 175);
-            this.Controls.Add(this.kryptonButton1);
+            this.Controls.Add(this.SecLoginBtn);
             this.Controls.Add(this.kryptonComboBox1);
             this.Name = "CSIMSLogin";
             this.Text = "CSIMSLogin";
@@ -71,6 +72,6 @@
         #endregion
 
         private Krypton.Toolkit.KryptonComboBox kryptonComboBox1;
-        private Krypton.Toolkit.KryptonButton kryptonButton1;
+        private Krypton.Toolkit.KryptonButton SecLoginBtn;
     }
 }
