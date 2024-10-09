@@ -30,7 +30,7 @@ namespace CSIMS.Maintenance
 
         private void MaintenanceWindowcs_Load(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         public void FormLoad()
@@ -44,9 +44,9 @@ namespace CSIMS.Maintenance
 
         private void SetControlFormat()
         {
-         
+            // Method intentionally left empty.
         }
-        
+
 
     }
 }

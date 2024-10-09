@@ -28,22 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.kryptonComboBox1 = new Krypton.Toolkit.KryptonComboBox();
+            this.SecLoginConnectionStringCmb = new Krypton.Toolkit.KryptonComboBox();
             this.SecLoginBtn = new Krypton.Toolkit.KryptonButton();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonComboBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SecLoginConnectionStringCmb)).BeginInit();
             this.SuspendLayout();
             // 
-            // kryptonComboBox1
+            // SecLoginConnectionStringCmb
             // 
-            this.kryptonComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.kryptonComboBox1.DropDownWidth = 283;
-            this.kryptonComboBox1.IntegralHeight = false;
-            this.kryptonComboBox1.Location = new System.Drawing.Point(71, 44);
-            this.kryptonComboBox1.Name = "kryptonComboBox1";
-            this.kryptonComboBox1.Size = new System.Drawing.Size(283, 22);
-            this.kryptonComboBox1.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.kryptonComboBox1.TabIndex = 0;
-            this.kryptonComboBox1.SelectedValueChanged += new System.EventHandler(this.kryptonComboBox1_SelectedValueChanged);
+            this.SecLoginConnectionStringCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.SecLoginConnectionStringCmb.DropDownWidth = 283;
+            this.SecLoginConnectionStringCmb.IntegralHeight = false;
+            this.SecLoginConnectionStringCmb.Location = new System.Drawing.Point(71, 44);
+            this.SecLoginConnectionStringCmb.Name = "SecLoginConnectionStringCmb";
+            this.SecLoginConnectionStringCmb.Size = new System.Drawing.Size(283, 22);
+            this.SecLoginConnectionStringCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.SecLoginConnectionStringCmb.TabIndex = 0;
+            this.SecLoginConnectionStringCmb.SelectedValueChanged += new System.EventHandler(this.kryptonComboBox1_SelectedValueChanged);
             // 
             // SecLoginBtn
             // 
@@ -60,18 +60,18 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(447, 175);
             this.Controls.Add(this.SecLoginBtn);
-            this.Controls.Add(this.kryptonComboBox1);
+            this.Controls.Add(this.SecLoginConnectionStringCmb);
             this.Name = "CSIMSLogin";
             this.Text = "CSIMSLogin";
             this.Load += new System.EventHandler(this.CSIMSLogin_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonComboBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.SecLoginConnectionStringCmb)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private Krypton.Toolkit.KryptonComboBox kryptonComboBox1;
+        private Krypton.Toolkit.KryptonComboBox SecLoginConnectionStringCmb;
         private Krypton.Toolkit.KryptonButton SecLoginBtn;
     }
 }

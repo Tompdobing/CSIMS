@@ -56,6 +56,7 @@ namespace CSIMS.Admissions
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void SetControlFormat()
@@ -133,6 +134,7 @@ namespace CSIMS.Admissions
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void admissDOB_ValueChanged(object sender, EventArgs e)
@@ -143,6 +145,7 @@ namespace CSIMS.Admissions
 
         private void groupBox1_Enter(object sender, EventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
@@ -155,6 +158,7 @@ namespace CSIMS.Admissions
 
         private void kryptonLabel6_Click(object sender, EventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void kryptonTextBox1_TextChanged(object sender, EventArgs e)
@@ -165,14 +169,17 @@ namespace CSIMS.Admissions
 
         private void admissDOB_Validating(object sender, System.ComponentModel.CancelEventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void ResetForm()
         {
+            // Method intentionally left empty.
         }
 
         private void kryptonScrollBar1_Scroll(object sender, ScrollEventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
@@ -197,6 +204,7 @@ namespace CSIMS.Admissions
 
         private void postcode_txt_Leave(object sender, EventArgs e)
         {
+            // Method intentionally left empty.
         }
 
         private void AdmiParSameAdd_ckkbox_CheckedChanged(object sender, EventArgs e)

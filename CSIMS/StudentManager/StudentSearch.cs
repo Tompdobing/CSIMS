@@ -41,12 +41,12 @@ namespace CSIMS.StudentManager
 
         private void StudentSearch_Load(object sender, EventArgs e)
         {
-            
+            // Method intentionally left empty.
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
     }
 
