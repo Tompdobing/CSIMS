@@ -2,9 +2,6 @@
 using Krypton.Toolkit;
 using System;
 using System.Configuration;
-using System.Drawing;
-using System.Drawing.Printing;
-using System.Windows.Forms;
 
 
 namespace CSIMS.CSIMSHQ
@@ -28,7 +25,7 @@ namespace CSIMS.CSIMSHQ
         {
             InitializeComponent();
             SecLoginBtn.Enabled = false; // Disable the button initially
-           
+
         }
 
         /// <summary>
@@ -82,12 +79,9 @@ namespace CSIMS.CSIMSHQ
         /// <param name="e">The event arguments.</param>
         private void SecLoginBtn_Click(object sender, EventArgs e)
         {
-            WelcomeHubb welcomeHubb = new WelcomeHubb();
-            welcomeHubb.Show();
-            
-            this.Close();
 
-            
+
+
         }
 
         /// <summary>
@@ -112,12 +106,13 @@ namespace CSIMS.CSIMSHQ
             SetGlobalConnectionString(currentConnectionString);
         }
 
-        
-       
-        
-
-
+        private void SecLoginBtn_Click_1(object sender, EventArgs e)
+        {
+            WelcomeHubb welcomeHubb = new WelcomeHubb();
+            welcomeHubb.Show();
+            this.Close();
+        }
     }
-} 
+}
 
 
