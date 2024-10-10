@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Krypton.Toolkit;
 using System.Drawing;
 using System.Linq;
-using System.Resources;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using Krypton.Toolkit;
 
 namespace CSIMS.BusinessLogic.SettingsManager
 {
@@ -26,6 +21,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             myForm.AutoScroll = true;
             SetFormPosition(myForm);
             //myForm.ShowScrollbars = true;
+            SetTextBoxBackColor(myForm);
 
         }
 
@@ -37,10 +33,17 @@ namespace CSIMS.BusinessLogic.SettingsManager
         // write a method will set the back color of all textboxes on a form to light gray
         public void SetTextBoxBackColor(KryptonForm form)
         {
-            foreach (Control c in form.Controls.OfType<TextBox>())
+            foreach (Control c in form.Controls.OfType<KryptonTextBox>())
             {
                 c.BackColor = Color.LightGray;
+
             }
+            foreach (KryptonLabel label in form.Controls.OfType<KryptonLabel>())
+            {
+                //label.StateCommon.ShortText.Font = new Font("Trebuchet MS", label.StateCommon.ShortText.Font.Size, FontStyle.Italic);
+                label.StateCommon.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Bold);
+            }
+
         }
 
         /// <summary>
@@ -60,5 +63,5 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 primaryScreenBounds.X + (primaryScreenBounds.Width - KForm.Width) / 2,
                 primaryScreenBounds.Y + (primaryScreenBounds.Height - KForm.Height) / 2);
         }
-} 
+    }
 }

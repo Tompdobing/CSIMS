@@ -30,7 +30,7 @@ namespace CSIMS.Admissions
 
         private void NewAdmission_Load(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void FormSetup()
@@ -81,9 +81,7 @@ namespace CSIMS.Admissions
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
-
-
-
+            // Method intentionally left empty.
         }
 
         private void admidob_Validating(object sender, CancelEventArgs e)
@@ -153,8 +151,7 @@ namespace CSIMS.Admissions
 
         private void kryptonButton2_Click(object sender, EventArgs e)
         {
-
-            
+            // Method intentionally left empty.
         }
 
         private void ResetForm()
@@ -182,7 +179,7 @@ namespace CSIMS.Admissions
 
         private void basicdetailsgpbx_Enter(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)

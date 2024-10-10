@@ -35,7 +35,7 @@ namespace CSIMS
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            
+            // Method intentionally left empty.
         }
 
         private void FormSetup()
@@ -67,7 +67,7 @@ namespace CSIMS
 
         private void studentServicesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void WelcomeHubb_KeyDown(object sender, KeyEventArgs e)
@@ -127,32 +127,32 @@ namespace CSIMS
 
         private void toolStripMenuItem1_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void viewAllAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+            // Method intentionally left empty.
         }
 
         private void admissionRecordToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-          
+            // Method intentionally left empty.
         }
 
         private void viewAdmissionsByYearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void viewOpenAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
         {

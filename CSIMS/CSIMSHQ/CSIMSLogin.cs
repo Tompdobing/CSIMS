@@ -1,19 +1,10 @@
-﻿using Krypton.Toolkit;
-using Krypton.Toolkit.Suite.Extended.Forms;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using Krypton.Toolkit;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using Krypton.Toolkit.Suite.Extended.Core;
-using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
-using Krypton.Toolkit.Suite.Extended.Messagebox;
-using CSIMS.BusinessLogic.SettingsManager;
 using System.Configuration;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Windows.Forms;
 
 
 namespace CSIMS.CSIMSHQ
@@ -30,9 +21,14 @@ namespace CSIMS.CSIMSHQ
 
         #endregion
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CSIMSLogin"/> class.
+        /// </summary>
         public CSIMSLogin()
         {
             InitializeComponent();
+            SecLoginBtn.Enabled = false; // Disable the button initially
+           
         }
 
         /// <summary>
@@ -45,19 +41,64 @@ namespace CSIMS.CSIMSHQ
             ExecuteFormLoad();
         }
 
+        /// <summary>
+        /// Executes the form load event.
+        /// </summary>
         private void ExecuteFormLoad()
         {
             GlobalFormSetup.StaticFormSettings(this);
             localFormSetup.SetFormIcon(this);
             GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Login : Classification: Confidential Restricted");
-            kryptonComboBox1.Items.Add("CSIMS : Production");
-            kryptonComboBox1.Items.Add("CSIMS : Development");
-            kryptonComboBox1.SelectedItem = "CSIMS : Development";
+            SecLoginConnectionStringCmb.Items.Add("CSIMS : Production");
+            SecLoginConnectionStringCmb.Items.Add("CSIMS : Development");
+            SecLoginPasswordTxt.UseSystemPasswordChar = true;
         }
 
+        /// <summary>
+        /// Handles the selected index changed event of the SecLoginConnectionStringCmb control.
+        /// </summary>
+        /// <param name="sender">The object that raised the event.</param>
+        /// <param name="e">The event arguments.</param>
         private void KryptonComboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string selectedValue = kryptonComboBox1.SelectedItem.ToString();
+            // Method intentionally left empty.
+        }
+
+        /// <summary>
+        /// Sets the global connection string.
+        /// </summary>
+        /// <param name="connectionString">The connection string to set.</param>
+        private void SetGlobalConnectionString(string connectionString)
+        {
+            GlobalSettings.ConnectionString = connectionString;
+            // Enable the button once the connection string is set
+            SecLoginBtn.Enabled = true;
+        }
+
+        /// <summary>
+        /// Handles the click event of the kryptonButton1 control.
+        /// </summary>
+        /// <param name="sender">The object that raised the event.</param>
+        /// <param name="e">The event arguments.</param>
+        private void SecLoginBtn_Click(object sender, EventArgs e)
+        {
+            WelcomeHubb welcomeHubb = new WelcomeHubb();
+            welcomeHubb.Show();
+            
+            this.Close();
+
+            
+        }
+
+        /// <summary>
+        /// Handles the selected value changed event of the kryptonComboBox1 control.
+        /// </summary>
+        /// <param name="sender">The object that raised the event.</param>
+        /// <param name="e">The event arguments.</param>
+        /// <remarks>"Created to fix but 361"</remarks>
+        private void kryptonComboBox1_SelectedValueChanged(object sender, EventArgs e)
+        {
+            string selectedValue = SecLoginConnectionStringCmb.SelectedItem.ToString();
             if (selectedValue == "CSIMS : Production")
             {
                 currentConnectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
@@ -71,16 +112,12 @@ namespace CSIMS.CSIMSHQ
             SetGlobalConnectionString(currentConnectionString);
         }
 
-        private static void SetGlobalConnectionString(string connectionString)
-        {
-            GlobalSettings.ConnectionString = connectionString;
-        }
+        
+       
+        
 
-        private void kryptonButton1_Click(object sender, EventArgs e)
-        {
-            WelcomeHubb welcomeHubb = new WelcomeHubb();
-            welcomeHubb.Show();
-            Close();
-        }
+
     }
-}
+} 
+
+
