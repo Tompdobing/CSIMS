@@ -1,20 +1,10 @@
-﻿using Krypton.Toolkit;
-using Krypton.Toolkit.Suite.Extended.Forms;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using Krypton.Toolkit;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using Krypton.Toolkit.Suite.Extended.Core;
-using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
-using Krypton.Toolkit.Suite.Extended.Messagebox;
-using CSIMS.BusinessLogic.SettingsManager;
 using System.Configuration;
-using System.Threading;
+using System.Drawing;
+using System.Drawing.Printing;
+using System.Windows.Forms;
 
 
 namespace CSIMS.CSIMSHQ
@@ -38,6 +28,7 @@ namespace CSIMS.CSIMSHQ
         {
             InitializeComponent();
             SecLoginBtn.Enabled = false; // Disable the button initially
+           
         }
 
         /// <summary>
@@ -60,7 +51,7 @@ namespace CSIMS.CSIMSHQ
             GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Login : Classification: Confidential Restricted");
             SecLoginConnectionStringCmb.Items.Add("CSIMS : Production");
             SecLoginConnectionStringCmb.Items.Add("CSIMS : Development");
-            
+            SecLoginPasswordTxt.UseSystemPasswordChar = true;
         }
 
         /// <summary>
@@ -89,12 +80,14 @@ namespace CSIMS.CSIMSHQ
         /// </summary>
         /// <param name="sender">The object that raised the event.</param>
         /// <param name="e">The event arguments.</param>
-        private void kryptonButton1_Click(object sender, EventArgs e)
+        private void SecLoginBtn_Click(object sender, EventArgs e)
         {
             WelcomeHubb welcomeHubb = new WelcomeHubb();
             welcomeHubb.Show();
-            Thread.Sleep(1000);
+            
             this.Close();
+
+            
         }
 
         /// <summary>
@@ -102,6 +95,7 @@ namespace CSIMS.CSIMSHQ
         /// </summary>
         /// <param name="sender">The object that raised the event.</param>
         /// <param name="e">The event arguments.</param>
+        /// <remarks>"Created to fix but 361"</remarks>
         private void kryptonComboBox1_SelectedValueChanged(object sender, EventArgs e)
         {
             string selectedValue = SecLoginConnectionStringCmb.SelectedItem.ToString();
@@ -117,5 +111,13 @@ namespace CSIMS.CSIMSHQ
             // Set the connection string globally for the project
             SetGlobalConnectionString(currentConnectionString);
         }
+
+        
+       
+        
+
+
     }
-}
+} 
+
+
