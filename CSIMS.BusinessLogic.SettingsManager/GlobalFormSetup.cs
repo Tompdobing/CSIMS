@@ -14,7 +14,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             myForm.BackColor = Color.LightGray;
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
-
+            myForm.AutoScaleMode = AutoScaleMode.None;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
             myForm.PaletteMode = PaletteMode.Microsoft365Black;
             //show scroll bars on form 

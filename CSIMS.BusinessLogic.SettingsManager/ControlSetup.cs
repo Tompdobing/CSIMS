@@ -188,7 +188,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
         /// <exception cref="Exception">Thrown when a general error occurs.</exception>
         public void PopulateAdmissionsComboboxes(KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel,
-                                                KryptonComboBox Ethnicity, KryptonComboBox TranspotrMode, KryptonComboBox MotherTounge)
+                                                KryptonComboBox Ethnicity, KryptonComboBox MotherTounge, KryptonComboBox Religion,
+                                                KryptonComboBox EmergencyRelation)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -203,7 +204,9 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 Relationship.Items.Add("");
                 BehaviourLevel.Items.Add("");
                 Ethnicity.Items.Add("");
-                TranspotrMode.Items.Add("");
+
+                Religion.Items.Add("");
+                EmergencyRelation.Items.Add("");
                 while (sqlDataReader.Read())
                 {
                     Nationality.Items.Add(sqlDataReader[0].ToString());
@@ -214,6 +217,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     while (sqlDataReader.Read())
                     {
                         Relationship.Items.Add(sqlDataReader[0].ToString());
+                        EmergencyRelation.Items.Add(sqlDataReader[0].ToString());
                     }
                     Relationship.Sorted = true;
                 }
@@ -233,19 +237,19 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     }
                     Ethnicity.Sorted = true;
                 }
-                if (sqlDataReader.NextResult())
-                {
-                    while (sqlDataReader.Read())
-                    {
-                        TranspotrMode.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    TranspotrMode.Sorted = true;
-                }
+
                 if (sqlDataReader.NextResult())
                 {
                     while (sqlDataReader.Read())
                     {
                         MotherTounge.Items.Add(sqlDataReader[0].ToString());
+                    }
+                }
+                if (sqlDataReader.NextResult())
+                {
+                    while (sqlDataReader.Read())
+                    {
+                        Religion.Items.Add(sqlDataReader[0].ToString());
                     }
                 }
             }
@@ -293,6 +297,33 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     }
                     ComboStatus.Sorted = true;
                 }
+            }
+            catch (Exception EX)
+            {
+                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+        public void GetMedicalConditions(KryptonCheckedListBox MedicalConditionCombo)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_MEDICAL_CONDITIONS", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                MedicalConditionCombo.Items.Add("");
+                while (sqlDataReader.Read())
+                {
+                    MedicalConditionCombo.Items.Add(sqlDataReader[0].ToString());
+                }
+                MedicalConditionCombo.Sorted = true;
             }
             catch (Exception EX)
             {

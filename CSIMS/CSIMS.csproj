@@ -352,6 +352,12 @@
     <Compile Include="Admissions\AdmissionsOverview.Designer.cs">
       <DependentUpon>AdmissionsOverview.cs</DependentUpon>
     </Compile>
+    <Compile Include="Admissions\CreateNewAdmission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\CreateNewAdmission.Designer.cs">
+      <DependentUpon>CreateNewAdmission.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admissions\NewAdmissionsImproved.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -375,6 +381,12 @@
     </Compile>
     <Compile Include="CSIMSHQ\CSIMSAppAssembly.Designer.cs">
       <DependentUpon>CSIMSAppAssembly.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CSIMSHQ\CSIMSCreateUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CSIMSHQ\CSIMSCreateUser.Designer.cs">
+      <DependentUpon>CSIMSCreateUser.cs</DependentUpon>
     </Compile>
     <Compile Include="CSIMSHQ\CSIMSLogin.cs">
       <SubType>Form</SubType>
@@ -406,6 +418,9 @@
     <EmbeddedResource Include="Admissions\AdmissionsOverview.resx">
       <DependentUpon>AdmissionsOverview.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Admissions\CreateNewAdmission.resx">
+      <DependentUpon>CreateNewAdmission.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmissionsImproved.resx">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
     </EmbeddedResource>
@@ -417,6 +432,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CSIMSHQ\CSIMSAppAssembly.resx">
       <DependentUpon>CSIMSAppAssembly.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CSIMSHQ\CSIMSCreateUser.resx">
+      <DependentUpon>CSIMSCreateUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CSIMSHQ\CSIMSLogin.resx">
       <DependentUpon>CSIMSLogin.cs</DependentUpon>

@@ -175,7 +175,8 @@ namespace CSIMS
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            kryptonButton1_Click(sender, e);
+            CreateNewAdmission createNewAdmission = new CreateNewAdmission();
+            createNewAdmission.ShowDialog();
         }
     }
 }
