@@ -7,21 +7,23 @@ namespace CSIMS.BusinessLogic.SettingsManager
 {
     public class GlobalFormSetup
     {
+        private KryptonCustomPaletteBase customPalette;
         public void StaticFormSettings(KryptonForm myForm)
         {
             myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
-            myForm.BackColor = Color.LightGray;
+            //myForm.BackColor = Color.LightGray;
+            myForm.BackColor = Color.FromArgb(255, 220, 217, 211);
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.None;
+           
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
-            myForm.PaletteMode = PaletteMode.Global;
-            //show scroll bars on form 
+            myForm.PaletteMode = PaletteMode.SparkleBlue;
             myForm.AutoScroll = true;
             SetFormPosition(myForm);
             //myForm.ShowScrollbars = true;
-            SetTextBoxBackColor(myForm);
+            //SetTextBoxBackColor(myForm);
 
         }
 
@@ -62,6 +64,29 @@ namespace CSIMS.BusinessLogic.SettingsManager
             KForm.Location = new Point(
                 primaryScreenBounds.X + (primaryScreenBounds.Width - KForm.Width) / 2,
                 primaryScreenBounds.Y + (primaryScreenBounds.Height - KForm.Height) / 2);
+        }
+
+        public void CreateCustomPalette()
+        {
+            customPalette = new KryptonCustomPaletteBase();
+
+            // Set custom colors for the palette
+            customPalette.BasePaletteMode = PaletteMode.ProfessionalSystem;
+            customPalette.ButtonStyles.ButtonCommon.StateCommon.Back.Color1 = Color.FromArgb(255, 128, 128);
+            customPalette.ButtonStyles.ButtonCommon.StateCommon.Back.Color2 = Color.FromArgb(255, 64, 64);
+            customPalette.ButtonStyles.ButtonCommon.StateCommon.Content.ShortText.Color1 = Color.White;
+            customPalette.ButtonStyles.ButtonCommon.StateCommon.Content.ShortText.Color2 = Color.White;
+
+            customPalette.FormStyles.FormMain.StateCommon.Back.Color1 = Color.FromArgb(220, 217, 211);
+            customPalette.FormStyles.FormMain.StateCommon.Back.Color2 = Color.FromArgb(220, 217, 211);
+
+            customPalette.HeaderStyles.HeaderForm.StateCommon.Back.Color1 = Color.FromArgb(128, 128, 255);
+            customPalette.HeaderStyles.HeaderForm.StateCommon.Back.Color2 = Color.FromArgb(64, 64, 255);
+            customPalette.HeaderStyles.HeaderForm.StateCommon.Content.ShortText.Color1 = Color.White;
+            customPalette.HeaderStyles.HeaderForm.StateCommon.Content.ShortText.Color2 = Color.White;
+
+            //customPalette.PanelStyles.PanelCommon.StateCommon.Back.Color1 = Color.FromArgb(255, 255, 255);
+            //customPalette.PanelStyles.PanelCommon.StateCommon.Back.Color2 = Color.FromArgb(255, 255, 255);
         }
     }
 }

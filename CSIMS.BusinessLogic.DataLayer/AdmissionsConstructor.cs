@@ -1,45 +1,54 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Krypton.Toolkit;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
-    public class StudentAdmissionDto
+    public class StudentAdmissionParameters
     {
-        public string Forename { get; set; }
-        public string Surname { get; set; }
-        public string Gender { get; set; }
-        public DateTime DOB { get; set; }
-        public string Nationality { get; set; }
-        public string AddressLine1 { get; set; }
-        public string AddressLine2 { get; set; }
-        public string County { get; set; }
-        public string Postcode { get; set; }
-        public string ParentName { get; set; }
-        public string ParentRelationship { get; set; }
-        public bool ParentalResponsibility { get; set; }
-        public string ParContactNumber { get; set; }
-        public string ParMobileNumber { get; set; }
-        public string ParWorkNumber { get; set; }
-        public string ParAddrLine1 { get; set; }
-        public string ParAddrLine2 { get; set; }
-        public string ParCounty { get; set; }
-        public string ParPostcode { get; set; }
-        public string PreviousSchool { get; set; }
-        public string PointOfContact { get; set; }
-        public string ContactNumber { get; set; }
-        public string BehaviourLevel { get; set; }
-        public string Ethnicity { get; set; }
-        public string LearningDifficulties { get; set; }
-        public string Religion { get; set; }
-        public string Transport { get; set; }
-        public bool CanWalkHome { get; set; }
-        public bool SocialServiceFlag { get; set; }
-        public bool ChildInNeedPlan { get; set; }
-        public bool ParentsSeparated { get; set; }
-        public string AdmissionNotes { get; set; }
-        public string MotherTongue { get; set; }
+        public KryptonTextBox AddressLine1 { get; set; }
+        public KryptonTextBox AddressLine2 { get; set; }
+        public KryptonTextBox AdmissionNotes { get; set; }
+        public KryptonCheckBox AdoptionFlag { get; set; }
+        public KryptonComboBox BehaviourLevel { get; set; }
+        public KryptonCheckBox CanSchoolAdministerMeds { get; set; }
+        public KryptonCheckBox CanWalkHome { get; set; }
+        public KryptonComboBox County { get; set; }
+        public KryptonTextBox CreatedBy { get; set; }
+        public KryptonCheckBox CustodyAgreement { get; set; }
+        public KryptonCheckBox DangerousStudent { get; set; }
+        public KryptonDateTimePicker DOB { get; set; }
+        public KryptonCheckBox EmergencyCanPickUp { get; set; }
+        public KryptonTextBox EmergencyContactName { get; set; }
+        public KryptonTextBox EmergencyEmailAddress { get; set; }
+        public KryptonComboBox EmergencyRelationship { get; set; }
+        public KryptonTextBox EmergencyTelephoneNumber { get; set; }
+        public KryptonTextBox EmergencyWorkNumber { get; set; }
+        public KryptonComboBox Ethnicity { get; set; }
+        public KryptonTextBox Forename { get; set; }
+        public KryptonComboBox Gender { get; set; }
+        public KryptonTextBox Middlename { get; set; }
+        public KryptonComboBox ModeOfTransport { get; set; }
+        public KryptonCheckBox NameMediaAuth { get; set; }
+        public KryptonComboBox Nationality { get; set; }
+        public KryptonTextBox ParentContactNumber { get; set; }
+        public KryptonCheckBox ParentalResponsibility { get; set; }
+        public KryptonTextBox ParentEmailAddress { get; set; }
+        public KryptonTextBox ParentForename { get; set; }
+        public KryptonCheckBox ParentsSeperated { get; set; }
+        public KryptonTextBox ParentSurname { get; set; }
+        public KryptonCheckBox ParentMedicalConsent { get; set; }
+        public string PhotoLocation { get; set; }
+        public KryptonCheckBox PhotoMediaAuth { get; set; }
+        public KryptonTextBox PostalCode { get; set; }
+        public KryptonTextBox PreferredName { get; set; }
+        public KryptonCheckBox PreviousCustodyAgreement { get; set; }
+        public KryptonComboBox PrimaryLanguage { get; set; }
+        public KryptonComboBox Relationship { get; set; }
+        public KryptonComboBox Religion { get; set; }
+        public KryptonCheckBox SEN { get; set; }
+        public KryptonCheckBox SeriousMedicalFlag { get; set; }
+        public KryptonCheckBox SocialServiceFlag { get; set; }
+        public KryptonTextBox Surname { get; set; }
+        public KryptonCheckBox YPOnAntiDep { get; set; }
     }
+
 }

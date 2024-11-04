@@ -40,6 +40,7 @@ namespace CSIMS
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Welcome Hubb : Classification: Restricted");
             localFormSetup.SetFormIcon(this);
+
             string server;
             string database;
             FormManagerLoad(out server, out database);
