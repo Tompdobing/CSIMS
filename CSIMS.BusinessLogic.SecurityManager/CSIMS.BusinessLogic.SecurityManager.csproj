@@ -44,6 +44,13 @@
   <ItemGroup>
     <Compile Include="LoginEncryption.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SecurityDataAccess.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.SettingsManager\CSIMS.BusinessLogic.SettingsManager.csproj">
+      <Project>{d9a6fdb7-eed8-47ea-af97-6127705fa78d}</Project>
+      <Name>CSIMS.BusinessLogic.SettingsManager</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

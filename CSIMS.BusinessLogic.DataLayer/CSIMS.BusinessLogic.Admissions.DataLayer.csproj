@@ -258,6 +258,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdmissionsConstructor.cs" />
     <Compile Include="AdmissionsData.cs" />
     <Compile Include="AdmissionsValidations.cs" />
     <Compile Include="StudentData.cs" />

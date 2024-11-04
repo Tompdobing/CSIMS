@@ -40,6 +40,7 @@ namespace CSIMS
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Welcome Hubb : Classification: Restricted");
             localFormSetup.SetFormIcon(this);
+
             string server;
             string database;
             FormManagerLoad(out server, out database);
@@ -175,7 +176,8 @@ namespace CSIMS
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            kryptonButton1_Click(sender, e);
+            CreateNewAdmission createNewAdmission = new CreateNewAdmission();
+            createNewAdmission.ShowDialog();
         }
     }
 }

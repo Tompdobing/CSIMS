@@ -3,7 +3,6 @@ using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using Krypton.Toolkit;
 using System;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -26,8 +25,6 @@ namespace CSIMS.Admissions
         public NewAdmissionsImproved()
         {
             InitializeComponent();
-            AdmiParSameAdd_ckkbox.CheckedChanged += AdmiParSameAdd_ckkbox_CheckedChanged;
-
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
@@ -41,19 +38,12 @@ namespace CSIMS.Admissions
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
             SetControlFormat();
-            controlSetup.PopulateGenderCombobox(AdminStuGen_cmb, this, () =>
-            {
-                isFormLocked = true;
-                this.Click += NewAdmissionsImproved_Click;
-            });
+            // tabPage3.Enabled = false; // Disable the tab instead of locking it
+            // tabPage4.Enabled = false; // Disable the tab instead of locking it
+            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetParRelationshipcmd, AdmiDetBehaviourLevelcmb, AdmiDetTransportcmd,
+                AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb);
 
-            controlSetup.PopulateAdmissionsComboboxes(AdmisStuNati_cmb, AdmisParRel_CMB, AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdminStuTransport_cmb, admistuMotherT_cmb);
-            AdmisDOB_dtp.Format = DateTimePickerFormat.Custom;
-            AdmisDOB_dtp.CustomFormat = "dd/MM/yyyy";
-            AdmisDOB_dtp.Value = DateTime.Now;
-            AdmisDOB_dtp.Validating += admissDOB_Validating;
         }
-
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
             // Method intentionally left empty.
@@ -61,75 +51,16 @@ namespace CSIMS.Admissions
 
         private void SetControlFormat()
         {
-            foreach (Label item in groupBox1.Controls.OfType<Label>())
-            {
-                item.Font = new Font("Trebuchet MS", 10, FontStyle.Bold);
-            }
-        }
-
-        private void CalculateAndSetAge(KryptonDateTimePicker datePicker, Label ageLabel)
-        {
-            DateTime birthDate = datePicker.Value;
-            DateTime today = DateTime.Today;
-
-            int years = today.Year - birthDate.Year;
-            int months = today.Month - birthDate.Month;
-            int days = today.Day - birthDate.Day;
-
-            if (days < 0)
-            {
-                months--;
-                days += DateTime.DaysInMonth(today.Year, today.Month);
-            }
-
-            if (months < 0)
-            {
-                years--;
-                months += 12;
-            }
-
-            ageLabel.Text = $"{years} Years {months} Months";
-        }
-
-        private bool CheckStudentAgeForSchool(KryptonDateTimePicker datePicker)
-        {
-            DateTime birthDate = datePicker.Value;
-            // Define the date ranges for school start
-            DateTime startRange2011 = new DateTime(2011, 9, 1);
-            DateTime endRange2011 = new DateTime(2012, 8, 31);
-            DateTime startRange2012 = new DateTime(2012, 9, 1);
-            DateTime endRange2012 = new DateTime(2013, 8, 31);
-
-            // Check if the birthdate falls within the 2011-2012 range
-            if (birthDate >= startRange2011 && birthDate <= endRange2011)
-            {
-                //KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button1);
-                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2011-2012 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
-
-                toolStripButton1.Enabled = true;
-                AdminStuAge_lbl.ForeColor = Color.DarkGreen;
-                return true;
-            }
-            // Check if the birthdate falls within the 2012-2013 range
-            else if (birthDate >= startRange2012 && birthDate <= endRange2012)
-            {
-                KryptonMessageBox.Show("The student is of the correct age for starting school in the 2012-2013 academic year.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error);
-                return false;
-            }
-            else
-            {
-                KryptonMessageBox.Show("The student does not fall within the correct age range for starting school in the specified academic years.", "Age Verification", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error);
-                toolStripButton1.Enabled = true;
-                AdminStuAge_lbl.ForeColor = Color.Black;
-                return false;
-            }
+            AdmiDetAgetxt.ReadOnly = true;
         }
 
 
-        private void admdateofbirth_ValueChanged(object sender, EventArgs e)
-        {
-            CalculateAndSetAge(AdmisDOB_dtp, AdminStuAge_lbl);
 
+
+
+        private void Admdateofbirth_ValueChanged(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
@@ -137,23 +68,18 @@ namespace CSIMS.Admissions
             // Method intentionally left empty.
         }
 
-        private void admissDOB_ValueChanged(object sender, EventArgs e)
-        {
-            CalculateAndSetAge(AdmisDOB_dtp, AdminStuAge_lbl);
-            //CheckStudentAgeForSchool(AdmisDOB_dtp);
-        }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
+        private void GroupBox1_Enter(object sender, EventArgs e)
         {
             // Method intentionally left empty.
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            //Controls.Clear();
+            Controls.Clear();
             InitializeComponent();
-            //FormLoad();
-            PopulateControlsRandomly(this);
+            FormLoad();
+            //PopulateControlsRandomly(this);
         }
 
         private void kryptonLabel6_Click(object sender, EventArgs e)
@@ -163,8 +89,7 @@ namespace CSIMS.Admissions
 
         private void kryptonTextBox1_TextChanged(object sender, EventArgs e)
         {
-            //int RemainingCharacters = 500 - kryptonTextBox1.Text.Length;
-            //charlbl.Text = "Remaining Characters: \n" + RemainingCharacters.ToString();
+            // Method intentionally left empty.
         }
 
         private void admissDOB_Validating(object sender, System.ComponentModel.CancelEventArgs e)
@@ -177,63 +102,16 @@ namespace CSIMS.Admissions
             // Method intentionally left empty.
         }
 
-        private void kryptonScrollBar1_Scroll(object sender, ScrollEventArgs e)
-        {
-            // Method intentionally left empty.
-        }
-
-        private void toolStripButton1_Click(object sender, EventArgs e)
-        {
-            if (!AdmissionsValidations.IsValidUKPostcode(AdmiStuAPostcode_txt.Text))
-            {
-                return;
-            }
-            if (CheckStudentAgeForSchool(AdmisDOB_dtp) == false)
-            {
-                return;
-            }
-
-                admissionData.SubmitStudentAdmission(AdmisStuForeName_txt, AdmisStuSur_txt, AdminStuGen_cmb, AdmisDOB_dtp, AdmisStuNati_cmb, AdmiStuAddr1_txt, AdmiStuAddr2_txt, AdmiStuCounty_txt, AdmiStuAPostcode_txt, AdmisParName_txt
-            , AdmisParRel_CMB, AdmiParPR_ckbox, AdminParCntNum_TXT, AdminParMob_txt, AdminParWorkNum_txt, AdmiParAddr1_txt, AdmiParAddr2_txt, AdmiParCounty_txt, AdmiParPostCode_txt, AdmiStuPreSch_txt, AdmiStuPOC_txt, AdmiStuSchConNum_txt
-            , AdmiStudBeh_cmb, AdmiStudEthni_cmb, AdmiStuL, AdmiStudEthni_cmb, AdminStuTransport_cmb, AdmiStuWalkHomeFlag_cmb, AdmiStuSocialSF, admistuChildNPlan, admistuParSep, AdmisStudNotes_txt,
-            admistuMotherT_cmb);
 
 
 
-        }
 
         private void postcode_txt_Leave(object sender, EventArgs e)
         {
             // Method intentionally left empty.
         }
 
-        private void AdmiParSameAdd_ckkbox_CheckedChanged(object sender, EventArgs e)
-        {
-            //AdmiParSameAdd_ckkbox.CheckedChanged += new EventHandler(AdmiParSameAdd_ckkbox_CheckedChanged);
-            // Check if the checkbox is checked
-            if (AdmiParSameAdd_ckkbox.Checked)
-            {
-                // Copy values from student address to parent address textboxes
-                AdmiParAddr1_txt.Text = AdmiStuAddr1_txt.Text;
-                AdmiParAddr2_txt.Text = AdmiStuAddr2_txt.Text;
-                AdmiParCounty_txt.Text = AdmiStuCounty_txt.Text;
-                AdmiParPostCode_txt.Text = AdmiStuAPostcode_txt.Text;
 
-                // Lock the parent address textboxes for editing
-                AdmiParAddr1_txt.ReadOnly = true;
-                AdmiParAddr2_txt.ReadOnly = true;
-                AdmiParCounty_txt.ReadOnly = true;
-                AdmiParPostCode_txt.ReadOnly = true;
-            }
-            else
-            {
-                // Unlock the parent address textboxes for editing if the checkbox is unchecked
-                AdmiParAddr1_txt.ReadOnly = false;
-                AdmiParAddr2_txt.ReadOnly = false;
-                AdmiParCounty_txt.ReadOnly = false;
-                AdmiParPostCode_txt.ReadOnly = false;
-            }
-        }
 
 
         private void panel1_Click(object sender, EventArgs e)
@@ -253,11 +131,7 @@ namespace CSIMS.Admissions
             }
         }
 
-        private void AdmisDOB_dtp_Leave(object sender, EventArgs e)
-        {
 
-            CheckStudentAgeForSchool(AdmisDOB_dtp);
-        }
         private void PopulateControlsRandomly(Form form)
         {
             Random random = new Random();
@@ -270,6 +144,15 @@ namespace CSIMS.Admissions
                   .Select(s => s[random.Next(s.Length)]).ToArray());
             }
 
+            // Method to generate a random date before 2013
+            DateTime GenerateRandomDate()
+            {
+                DateTime start = new DateTime(1900, 1, 1);
+                DateTime end = new DateTime(2013, 1, 1);
+                int range = (end - start).Days;
+                return start.AddDays(random.Next(range));
+            }
+
             // Recursive method to handle controls within containers
             void HandleControls(Control.ControlCollection controls)
             {
@@ -280,18 +163,23 @@ namespace CSIMS.Admissions
                         // Populate TextBox with a random string
                         textBox.Text = GenerateRandomString(10); // Example: 10 characters long
                     }
-                    else if (control is ComboBox comboBox)
+                    else if (control is KryptonComboBox comboBox)
                     {
-                        // Select a random item from the ComboBox
+                        // Select a random item from the ComboBox if it has items
                         if (comboBox.Items.Count > 0)
                         {
                             comboBox.SelectedIndex = random.Next(0, comboBox.Items.Count);
                         }
                     }
-                    else if (control is CheckBox checkBox)
+                    else if (control is KryptonCheckBox checkBox)
                     {
-                        // Check the CheckBox
-                        checkBox.Checked = true;
+                        // Randomly check or leave the CheckBox unchecked
+                        checkBox.Checked = random.Next(2) == 0;
+                    }
+                    else if (control is KryptonDateTimePicker dateTimePicker)
+                    {
+                        // Set a random date before 2013
+                        dateTimePicker.Value = GenerateRandomDate();
                     }
                     else if (control.HasChildren)
                     {
@@ -304,6 +192,171 @@ namespace CSIMS.Admissions
             HandleControls(form.Controls);
         }
 
+        private void AdmiDetDobdtp_ValueChanged(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
 
+        private void AdmiDetAgetxt_TextChanged(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void kryptonLabel5_Click(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void AdmiDetGenderCmb_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void kryptonLabel9_Click(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void kryptonLabel4_Click(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void kryptonLabel15_Click(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
+        }
+
+        private void kryptonButton1_Click_1(object sender, EventArgs e)
+        {
+            //lock additional tabs on tab control until this button is pressed
+
+
+        }
+
+        private void groupBox1_Enter_1(object sender, EventArgs e)
+        {
+
+        }
+
+
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            // Debug statement to check the value of Ethnicity
+            
+
+
+            if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
+                string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
+                string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
+                string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
+                string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
+            {
+                KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
+                return;
+            }
+            //if (AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text) == false)
+            //{
+            //    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            //    return;
+            //}
+            //if (admissionValidations.CheckForDuplicateSubmissions(AdmiDetParForeNametxt, AdmiDetSurnametxt) == true)
+            //{
+            var parameters = new StudentAdmissionParameters
+            {
+                AddressLine1 = AdmiDetFAddr1txt,
+                AddressLine2 = AdmiDetFAddr2txt,
+                AdmissionNotes = AdmiDetParNotestxt,
+                AdoptionFlag = AdmiDetAdoptionFlagchk,
+                BehaviourLevel = AdmiDetBehaviourLevelcmb,
+                CanSchoolAdministerMeds = AdmiDetSchoolMedschk,
+                CanWalkHome = AdmiDetWalkomeFlagchk,
+                County = AdmiDetCountyCmb,
+                CreatedBy = AdmiDetFornametxt,
+                CustodyAgreement = AdmiDetECCusAgreechk,
+                DangerousStudent = AdmiDeDangerouschk,
+                DOB = AdmiDetDobdtp,
+                EmergencyCanPickUp = AdmiDetECNPickupchk,
+                EmergencyContactName = AdmiDetECNametxt,
+                EmergencyEmailAddress = AdmiDetECEmailtxt,
+                EmergencyRelationship = AdmiDetECRelationshipcmb,
+                EmergencyTelephoneNumber = AdmiDetEChoneNumberxt,
+                EmergencyWorkNumber = AdmiDetECWorknmbtxt,
+                Ethnicity = AdmiDetEthnicityCmb,
+                Forename = AdmiDetFornametxt,
+                Gender = AdmiDetGenderCmb,
+                Middlename = AdmiDetMidNmetxt,
+                ModeOfTransport = AdmiDetTransportcmd,
+                NameMediaAuth = AdmiDetSocialAuthchk,
+                Nationality = AdmiDetNatiocmb,
+                ParentContactNumber = AdmiDetParContactNumbertxt,
+                ParentalResponsibility = AdmiDetParResponsibilitychk,
+                ParentEmailAddress = AdmiDetParEmailAddresstxt,
+                ParentForename = AdmiDetParForeNametxt,
+                ParentsSeperated = AdmiDetParSepchk,
+                ParentSurname = AdmiDetParSurNametxt,
+                ParentMedicalConsent = AdmiDetECMedConcchk,
+                PhotoLocation = "NEWLOCATION",
+                PhotoMediaAuth = AdmiDetSocialAuthchk,
+                PostalCode = AdmiDetPostalCodetxt,
+                PreferredName = AdmiDetPrefNametxt,
+                PreviousCustodyAgreement = AdmiDetECCusAgreechk,
+                PrimaryLanguage = AdmiDetPrimLangcmb,
+                Relationship = AdmiDetParRelationshipcmd,
+                Religion = AdmiDetReligionCmb,
+                SEN = AdmiDetSENchk,
+                SeriousMedicalFlag = AdmiDetMedCondichk,
+                SocialServiceFlag = AdmiDetSocialServicesFlagchk,
+                Surname = AdmiDetSurnametxt,
+                YPOnAntiDep = AdmiDetAntiDepchk
+            };
+
+            admissionData.SubmitStudentAdmission(parameters);
+
+        }
+
+
+        private void CalculateAndSetAge()
+        {
+            DateTime dob = AdmiDetDobdtp.Value;
+            DateTime now = DateTime.Now;
+
+            int years = now.Year - dob.Year;
+            int months = now.Month - dob.Month;
+
+            if (months < 0)
+            {
+                years--;
+                months += 12;
+            }
+
+            AdmiDetAgetxt.Text = $"{years} Years {months} Months";
+        }
+
+        private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
+        {
+            CalculateAndSetAge();
+
+        }
+
+        private void AdmiDetECMedContxt_CheckedChanged(object sender, EventArgs e)
+        {
+            if (AdmiDetECMedConcchk.Checked)
+            {
+                KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
+                    "Authorization Notice", KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Question, KryptonMessageBoxDefaultButton.Button3);
+            }
+        }
+
+        private void toolStripButton3_Click(object sender, EventArgs e)
+        {
+            PopulateControlsRandomly(this);
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+            
+        }
     }
 }
+

@@ -1,11 +1,10 @@
-﻿using Krypton.Toolkit;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
 using System;
-using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-using CSIMS.BusinessLogic.SettingsManager;
 
 namespace CSIMS.BusinessLogic.DataLayer
 {
@@ -161,147 +160,115 @@ namespace CSIMS.BusinessLogic.DataLayer
         }
 
 
-
+        /// <summary>
         /// Submits a student admission to the database.
         /// </summary>
-        /// <param name="Forename">The forename of the student.</param>
-        /// <param name="Surname">The surname of the student.</param>
-        /// <param name="Gender">The gender of the student.</param>
-        /// <param name="DOB">The date of birth of the student.</param>
-        /// <param name="Nationality">The nationality of the student.</param>
-        /// <param name="AddressLine1">The first line of the student's address.</param>
-        /// <param name="AddressLine2">The second line of the student's address.</param>
-        /// <param name="County">The county of the student's address.</param>
-        /// <param name="Postcode">The postcode of the student's address.</param>
-        /// <param name="ParentName">The name of the student's parent.</param>
-        /// <param name="ParentRelationship">The relationship of the student's parent.</param>
-        /// <param name="ParentalResponsibilty">Indicates if the student's parent has parental responsibility.</param>
-        /// <param name="ParContactNumber">The contact number of the student's parent.</param>
-        /// <param name="ParMobileNumber">The mobile number of the student's parent.</param>
-        /// <param name="ParWorkNumber">The work number of the student's parent.</param>
-        /// <param name="ParAddrLine1">The first line of the student's parent's address.</param>
-        /// <param name="ParAddrLine2">The second line of the student's parent's address.</param>
-        /// <param name="ParCounty">The county of the student's parent's address.</param>
-        /// <param name="ParPostcode">The postcode of the student's parent's address.</param>
-        /// <param name="PreviousSchool">The previous school of the student.</param>
-        /// <param name="PointofContact">The point of contact for the student.</param>
-        /// <param name="ContactNumber">The contact number for the student.</param>
-        /// <param name="BehaviourLevel">The behavior level of the student.</param>
-        /// <param name="Ethnicity">The ethnicity of the student.</param>
-        /// <param name="LearningDifficulties">Indicates if the student has learning difficulties.</param>
-        /// <param name="Religion">The religion of the student.</param>
-        /// <param name="Transport">The mode of transport for the student.</param>
-        /// <param name="CanWalkHome">Indicates if the student can walk home.</param>
-        /// <param name="SocialServiceFlag">Indicates if the student has a social service flag.</param>
-        /// <param name="ChildInNeedPlan">Indicates if the student has a child in need plan.</param>
-        /// <param name="ParentsSeperated">Indicates if the student's parents are separated.</param>
-        /// <param name="AdmissionNotes">The admission notes for the student.</param>
-        /// <param name="MotherTongue">The mother tongue of the student.</param>
-        public void SubmitStudentAdmission(KryptonTextBox Forename, KryptonTextBox Surname, KryptonComboBox Gender, KryptonDateTimePicker DOB,
-                                            KryptonComboBox Nationality, KryptonTextBox AddressLine1, KryptonTextBox AddressLine2, KryptonTextBox County,
-                                            KryptonTextBox Postcode, KryptonTextBox ParentName, KryptonComboBox ParentRelationship, KryptonCheckBox ParentalResponsibilty,
-                                            KryptonTextBox ParContactNumber, KryptonTextBox ParMobileNumber, KryptonTextBox ParWorkNumber, KryptonTextBox ParAddrLine1,
-                                            KryptonTextBox ParAddrLine2, KryptonTextBox ParCounty, KryptonTextBox ParPostcode, KryptonTextBox PreviousSchool, KryptonTextBox PointofContact,
-                                            KryptonTextBox ContactNumber, KryptonComboBox BehaviourLevel, KryptonComboBox Ethnicity, KryptonCheckBox LearningDifficulties, KryptonComboBox Religion, KryptonComboBox Transport,
-                                            KryptonCheckBox CanWalkHome, KryptonCheckBox SocialServiceFlag, KryptonCheckBox ChildInNeedPlan, KryptonCheckBox ParentsSeperated, KryptonTextBox AdmissionNotes,
-                                            KryptonComboBox MotherTongue)
+        /// <param name="parameters">The parameters for the student admission.</param>
+        public void SubmitStudentAdmission(StudentAdmissionParameters parameters)
         {
-            if (Forename == null || string.IsNullOrWhiteSpace(Forename.Text) ||
-            Surname == null || string.IsNullOrWhiteSpace(Surname.Text) ||
-            Gender == null || Gender.SelectedItem == null ||
-            DOB == null || DOB.Value == DateTime.MinValue ||
-            Nationality == null || Nationality.SelectedItem == null ||
-            AddressLine1 == null || string.IsNullOrWhiteSpace(AddressLine1.Text) ||
-            AddressLine2 == null || string.IsNullOrWhiteSpace(AddressLine2.Text) ||
-            County == null || string.IsNullOrWhiteSpace(County.Text) ||
-            Postcode == null || string.IsNullOrWhiteSpace(Postcode.Text) ||
-            ParentName == null || string.IsNullOrWhiteSpace(ParentName.Text) ||
-            ParentRelationship == null || string.IsNullOrWhiteSpace(ParentRelationship.Text) ||
-            ParContactNumber == null || string.IsNullOrWhiteSpace(ParContactNumber.Text) ||
-            ParAddrLine1 == null || string.IsNullOrWhiteSpace(ParAddrLine1.Text) ||
-            ParAddrLine2 == null || string.IsNullOrWhiteSpace(ParAddrLine2.Text) ||
-            ParCounty == null || string.IsNullOrWhiteSpace(ParCounty.Text) ||
-            ParPostcode == null || string.IsNullOrWhiteSpace(ParPostcode.Text) ||
-            PreviousSchool == null || string.IsNullOrWhiteSpace(PreviousSchool.Text) ||
-            PointofContact == null || string.IsNullOrWhiteSpace(PointofContact.Text) ||
-            ContactNumber == null || string.IsNullOrWhiteSpace(ContactNumber.Text) ||
-            BehaviourLevel == null || string.IsNullOrWhiteSpace(BehaviourLevel.Text) ||
-            Ethnicity == null || string.IsNullOrWhiteSpace(Ethnicity.Text) ||
-            Transport == null || string.IsNullOrWhiteSpace(Transport.Text))
-            {
-                KryptonMessageBox.Show("One or more fields are empty. Please check your input.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
-                return; // Exit the method if validation fails
-            }
-            var sqlConnection = new SqlConnection(connectionString);
+            // Validate required fields
             try
             {
-                sqlConnection.Open();
-                SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
+                if (string.IsNullOrWhiteSpace(parameters.Forename.Text) || string.IsNullOrWhiteSpace(parameters.Surname.Text) ||
+                    string.IsNullOrWhiteSpace(parameters.AddressLine1.Text) || string.IsNullOrWhiteSpace(parameters.PostalCode.Text) ||
+                    string.IsNullOrWhiteSpace(parameters.ParentForename.Text) || string.IsNullOrWhiteSpace(parameters.ParentSurname.Text) ||
+                    string.IsNullOrWhiteSpace(parameters.ParentContactNumber.Text) || parameters.DOB.Value == null)
                 {
-                    CommandType = CommandType.StoredProcedure
-                };
+                    KryptonMessageBox.Show("Please fill in all required fields.", "CSIMSHQ - Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
+                    return;
+                }
 
+                // Log control names and values
+                Console.WriteLine("Forename: " + parameters.Forename.Name + " = " + parameters.Forename.Text);
+                Console.WriteLine("Surname: " + parameters.Surname.Name + " = " + parameters.Surname.Text);
+                Console.WriteLine("AddressLine1: " + parameters.AddressLine1.Name + " = " + parameters.AddressLine1.Text);
+                Console.WriteLine("PostalCode: " + parameters.PostalCode.Name + " = " + parameters.PostalCode.Text);
+                Console.WriteLine("ParentForename: " + parameters.ParentForename.Name + " = " + parameters.ParentForename.Text);
+                Console.WriteLine("ParentSurname: " + parameters.ParentSurname.Name + " = " + parameters.ParentSurname.Text);
+                Console.WriteLine("ParentContactNumber: " + parameters.ParentContactNumber.Name + " = " + parameters.ParentContactNumber.Text);
+                Console.WriteLine("DOB: " + parameters.DOB.Name + " = " + parameters.DOB.Value);
 
-                sqlCommand.Parameters.Add("@AddressLine1", SqlDbType.NVarChar).Value = AddressLine1.Text;
-                sqlCommand.Parameters.Add("@AddressLine2", SqlDbType.NVarChar).Value = AddressLine2.Text;
-                sqlCommand.Parameters.Add("@AdmissionNotes", SqlDbType.NVarChar).Value = AdmissionNotes.Text;
-                sqlCommand.Parameters.Add("@BehaviourLevel", SqlDbType.Int).Value = BehaviourLevel.SelectedIndex;
-                sqlCommand.Parameters.Add("@CanWalkHome", SqlDbType.Int).Value = CanWalkHome.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@ChildInNeedPlan", SqlDbType.Int).Value = ChildInNeedPlan.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@County", SqlDbType.NVarChar).Value = County.Text;
-                sqlCommand.Parameters.Add("@CreatedBy", SqlDbType.NVarChar).Value = "CSIMS.HQ";
-                sqlCommand.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = DOB.Value;
-                sqlCommand.Parameters.Add("@Ethnicity", SqlDbType.Int).Value = Ethnicity.SelectedIndex;
-                sqlCommand.Parameters.Add("@Forename", SqlDbType.NVarChar).Value = Forename.Text;
-                sqlCommand.Parameters.Add("@Gender", SqlDbType.Int).Value = Gender.SelectedIndex;
-                sqlCommand.Parameters.Add("@LearningDifficulties", SqlDbType.Int).Value = LearningDifficulties.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@MiddleName", SqlDbType.NVarChar).Value = "";
-                sqlCommand.Parameters.Add("@ModeOfTransport", SqlDbType.Int).Value = Transport.SelectedIndex;
-                sqlCommand.Parameters.Add("@MotherLanguage", SqlDbType.Int).Value = MotherTongue.SelectedIndex;
-                sqlCommand.Parameters.Add("@Nationality", SqlDbType.Int).Value = Nationality.SelectedIndex;
-                sqlCommand.Parameters.Add("@ParentAddressLine1", SqlDbType.NVarChar).Value = ParAddrLine1.Text;
-                sqlCommand.Parameters.Add("@ParentAddressLine2", SqlDbType.NVarChar).Value = ParAddrLine2.Text;
-                sqlCommand.Parameters.Add("@ParentContactNumber", SqlDbType.NVarChar).Value = ParContactNumber.Text;
-                sqlCommand.Parameters.Add("@ParentCounty", SqlDbType.NVarChar).Value = ParCounty.Text;
-                sqlCommand.Parameters.Add("@ParentMobileNumber", SqlDbType.NVarChar).Value = ParMobileNumber.Text;
-                sqlCommand.Parameters.Add("@ParentName", SqlDbType.NVarChar).Value = ParentName.Text;
-                sqlCommand.Parameters.Add("@ParentPostalCode", SqlDbType.NVarChar).Value = ParPostcode.Text;
-                sqlCommand.Parameters.Add("@ParentResponsibility", SqlDbType.Int).Value = ParentalResponsibilty.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@Parentseperated", SqlDbType.Int).Value = ParentsSeperated.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@ParentWorkNumber", SqlDbType.NVarChar).Value = ParWorkNumber.Text;
-                sqlCommand.Parameters.Add("@PointofContact", SqlDbType.NVarChar).Value = PointofContact.Text;
-                sqlCommand.Parameters.Add("@PostalCode", SqlDbType.NVarChar).Value = Postcode.Text;
-                sqlCommand.Parameters.Add("@PreviousSchool", SqlDbType.NVarChar).Value = PreviousSchool.Text;
-                sqlCommand.Parameters.Add("@relationship", SqlDbType.Int).Value = ParentRelationship.SelectedIndex;
-                //sqlCommand.Parameters.Add("@Religion", SqlDbType.Int).Value = Religion.SelectedIndex;
-                sqlCommand.Parameters.Add("@SchoolContactNumber", SqlDbType.NVarChar).Value = ContactNumber.Text;
-                sqlCommand.Parameters.Add("@SocialServiceFlag", SqlDbType.Int).Value = SocialServiceFlag.Checked ? 1 : 0;
-                sqlCommand.Parameters.Add("@Surname", SqlDbType.NVarChar).Value = Surname.Text;
-                sqlCommand.ExecuteReader();
+                using (var sqlConnection = new SqlConnection(connectionString))
+                {
+                    sqlConnection.Open();
+                    using (var sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
+                    {
+                        CommandType = CommandType.StoredProcedure
+                    })
+                    {
+                        var sqlParameters = new (string, SqlDbType, object)[]
+                        {
+                            ("@AddressLine1", SqlDbType.NVarChar, parameters.AddressLine1.Text),
+                            ("@AddressLine2", SqlDbType.NVarChar, parameters.AddressLine2.Text),
+                            ("@AdmissionNotes", SqlDbType.NVarChar, parameters.AdmissionNotes.Text),
+                            ("@AdoptionFlag", SqlDbType.Bit, parameters.AdoptionFlag.Checked ? 1 : 0),
+                            ("@BehaviourLevel", SqlDbType.Int, parameters.BehaviourLevel.SelectedIndex),
+                            ("@CanSchoolAdministerMeds", SqlDbType.Bit, parameters.CanSchoolAdministerMeds.Checked ? 1 : 0),
+                            ("@CanWalkHome", SqlDbType.Bit, parameters.CanWalkHome.Checked ? 1 : 0),
+                            ("@County", SqlDbType.Int, parameters.County.SelectedIndex),
+                            ("@CreatedBy", SqlDbType.NVarChar, parameters.CreatedBy.Text),
+                            ("@CustodyAgreement", SqlDbType.Bit, parameters.CustodyAgreement.Checked ? 1 : 0),
+                            ("@DangerousStudent", SqlDbType.Bit, parameters.DangerousStudent.Checked ? 1 : 0),
+                            ("@DateOfBirth", SqlDbType.Date, parameters.DOB.Value),
+                            ("@EmergencyCanPickUp", SqlDbType.Bit, parameters.EmergencyCanPickUp.Checked ? 1 : 0),
+                            ("@EmergencyContactName", SqlDbType.NVarChar, parameters.EmergencyContactName.Text),
+                            ("@EmergencyEmailAddress", SqlDbType.NVarChar, parameters.EmergencyEmailAddress.Text),
+                            ("@EmergencyRelationship", SqlDbType.Int, parameters.EmergencyRelationship.SelectedIndex),
+                            ("@EmergencyTelephoneNumber", SqlDbType.NVarChar, parameters.EmergencyTelephoneNumber.Text),
+                            ("@EmergencyWorkNumber", SqlDbType.NVarChar, parameters.EmergencyWorkNumber.Text),
+                            ("@Ethnicity", SqlDbType.NVarChar, parameters.Ethnicity.SelectedItem),
+                            ("@Forename", SqlDbType.NVarChar, parameters.Forename.Text),
+                            ("@Gender", SqlDbType.Int, parameters.Gender.SelectedIndex),
+                            ("@Middlename", SqlDbType.NVarChar, parameters.Middlename.Text),
+                            ("@ModeOfTransport", SqlDbType.Int, parameters.ModeOfTransport.SelectedIndex),
+                            ("@NameMediaAuth", SqlDbType.Bit, parameters.NameMediaAuth.Checked ? 1 : 0),
+                            ("@Nationality", SqlDbType.Int, parameters.Nationality.SelectedIndex),
+                            ("@ParentContactNumber", SqlDbType.NVarChar, parameters.ParentContactNumber.Text),
+                            ("@ParentalResponsibility", SqlDbType.Bit, parameters.ParentalResponsibility.Checked ? 1 : 0),
+                            ("@ParentEmailAddress", SqlDbType.NVarChar, parameters.ParentEmailAddress.Text),
+                            ("@ParentForename", SqlDbType.NVarChar, parameters.ParentForename.Text),
+                            ("@ParentsSeperated", SqlDbType.Bit, parameters.ParentsSeperated.Checked ? 1 : 0),
+                            ("@ParentSurname", SqlDbType.NVarChar, parameters.ParentSurname.Text),
+                            ("@ParentMedicalConsent", SqlDbType.Bit, parameters.ParentMedicalConsent.Checked ? 1 : 0),
+                            ("@PhotoLocation", SqlDbType.NVarChar, parameters.PhotoLocation),
+                            ("@PhotoMediaAuth", SqlDbType.Bit, parameters.PhotoMediaAuth.Checked ? 1 : 0),
+                            ("@PostalCode", SqlDbType.NVarChar, parameters.PostalCode.Text),
+                            ("@PreferredName", SqlDbType.NVarChar, parameters.PreferredName.Text),
+                            ("@PreviousCustodyAgreement", SqlDbType.Bit, parameters.PreviousCustodyAgreement.Checked ? 1 : 0),
+                            ("@PrimaryLanguage", SqlDbType.NVarChar, parameters.PrimaryLanguage.Text),
+                            ("@Relationship", SqlDbType.Int, parameters.Relationship.SelectedIndex),
+                            ("@Religion", SqlDbType.Int, parameters.Religion.SelectedItem),
+                            ("@SEN", SqlDbType.Bit, parameters.SEN.Checked ? 1 : 0),
+                            ("@SeriousMedicalFlag", SqlDbType.Bit, parameters.SeriousMedicalFlag.Checked ? 1 : 0),
+                            ("@SocialServiceFlag", SqlDbType.Bit, parameters.SocialServiceFlag.Checked ? 1 : 0),
+                            ("@Surname", SqlDbType.NVarChar, parameters.Surname.Text),
+                            ("@YPOnAntiDep", SqlDbType.Bit, parameters.YPOnAntiDep.Checked ? 1 : 0)
+                        };
 
+                        foreach (var (name, type, value) in sqlParameters)
+                        {
+                            sqlCommand.Parameters.Add(name, type).Value = value;
+                        }
 
-                KryptonMessageBox.Show($"Student Admission has been submitted for review", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
-
-
+                        sqlCommand.ExecuteNonQuery();
+                        KryptonMessageBox.Show("Student Admission has been submitted for review", "CSIMSHQ - Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information, KryptonMessageBoxDefaultButton.Button3);
+                    }
+                }
             }
-
-            catch (SqlException SQLException)
+            catch (SqlException sqlEx)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + sqlEx.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             catch (Exception ex)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
             }
-            finally
-            {
-                sqlConnection.Close();
-            }
+        }
+
+        // Other methods...
 
 
-        } // End of SubmitStudentAdmission method
+
 
         /// <summary>
         /// Retrieves student admissions based on the search criteria and populates the provided DataGridView.
