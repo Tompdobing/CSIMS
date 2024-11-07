@@ -87,7 +87,7 @@ namespace CSIMS.Admissions
 
         private void kryptonTextBox1_TextChanged(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
     }
 

@@ -12,8 +12,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
-            //myForm.BackColor = Color.LightGray;
-            myForm.BackColor = Color.FromArgb(255, 220, 217, 211);
+            myForm.BackColor = SystemColors.AppWorkspace;
+            //myForm.BackColor = Color.FromArgb(255, 220, 217, 211);
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.None;
@@ -42,7 +42,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             foreach (KryptonLabel label in form.Controls.OfType<KryptonLabel>())
             {
-                //label.StateCommon.ShortText.Font = new Font("Trebuchet MS", label.StateCommon.ShortText.Font.Size, FontStyle.Italic);
+                
                 label.StateCommon.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Bold);
             }
 

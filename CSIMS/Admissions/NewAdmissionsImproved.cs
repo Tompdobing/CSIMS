@@ -160,6 +160,10 @@ namespace CSIMS.Admissions
                 {
                     if (control is TextBox textBox)
                     {
+                        if (control.Name == AdmiDetPostalCodetxt.Name)
+                        {
+                            textBox.Text = GenerateRandomString(6);
+                        }
                         // Populate TextBox with a random string
                         textBox.Text = GenerateRandomString(10); // Example: 10 characters long
                     }
@@ -236,7 +240,7 @@ namespace CSIMS.Admissions
 
         private void groupBox1_Enter_1(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
 
@@ -355,7 +359,7 @@ namespace CSIMS.Admissions
 
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
-            
+            // Method intentionally left empty.
         }
     }
 }
