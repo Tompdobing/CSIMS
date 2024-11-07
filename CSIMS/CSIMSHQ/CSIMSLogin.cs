@@ -79,9 +79,7 @@ namespace CSIMS.CSIMSHQ
         /// <param name="e">The event arguments.</param>
         private void SecLoginBtn_Click(object sender, EventArgs e)
         {
-
-
-
+            // Method intentionally left empty.
         }
 
         /// <summary>

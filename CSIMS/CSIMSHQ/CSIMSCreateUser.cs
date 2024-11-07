@@ -35,17 +35,17 @@ namespace CSIMS.CSIMSHQ
 
         private void kryptonLabel1_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void kryptonLabel5_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
 
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
-
+            // Method intentionally left empty.
         }
     }
 }

@@ -12,8 +12,7 @@ namespace CSIMS.BusinessLogic.DataLayer
 
         public void GetStudentRecordsFromSearch()
         {
-
-
+            // Method intentionally left empty.
         }
 
 
