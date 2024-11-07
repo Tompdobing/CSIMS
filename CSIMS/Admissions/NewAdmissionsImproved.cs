@@ -247,7 +247,7 @@ namespace CSIMS.Admissions
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
             // Debug statement to check the value of Ethnicity
-            
+
 
 
             if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
@@ -259,13 +259,11 @@ namespace CSIMS.Admissions
                 KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
                 return;
             }
-            //if (AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text) == false)
-            //{
-            //    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-            //    return;
-            //}
-            //if (admissionValidations.CheckForDuplicateSubmissions(AdmiDetParForeNametxt, AdmiDetSurnametxt) == true)
-            //{
+            if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
+            {
+                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                return;
+            }
             var parameters = new StudentAdmissionParameters
             {
                 AddressLine1 = AdmiDetFAddr1txt,
