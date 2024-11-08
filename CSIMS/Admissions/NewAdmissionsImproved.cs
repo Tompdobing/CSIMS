@@ -37,12 +37,13 @@ namespace CSIMS.Admissions
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
+            Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
             // tabPage3.Enabled = false; // Disable the tab instead of locking it
             // tabPage4.Enabled = false; // Disable the tab instead of locking it
             controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetParRelationshipcmd, AdmiDetBehaviourLevelcmb, AdmiDetTransportcmd,
                 AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb);
-
+            
         }
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
@@ -343,11 +344,7 @@ namespace CSIMS.Admissions
 
         private void AdmiDetECMedContxt_CheckedChanged(object sender, EventArgs e)
         {
-            if (AdmiDetECMedConcchk.Checked)
-            {
-                KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
-                    "Authorization Notice", KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Question, KryptonMessageBoxDefaultButton.Button3);
-            }
+
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
@@ -358,6 +355,15 @@ namespace CSIMS.Admissions
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
             // Method intentionally left empty.
+        }
+
+        private void AdmiDetSchoolMedschk_CheckStateChanged(object sender, EventArgs e)
+        {
+            if (AdmiDetSchoolMedschk.CheckState == CheckState.Checked)
+            {
+                KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
+                    "Authorization Notice", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
+            }
         }
     }
 }

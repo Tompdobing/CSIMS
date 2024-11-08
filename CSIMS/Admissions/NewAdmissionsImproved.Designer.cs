@@ -177,7 +177,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 55);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1301, 913);
+            this.panel1.Size = new System.Drawing.Size(1199, 913);
             this.panel1.TabIndex = 2;
             this.panel1.Click += new System.EventHandler(this.panel1_Click);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -227,6 +227,7 @@
             this.AdmiDetSchoolMedschk.Size = new System.Drawing.Size(19, 13);
             this.AdmiDetSchoolMedschk.TabIndex = 57;
             this.AdmiDetSchoolMedschk.Values.Text = "";
+            this.AdmiDetSchoolMedschk.CheckStateChanged += new System.EventHandler(this.AdmiDetSchoolMedschk_CheckStateChanged);
             // 
             // kryptonLabel43
             // 
@@ -371,11 +372,13 @@
             this.AdmiDetTransportcmd.IntegralHeight = false;
             this.AdmiDetTransportcmd.Location = new System.Drawing.Point(857, 89);
             this.AdmiDetTransportcmd.Name = "AdmiDetTransportcmd";
-            this.AdmiDetTransportcmd.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetTransportcmd.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetTransportcmd.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetTransportcmd.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetTransportcmd.StateCommon.ComboBox.Border.Rounding = 0F;
+            this.AdmiDetTransportcmd.StateCommon.ComboBox.Border.Width = 0;
+            this.AdmiDetTransportcmd.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetTransportcmd.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetTransportcmd.TabIndex = 42;
             // 
@@ -417,11 +420,13 @@
             this.AdmiDetBehaviourLevelcmb.IntegralHeight = false;
             this.AdmiDetBehaviourLevelcmb.Location = new System.Drawing.Point(857, 39);
             this.AdmiDetBehaviourLevelcmb.Name = "AdmiDetBehaviourLevelcmb";
-            this.AdmiDetBehaviourLevelcmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetBehaviourLevelcmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Border.Rounding = 0F;
+            this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Border.Width = 0;
+            this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetBehaviourLevelcmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetBehaviourLevelcmb.TabIndex = 38;
             // 
@@ -547,11 +552,13 @@
             this.AdmiDetNatiocmb.IntegralHeight = false;
             this.AdmiDetNatiocmb.Location = new System.Drawing.Point(846, 425);
             this.AdmiDetNatiocmb.Name = "AdmiDetNatiocmb";
-            this.AdmiDetNatiocmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetNatiocmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetNatiocmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetNatiocmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetNatiocmb.StateCommon.ComboBox.Border.Rounding = 0F;
+            this.AdmiDetNatiocmb.StateCommon.ComboBox.Border.Width = 0;
+            this.AdmiDetNatiocmb.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetNatiocmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetNatiocmb.TabIndex = 25;
             // 
@@ -573,11 +580,11 @@
             this.AdmiDetEthnicityCmb.IntegralHeight = false;
             this.AdmiDetEthnicityCmb.Location = new System.Drawing.Point(190, 428);
             this.AdmiDetEthnicityCmb.Name = "AdmiDetEthnicityCmb";
-            this.AdmiDetEthnicityCmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetEthnicityCmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetEthnicityCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetEthnicityCmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetEthnicityCmb.StateCommon.ComboBox.Border.Width = 0;
             this.AdmiDetEthnicityCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetEthnicityCmb.TabIndex = 21;
             // 
@@ -599,11 +606,11 @@
             this.AdmiDetReligionCmb.IntegralHeight = false;
             this.AdmiDetReligionCmb.Location = new System.Drawing.Point(190, 371);
             this.AdmiDetReligionCmb.Name = "AdmiDetReligionCmb";
-            this.AdmiDetReligionCmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetReligionCmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetReligionCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetReligionCmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetReligionCmb.StateCommon.ComboBox.Border.Width = 0;
             this.AdmiDetReligionCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetReligionCmb.TabIndex = 19;
             // 
@@ -623,11 +630,13 @@
             // 
             this.AdmiDetAgetxt.Location = new System.Drawing.Point(190, 265);
             this.AdmiDetAgetxt.Name = "AdmiDetAgetxt";
-            this.AdmiDetAgetxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetAgetxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetAgetxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetAgetxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetAgetxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetAgetxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetAgetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetAgetxt.TabIndex = 5;
             this.AdmiDetAgetxt.TextChanged += new System.EventHandler(this.AdmiDetAgetxt_TextChanged);
             // 
@@ -660,11 +669,13 @@
             this.AdmiDetPrimLangcmb.IntegralHeight = false;
             this.AdmiDetPrimLangcmb.Location = new System.Drawing.Point(846, 371);
             this.AdmiDetPrimLangcmb.Name = "AdmiDetPrimLangcmb";
-            this.AdmiDetPrimLangcmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetPrimLangcmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Border.Rounding = 0F;
+            this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Border.Width = 0;
+            this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetPrimLangcmb.TabIndex = 23;
             // 
@@ -672,11 +683,13 @@
             // 
             this.AdmiDetPrefNametxt.Location = new System.Drawing.Point(190, 161);
             this.AdmiDetPrefNametxt.Name = "AdmiDetPrefNametxt";
-            this.AdmiDetPrefNametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetPrefNametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetPrefNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetPrefNametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetPrefNametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetPrefNametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetPrefNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetPrefNametxt.TabIndex = 7;
             // 
             // kryptonLabel5
@@ -698,11 +711,11 @@
             this.AdmiDetGenderCmb.IntegralHeight = false;
             this.AdmiDetGenderCmb.Location = new System.Drawing.Point(190, 316);
             this.AdmiDetGenderCmb.Name = "AdmiDetGenderCmb";
-            this.AdmiDetGenderCmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetGenderCmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetGenderCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetGenderCmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetGenderCmb.StateCommon.ComboBox.Border.Width = 0;
             this.AdmiDetGenderCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetGenderCmb.TabIndex = 6;
             this.AdmiDetGenderCmb.SelectedIndexChanged += new System.EventHandler(this.AdmiDetGenderCmb_SelectedIndexChanged);
@@ -715,11 +728,12 @@
             this.AdmiDetDobdtp.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.AdmiDetDobdtp.Location = new System.Drawing.Point(190, 216);
             this.AdmiDetDobdtp.Name = "AdmiDetDobdtp";
-            this.AdmiDetDobdtp.Size = new System.Drawing.Size(319, 25);
+            this.AdmiDetDobdtp.Size = new System.Drawing.Size(319, 21);
             this.AdmiDetDobdtp.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetDobdtp.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetDobdtp.StateCommon.Border.Rounding = 1F;
+            this.AdmiDetDobdtp.StateCommon.Border.Width = 0;
             this.AdmiDetDobdtp.TabIndex = 3;
             this.AdmiDetDobdtp.ValueChanged += new System.EventHandler(this.AdmiDetDobdtp_ValueChanged);
             this.AdmiDetDobdtp.Leave += new System.EventHandler(this.AdmiDetDobdtp_Leave);
@@ -751,11 +765,13 @@
             // 
             this.AdmiDetSurnametxt.Location = new System.Drawing.Point(190, 110);
             this.AdmiDetSurnametxt.Name = "AdmiDetSurnametxt";
-            this.AdmiDetSurnametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetSurnametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetSurnametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetSurnametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetSurnametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetSurnametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetSurnametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetSurnametxt.TabIndex = 2;
             // 
             // kryptonLabel2
@@ -773,11 +789,13 @@
             // 
             this.AdmiDetMidNmetxt.Location = new System.Drawing.Point(190, 62);
             this.AdmiDetMidNmetxt.Name = "AdmiDetMidNmetxt";
-            this.AdmiDetMidNmetxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetMidNmetxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetMidNmetxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetMidNmetxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetMidNmetxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetMidNmetxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetMidNmetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetMidNmetxt.TabIndex = 2;
             // 
             // kryptonLabel1
@@ -794,11 +812,14 @@
             // 
             this.AdmiDetFornametxt.Location = new System.Drawing.Point(190, 16);
             this.AdmiDetFornametxt.Name = "AdmiDetFornametxt";
-            this.AdmiDetFornametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetFornametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetFornametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetFornametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetFornametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetFornametxt.StateCommon.Border.Width = 1;
+            this.AdmiDetFornametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetFornametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetFornametxt.TabIndex = 0;
             // 
             // tabPage2
@@ -838,11 +859,13 @@
             // 
             this.AdmiDetPostalCodetxt.Location = new System.Drawing.Point(181, 289);
             this.AdmiDetPostalCodetxt.Name = "AdmiDetPostalCodetxt";
-            this.AdmiDetPostalCodetxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetPostalCodetxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetPostalCodetxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetPostalCodetxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetPostalCodetxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetPostalCodetxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetPostalCodetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetPostalCodetxt.TabIndex = 12;
             // 
             // AdmiDetCountryCmb
@@ -852,11 +875,11 @@
             this.AdmiDetCountryCmb.IntegralHeight = false;
             this.AdmiDetCountryCmb.Location = new System.Drawing.Point(181, 231);
             this.AdmiDetCountryCmb.Name = "AdmiDetCountryCmb";
-            this.AdmiDetCountryCmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetCountryCmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.Rounding = 0F;
             this.AdmiDetCountryCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetCountryCmb.TabIndex = 11;
             // 
@@ -884,11 +907,13 @@
             // 
             this.AdmiDetCitytxt.Location = new System.Drawing.Point(181, 176);
             this.AdmiDetCitytxt.Name = "AdmiDetCitytxt";
-            this.AdmiDetCitytxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetCitytxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetCitytxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCitytxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetCitytxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetCitytxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCitytxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetCitytxt.TabIndex = 8;
             // 
             // AdmiDetCountyCmb
@@ -898,11 +923,11 @@
             this.AdmiDetCountyCmb.IntegralHeight = false;
             this.AdmiDetCountyCmb.Location = new System.Drawing.Point(181, 119);
             this.AdmiDetCountyCmb.Name = "AdmiDetCountyCmb";
-            this.AdmiDetCountyCmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetCountyCmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.Rounding = 0F;
             this.AdmiDetCountyCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetCountyCmb.TabIndex = 7;
             // 
@@ -930,11 +955,13 @@
             // 
             this.AdmiDetFAddr2txt.Location = new System.Drawing.Point(181, 64);
             this.AdmiDetFAddr2txt.Name = "AdmiDetFAddr2txt";
-            this.AdmiDetFAddr2txt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetFAddr2txt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetFAddr2txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetFAddr2txt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetFAddr2txt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetFAddr2txt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetFAddr2txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetFAddr2txt.TabIndex = 4;
             // 
             // kryptonLabel10
@@ -951,11 +978,13 @@
             // 
             this.AdmiDetFAddr1txt.Location = new System.Drawing.Point(181, 15);
             this.AdmiDetFAddr1txt.Name = "AdmiDetFAddr1txt";
-            this.AdmiDetFAddr1txt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetFAddr1txt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetFAddr1txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetFAddr1txt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetFAddr1txt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetFAddr1txt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetFAddr1txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetFAddr1txt.TabIndex = 2;
             // 
             // tabPage3
@@ -1029,11 +1058,11 @@
             this.AdmiDetParRelationshipcmd.IntegralHeight = false;
             this.AdmiDetParRelationshipcmd.Location = new System.Drawing.Point(199, 236);
             this.AdmiDetParRelationshipcmd.Name = "AdmiDetParRelationshipcmd";
-            this.AdmiDetParRelationshipcmd.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetParRelationshipcmd.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.Rounding = 0F;
             this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetParRelationshipcmd.TabIndex = 13;
             // 
@@ -1061,11 +1090,14 @@
             // 
             this.AdmiDetParEmailAddresstxt.Location = new System.Drawing.Point(199, 177);
             this.AdmiDetParEmailAddresstxt.Name = "AdmiDetParEmailAddresstxt";
-            this.AdmiDetParEmailAddresstxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetParEmailAddresstxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetParEmailAddresstxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Width = 1;
+            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetParEmailAddresstxt.TabIndex = 8;
             // 
             // kryptonLabel16
@@ -1082,11 +1114,14 @@
             // 
             this.AdmiDetParContactNumbertxt.Location = new System.Drawing.Point(199, 122);
             this.AdmiDetParContactNumbertxt.Name = "AdmiDetParContactNumbertxt";
-            this.AdmiDetParContactNumbertxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetParContactNumbertxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetParContactNumbertxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParContactNumbertxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetParContactNumbertxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParContactNumbertxt.StateCommon.Border.Width = 1;
+            this.AdmiDetParContactNumbertxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParContactNumbertxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetParContactNumbertxt.TabIndex = 6;
             // 
             // kryptonLabel8
@@ -1103,11 +1138,14 @@
             // 
             this.AdmiDetParSurNametxt.Location = new System.Drawing.Point(199, 68);
             this.AdmiDetParSurNametxt.Name = "AdmiDetParSurNametxt";
-            this.AdmiDetParSurNametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetParSurNametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetParSurNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParSurNametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetParSurNametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParSurNametxt.StateCommon.Border.Width = 1;
+            this.AdmiDetParSurNametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParSurNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetParSurNametxt.TabIndex = 4;
             // 
             // kryptonLabel7
@@ -1124,11 +1162,14 @@
             // 
             this.AdmiDetParForeNametxt.Location = new System.Drawing.Point(199, 16);
             this.AdmiDetParForeNametxt.Name = "AdmiDetParForeNametxt";
-            this.AdmiDetParForeNametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetParForeNametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetParForeNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParForeNametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetParForeNametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParForeNametxt.StateCommon.Border.Width = 1;
+            this.AdmiDetParForeNametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParForeNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetParForeNametxt.TabIndex = 2;
             // 
             // tabPage4
@@ -1179,11 +1220,12 @@
             this.AdmiDetECRelationshipcmb.IntegralHeight = false;
             this.AdmiDetECRelationshipcmb.Location = new System.Drawing.Point(207, 271);
             this.AdmiDetECRelationshipcmb.Name = "AdmiDetECRelationshipcmb";
-            this.AdmiDetECRelationshipcmb.Size = new System.Drawing.Size(319, 26);
+            this.AdmiDetECRelationshipcmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetECRelationshipcmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetECRelationshipcmb.StateCommon.ComboBox.Border.Rounding = 6F;
+            this.AdmiDetECRelationshipcmb.StateCommon.ComboBox.Border.Rounding = 0F;
+            this.AdmiDetECRelationshipcmb.StateCommon.ComboBox.Border.Width = 1;
             this.AdmiDetECRelationshipcmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetECRelationshipcmb.TabIndex = 25;
             // 
@@ -1211,11 +1253,14 @@
             // 
             this.AdmiDetECEmailtxt.Location = new System.Drawing.Point(207, 179);
             this.AdmiDetECEmailtxt.Name = "AdmiDetECEmailtxt";
-            this.AdmiDetECEmailtxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetECEmailtxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetECEmailtxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetECEmailtxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetECEmailtxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetECEmailtxt.StateCommon.Border.Width = 0;
+            this.AdmiDetECEmailtxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetECEmailtxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetECEmailtxt.TabIndex = 22;
             // 
             // kryptonLabel23
@@ -1232,11 +1277,14 @@
             // 
             this.AdmiDetECWorknmbtxt.Location = new System.Drawing.Point(207, 124);
             this.AdmiDetECWorknmbtxt.Name = "AdmiDetECWorknmbtxt";
-            this.AdmiDetECWorknmbtxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetECWorknmbtxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetECWorknmbtxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetECWorknmbtxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetECWorknmbtxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetECWorknmbtxt.StateCommon.Border.Width = 0;
+            this.AdmiDetECWorknmbtxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetECWorknmbtxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetECWorknmbtxt.TabIndex = 20;
             // 
             // kryptonLabel24
@@ -1253,11 +1301,14 @@
             // 
             this.AdmiDetEChoneNumberxt.Location = new System.Drawing.Point(207, 70);
             this.AdmiDetEChoneNumberxt.Name = "AdmiDetEChoneNumberxt";
-            this.AdmiDetEChoneNumberxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetEChoneNumberxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetEChoneNumberxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetEChoneNumberxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetEChoneNumberxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetEChoneNumberxt.StateCommon.Border.Width = 0;
+            this.AdmiDetEChoneNumberxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetEChoneNumberxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetEChoneNumberxt.TabIndex = 18;
             // 
             // kryptonLabel25
@@ -1274,11 +1325,14 @@
             // 
             this.AdmiDetECNametxt.Location = new System.Drawing.Point(207, 18);
             this.AdmiDetECNametxt.Name = "AdmiDetECNametxt";
-            this.AdmiDetECNametxt.Size = new System.Drawing.Size(319, 27);
+            this.AdmiDetECNametxt.Size = new System.Drawing.Size(319, 26);
             this.AdmiDetECNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetECNametxt.StateCommon.Border.Rounding = 6F;
+            this.AdmiDetECNametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetECNametxt.StateCommon.Border.Width = 0;
+            this.AdmiDetECNametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetECNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
             this.AdmiDetECNametxt.TabIndex = 16;
             // 
             // kryptonLabel27
@@ -1306,7 +1360,7 @@
             this.charlbl});
             this.statusStrip1.Location = new System.Drawing.Point(0, 891);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1301, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(1199, 22);
             this.statusStrip1.TabIndex = 20;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -1342,7 +1396,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1301, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1199, 31);
             this.kryptonToolStrip1.TabIndex = 19;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -1380,7 +1434,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1301, 55);
+            this.panel2.Size = new System.Drawing.Size(1199, 55);
             this.panel2.TabIndex = 3;
             this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
@@ -1389,7 +1443,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.ClientSize = new System.Drawing.Size(1318, 898);
+            this.ClientSize = new System.Drawing.Size(1216, 897);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "NewAdmissionsImproved";
