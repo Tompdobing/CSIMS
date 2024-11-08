@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace CSIMS.Maintenance.Manager
 {
@@ -43,6 +44,7 @@ namespace CSIMS.Maintenance.Manager
             kk.AllowUserToOrderColumns = false;
             kk.AllowUserToResizeColumns = false;
             kk.AllowUserToResizeRows = false;
+            kk.Sort(kk.Columns[1], System.ComponentModel.ListSortDirection.Ascending);
         }
     }
 }

@@ -45,7 +45,7 @@ namespace CSIMS.CSIMSHQ
         {
             GlobalFormSetup.StaticFormSettings(this);
             localFormSetup.SetFormIcon(this);
-            GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Login : Classification: Confidential Restricted");
+            GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Login");
             SecLoginConnectionStringCmb.Items.Add("CSIMS : Production");
             SecLoginConnectionStringCmb.Items.Add("CSIMS : Development");
             SecLoginPasswordTxt.UseSystemPasswordChar = true;
