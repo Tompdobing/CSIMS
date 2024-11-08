@@ -1,4 +1,5 @@
-﻿using CSIMS.Admissions;
+﻿using CSIMS.Administration.ITManagement;
+using CSIMS.Admissions;
 using CSIMS.BusinessLogic.GlobalIDManager;
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.CSIMSHQ;
@@ -19,6 +20,7 @@ namespace CSIMS
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
+        private static readonly HQDatabaseAdministration hQDatabaseAdministration = new HQDatabaseAdministration();
         #endregion
 
         public WelcomeHubb()
@@ -34,7 +36,7 @@ namespace CSIMS
         {
             // Method intentionally left empty.
         }
-
+        #region FormSetup
         private void FormSetup()
         {
             GlobalFormSetup.StaticFormSettings(this);
@@ -48,6 +50,36 @@ namespace CSIMS
             toolStripStatusLabel1.Text = "Server:" + server + " Database:" + database + " Username:" + teacherIDManager.Username;
         }
 
+        /// Loads the form manager and retrieves the server and database information.
+        /// </summary>
+        /// <param name="server">The server name.</param>
+        /// <param name="database">The database name.</param>
+        /// <remarks>
+        /// This method retrieves the server and database information from the connection string and assigns them to the <paramref name="server"/> and <paramref name="database"/> parameters.
+        /// If the application is in maintenance mode, it displays the maintenance window.
+        /// </remarks>
+        /// <seealso cref="MaintenanceDataLayer.CheckIfInMaintenance"/>
+        /// <seealso cref="MaintenanceWindow"/>
+        /// <seealso cref="MaintenanceWindow_FormClosed"/>
+        /// <seealso cref="GlobalSettings.ConnectionString"/>
+        /// <workitem number="364">Enhancement</workitem>
+        private void FormManagerLoad(out string server, out string database)
+        {
+
+            string connectionString = GlobalSettings.ConnectionString;
+            System.Data.SqlClient.SqlConnectionStringBuilder builder = new System.Data.SqlClient.SqlConnectionStringBuilder();
+            builder.ConnectionString = connectionString;
+
+            server = builder.DataSource.ToString(); // Server name
+            database = builder.InitialCatalog.ToString(); // Database name
+            if (MaintenanceDataLayer.CheckIfInMaintenance())
+            {
+                MaintenanceWindow maintenanceWindow = new MaintenanceWindow();
+                maintenanceWindow.FormClosed += MaintenanceWindow_FormClosed;
+                maintenanceWindow.ShowDialog();
+            }
+        }
+        #endregion
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string message = "Are you sure you wish to exit? Any open work will not be saved!";
@@ -75,35 +107,7 @@ namespace CSIMS
 
 
 
-        /// Loads the form manager and retrieves the server and database information.
-        /// </summary>
-        /// <param name="server">The server name.</param>
-        /// <param name="database">The database name.</param>
-        /// <remarks>
-        /// This method retrieves the server and database information from the connection string and assigns them to the <paramref name="server"/> and <paramref name="database"/> parameters.
-        /// If the application is in maintenance mode, it displays the maintenance window.
-        /// </remarks>
-        /// <seealso cref="MaintenanceDataLayer.CheckIfInMaintenance"/>
-        /// <seealso cref="MaintenanceWindow"/>
-        /// <seealso cref="MaintenanceWindow_FormClosed"/>
-        /// <seealso cref="GlobalSettings.ConnectionString"/>
-        /// <workitem number="364">Enhancement</workitem>
-        private void FormManagerLoad(out string server, out string database)
-        {
-            
-            string connectionString = GlobalSettings.ConnectionString;
-            System.Data.SqlClient.SqlConnectionStringBuilder builder = new System.Data.SqlClient.SqlConnectionStringBuilder();
-            builder.ConnectionString = connectionString;
-
-            server = builder.DataSource.ToString(); // Server name
-            database = builder.InitialCatalog.ToString(); // Database name
-            if (MaintenanceDataLayer.CheckIfInMaintenance())
-            {
-                MaintenanceWindow maintenanceWindow = new MaintenanceWindow();
-                maintenanceWindow.FormClosed += MaintenanceWindow_FormClosed;
-                maintenanceWindow.ShowDialog();
-            }
-        }
+       
         private void MaintenanceWindow_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
@@ -178,6 +182,18 @@ namespace CSIMS
         {
             CreateNewAdmission createNewAdmission = new CreateNewAdmission();
             createNewAdmission.ShowDialog();
+        }
+
+        private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string message = "This action will reset the Admissions Scheme. It will delete all admissions data and reseed all tables within. This action is destructive are you sure you wish to continue?";
+            string caption = "Confirm Reset";
+            DialogResult result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button2);
+
+            if (result == DialogResult.Yes)
+            {
+                hQDatabaseAdministration.ResetAdmissionsTables();
+            }
         }
     }
 }
