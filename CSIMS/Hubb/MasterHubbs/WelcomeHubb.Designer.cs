@@ -58,9 +58,11 @@
             this.viewOpenAdmissionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.databaseActionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.resetAdmissionsStructureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -290,7 +292,8 @@
             // 
             this.cSIMSHQRESTRICTEDToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.newadmissionsImToolStripMenuItem,
-            this.testToolStripMenuItem});
+            this.testToolStripMenuItem,
+            this.databaseActionsToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
@@ -301,6 +304,13 @@
             this.newadmissionsImToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
             this.newadmissionsImToolStripMenuItem.Text = "Application Assembly";
             this.newadmissionsImToolStripMenuItem.Click += new System.EventHandler(this.newadmissionsImToolStripMenuItem_Click);
+            // 
+            // testToolStripMenuItem
+            // 
+            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
+            this.testToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.testToolStripMenuItem.Text = "Test";
+            this.testToolStripMenuItem.Click += new System.EventHandler(this.testToolStripMenuItem_Click);
             // 
             // statusStrip1
             // 
@@ -320,12 +330,20 @@
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
-            // testToolStripMenuItem
+            // databaseActionsToolStripMenuItem
             // 
-            this.testToolStripMenuItem.Name = "testToolStripMenuItem";
-            this.testToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
-            this.testToolStripMenuItem.Text = "Test";
-            this.testToolStripMenuItem.Click += new System.EventHandler(this.testToolStripMenuItem_Click);
+            this.databaseActionsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.resetAdmissionsStructureToolStripMenuItem});
+            this.databaseActionsToolStripMenuItem.Name = "databaseActionsToolStripMenuItem";
+            this.databaseActionsToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.databaseActionsToolStripMenuItem.Text = "Database Actions";
+            // 
+            // resetAdmissionsStructureToolStripMenuItem
+            // 
+            this.resetAdmissionsStructureToolStripMenuItem.Name = "resetAdmissionsStructureToolStripMenuItem";
+            this.resetAdmissionsStructureToolStripMenuItem.Size = new System.Drawing.Size(217, 22);
+            this.resetAdmissionsStructureToolStripMenuItem.Text = "Reset Admissions Structure";
+            this.resetAdmissionsStructureToolStripMenuItem.Click += new System.EventHandler(this.resetAdmissionsStructureToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -384,6 +402,8 @@
         private System.Windows.Forms.ToolStripMenuItem viewOpenAdmissionsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem newadmissionsImToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem testToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem databaseActionsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem resetAdmissionsStructureToolStripMenuItem;
     }
 }
 

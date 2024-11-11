@@ -475,6 +475,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\CSIMS.Administration.ITManagement\CSIMS.Administration.ITManagement.csproj">
+      <Project>{1c27e87b-a837-47d1-91ed-a40c8878bded}</Project>
+      <Name>CSIMS.Administration.ITManagement</Name>
+    </ProjectReference>
     <ProjectReference Include="..\CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.Admissions.DataLayer.csproj">
       <Project>{01388414-2D2C-4E46-B439-FB90C903DD8F}</Project>
       <Name>CSIMS.BusinessLogic.Admissions.DataLayer</Name>
