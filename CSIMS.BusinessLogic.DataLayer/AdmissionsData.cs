@@ -13,7 +13,6 @@ namespace CSIMS.BusinessLogic.DataLayer
     /// </summary>
     public class AdmissionsData
     {
-        //private readonly string connectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
         private readonly string connectionString = GlobalSettings.ConnectionString;
 
         /// <summary>

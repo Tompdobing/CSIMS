@@ -13,7 +13,7 @@ namespace CSIMS.Administration.ITManagement
     {
         private static readonly string connectionString = GlobalSettings.ConnectionString; // Assuming GlobalSettings.ConnectionString is your global connection string
 
-        public void ResetAdmissionsTables()
+        public static void ResetAdmissionsTables()
         {
             string storedProcedureName = "csimshq.ResetAdmissionsTables";
 
@@ -29,7 +29,7 @@ namespace CSIMS.Administration.ITManagement
                     }
                 }
 
-                KryptonMessageBox.Show("ResetAdmissionsTables completed successfully.", "Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show("ResetAdmissionsTables completed successfully.", "Success", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.SystemInformation);
             }
             catch (Exception ex)
             {
