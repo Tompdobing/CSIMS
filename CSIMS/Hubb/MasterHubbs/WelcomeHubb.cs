@@ -1,4 +1,5 @@
 ﻿using CSIMS.Administration.ITManagement;
+
 using CSIMS.Admissions;
 using CSIMS.BusinessLogic.GlobalIDManager;
 using CSIMS.BusinessLogic.SettingsManager;
@@ -192,7 +193,7 @@ namespace CSIMS
 
             if (result == DialogResult.Yes)
             {
-                hQDatabaseAdministration.ResetAdmissionsTables();
+                HQDatabaseAdministration.ResetAdmissionsTables();
             }
         }
     }
