@@ -1,6 +1,6 @@
-﻿using CSIMS.BusinessLogic.SettingsManager;
+﻿using CSIMS.BusinessLogic.DataLayer;
+using CSIMS.BusinessLogic.SettingsManager;
 using Krypton.Toolkit;
-using Krypton.Toolkit.Suite.Extended.Dialogs;
 using System;
 
 namespace CSIMS.CSIMSHQ
@@ -8,11 +8,13 @@ namespace CSIMS.CSIMSHQ
     public partial class CSIMSCreateUser : KryptonForm
     {
         #region Declarations
+
+        private static readonly AdmissionsData admissionData = new AdmissionsData();
+        private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
-        private string currentConnectionString;
+        #endregion Declarations
 
-        #endregion
         public CSIMSCreateUser()
         {
             InitializeComponent();
@@ -30,7 +32,12 @@ namespace CSIMS.CSIMSHQ
         {
             GlobalFormSetup.StaticFormSettings(this);
             localFormSetup.SetFormIcon(this);
-            GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Create User : Classification: Confidential Restricted");
+            GlobalFormSetup.DynamicFormSettings(this, "CSIMSHQ Create User");
+        }
+
+        private void kryptonButton1_Click(object sender, EventArgs e)
+        {
+            // Method intentionally left empty.
         }
 
         private void kryptonLabel1_Click(object sender, EventArgs e)
@@ -43,9 +50,9 @@ namespace CSIMS.CSIMSHQ
             // Method intentionally left empty.
         }
 
-        private void kryptonButton1_Click(object sender, EventArgs e)
+        private void kryptonTextBox2_TextChanged(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
+
         }
     }
 }

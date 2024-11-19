@@ -406,6 +406,12 @@
     <Compile Include="Maintenance\MaintenanceWindow.Designer.cs">
       <DependentUpon>MaintenanceWindow.cs</DependentUpon>
     </Compile>
+    <Compile Include="Maintenance\TestBuildForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Maintenance\TestBuildForm.Designer.cs">
+      <DependentUpon>TestBuildForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="StudentManager\StudentSearch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -444,6 +450,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance\MaintenanceWindow.resx">
       <DependentUpon>MaintenanceWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Maintenance\TestBuildForm.resx">
+      <DependentUpon>TestBuildForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -486,6 +495,10 @@
     <ProjectReference Include="..\CSIMS.BusinessLogic.GlobalIDManager\CSIMS.BusinessLogic.GlobalIDManager.csproj">
       <Project>{6090deb3-0d5a-42f1-ab59-3f18659ae5c0}</Project>
       <Name>CSIMS.BusinessLogic.GlobalIDManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.SecurityManager\CSIMS.BusinessLogic.SecurityManager.csproj">
+      <Project>{2dd87907-719e-4b97-826f-68d2ba106afa}</Project>
+      <Name>CSIMS.BusinessLogic.SecurityManager</Name>
     </ProjectReference>
     <ProjectReference Include="..\CSIMS.BusinessLogic.SettingsManager\CSIMS.BusinessLogic.SettingsManager.csproj">
       <Project>{d9a6fdb7-eed8-47ea-af97-6127705fa78d}</Project>
@@ -540,6 +553,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="MetroFramework.txt" />
+    <None Include="Resources\key-chain.png" />
     <None Include="Resources\cogwheel.png" />
     <None Include="Resources\production.png" />
     <None Include="Resources\cogs-settings.svg" />

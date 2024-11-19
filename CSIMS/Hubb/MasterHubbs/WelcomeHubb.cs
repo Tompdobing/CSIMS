@@ -11,18 +11,20 @@ using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
 using System;
 using System.Windows.Forms;
+
 namespace CSIMS
 {
     public partial class WelcomeHubb : KryptonForm
     {
-
         #region Declarations
+
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
         private static readonly HQDatabaseAdministration hQDatabaseAdministration = new HQDatabaseAdministration();
-        #endregion
+
+        #endregion Declarations
 
         public WelcomeHubb()
         {
@@ -30,14 +32,15 @@ namespace CSIMS
             FormSetup();
             KeyPreview = true;
             KeyDown += WelcomeHubb_KeyDown;
-
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
             // Method intentionally left empty.
         }
+
         #region FormSetup
+
         private void FormSetup()
         {
             GlobalFormSetup.StaticFormSettings(this);
@@ -66,7 +69,6 @@ namespace CSIMS
         /// <workitem number="364">Enhancement</workitem>
         private void FormManagerLoad(out string server, out string database)
         {
-
             string connectionString = GlobalSettings.ConnectionString;
             System.Data.SqlClient.SqlConnectionStringBuilder builder = new System.Data.SqlClient.SqlConnectionStringBuilder();
             builder.ConnectionString = connectionString;
@@ -80,7 +82,9 @@ namespace CSIMS
                 maintenanceWindow.ShowDialog();
             }
         }
-        #endregion
+
+        #endregion FormSetup
+
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string message = "Are you sure you wish to exit? Any open work will not be saved!";
@@ -90,10 +94,8 @@ namespace CSIMS
             result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Question, KryptonMessageBoxDefaultButton.Button3);
             if (result == DialogResult.Yes)
             {
-
                 Application.Exit();
             }
-
         }
 
         private void studentServicesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -106,13 +108,11 @@ namespace CSIMS
             // Method intentionally left empty.
         }
 
-
-
-       
         private void MaintenanceWindow_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
         }
+
         private void reporitngToolStripMenuItem_Click(object sender, EventArgs e)
         {
             // This method is intentionally left empty because the reporting functionality is not yet implemented.
@@ -128,7 +128,6 @@ namespace CSIMS
         private void kryptonButton1_Click(object sender, EventArgs e)
         {
             ApplicationUtilities.UnderConstruction();
-
         }
 
         private void newAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
@@ -166,9 +165,9 @@ namespace CSIMS
         {
             // Method intentionally left empty.
         }
+
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
             CSIMSAppAssembly assembly = new CSIMSAppAssembly();
             assembly.ShowDialog();
         }
@@ -181,8 +180,8 @@ namespace CSIMS
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            CreateNewAdmission createNewAdmission = new CreateNewAdmission();
-            createNewAdmission.ShowDialog();
+      TestBuildForm testBuildForm = new TestBuildForm();
+            testBuildForm.ShowDialog();
         }
 
         private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)

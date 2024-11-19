@@ -2,8 +2,8 @@
 using Krypton.Toolkit;
 using System;
 using System.Configuration;
-
-
+using CSIMS.BusinessLogic.SecurityManager;
+using System.Windows;
 namespace CSIMS.CSIMSHQ
 {
     /// <summary>
@@ -15,7 +15,7 @@ namespace CSIMS.CSIMSHQ
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private string currentConnectionString;
-
+        private static  PasswordHelper passwordHelper = new PasswordHelper();
         #endregion
 
         /// <summary>
@@ -109,6 +109,11 @@ namespace CSIMS.CSIMSHQ
             WelcomeHubb welcomeHubb = new WelcomeHubb();
             welcomeHubb.Show();
             this.Close();
+        }
+
+        private void SecCancelBtn_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(PasswordHelper.EncryptPassword(SecLoginPasswordTxt.Text));
         }
     }
 }

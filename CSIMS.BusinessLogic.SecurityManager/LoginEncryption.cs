@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CSIMS.BusinessLogic.SecurityManager
+namespace CSIMS.BusinessLogic.SettingsManager
 {
     public class LoginEncryption
     {
