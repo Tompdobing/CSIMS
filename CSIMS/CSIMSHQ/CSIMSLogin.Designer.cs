@@ -91,6 +91,7 @@
             this.SecCancelBtn.Size = new System.Drawing.Size(110, 25);
             this.SecCancelBtn.TabIndex = 5;
             this.SecCancelBtn.Values.Text = "&Cancel";
+            this.SecCancelBtn.Click += new System.EventHandler(this.SecCancelBtn_Click);
             // 
             // SecLoginUsernameTxt
             // 
