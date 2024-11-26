@@ -346,11 +346,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admissions\AdmissionsOverview.cs">
+    <Compile Include="Admissions\AdmissionSearch.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Admissions\AdmissionsOverview.Designer.cs">
-      <DependentUpon>AdmissionsOverview.cs</DependentUpon>
+    <Compile Include="Admissions\AdmissionSearch.Designer.cs">
+      <DependentUpon>AdmissionSearch.cs</DependentUpon>
     </Compile>
     <Compile Include="Admissions\CreateNewAdmission.cs">
       <SubType>Form</SubType>
@@ -421,8 +421,8 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Admissions\AdmissionsOverview.resx">
-      <DependentUpon>AdmissionsOverview.cs</DependentUpon>
+    <EmbeddedResource Include="Admissions\AdmissionSearch.resx">
+      <DependentUpon>AdmissionSearch.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\CreateNewAdmission.resx">
       <DependentUpon>CreateNewAdmission.cs</DependentUpon>

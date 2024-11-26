@@ -174,7 +174,7 @@ namespace CSIMS
 
         private void reportingToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AdmissionsOverview admissionsOverview = new AdmissionsOverview();
+            AdmissionSearch admissionsOverview = new AdmissionSearch();
             admissionsOverview.ShowDialog();
         }
 
