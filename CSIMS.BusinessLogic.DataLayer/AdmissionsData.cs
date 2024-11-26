@@ -313,12 +313,12 @@ namespace CSIMS.BusinessLogic.DataLayer
             catch (SqlException SQLException)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
+                
             }
             catch (Exception ex)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
+                
             }
             finally
             {

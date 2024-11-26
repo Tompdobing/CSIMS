@@ -14,7 +14,7 @@ using System.Windows.Forms;
 
 namespace CSIMS.Admissions
 {
-    public partial class AdmissionsOverview : KryptonForm
+    public partial class AdmissionSearch : KryptonForm
     {
         #region Declarations
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
@@ -24,7 +24,7 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsData admissionsDataAccess = new AdmissionsData();
 
         #endregion
-        public AdmissionsOverview()
+        public AdmissionSearch()
         {
             InitializeComponent();
             

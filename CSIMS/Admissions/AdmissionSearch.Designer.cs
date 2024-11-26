@@ -1,6 +1,6 @@
 ﻿namespace CSIMS.Admissions
 {
-    partial class AdmissionsOverview
+    partial class AdmissionSearch
     {
         /// <summary>
         /// Required designer variable.
@@ -31,15 +31,15 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.AdmiViewresettxt = new Krypton.Toolkit.KryptonButton();
             this.AdmiViewSearbnt = new Krypton.Toolkit.KryptonButton();
-            this.label4 = new System.Windows.Forms.Label();
             this.AdmisOvvrAdmiTypecmb = new Krypton.Toolkit.KryptonComboBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.AdmisOvvrStatuscmb = new Krypton.Toolkit.KryptonComboBox();
             this.AdmisOvwForenametxt = new Krypton.Toolkit.KryptonTextBox();
             this.AdmisOvwSurnametxt = new Krypton.Toolkit.KryptonTextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
             this.kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
+            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AdmisOvvrAdmiTypecmb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmisOvvrStatuscmb)).BeginInit();
@@ -48,16 +48,16 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.kryptonLabel4);
+            this.groupBox1.Controls.Add(this.kryptonLabel3);
+            this.groupBox1.Controls.Add(this.kryptonLabel2);
+            this.groupBox1.Controls.Add(this.kryptonLabel1);
             this.groupBox1.Controls.Add(this.AdmiViewresettxt);
             this.groupBox1.Controls.Add(this.AdmiViewSearbnt);
-            this.groupBox1.Controls.Add(this.label4);
             this.groupBox1.Controls.Add(this.AdmisOvvrAdmiTypecmb);
-            this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.AdmisOvvrStatuscmb);
             this.groupBox1.Controls.Add(this.AdmisOvwForenametxt);
             this.groupBox1.Controls.Add(this.AdmisOvwSurnametxt);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Dock = System.Windows.Forms.DockStyle.Top;
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
@@ -85,16 +85,6 @@
             this.AdmiViewSearbnt.Values.Text = "Search";
             this.AdmiViewSearbnt.Click += new System.EventHandler(this.AdmiViewSearbnt_Click);
             // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(488, 66);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(108, 17);
-            this.label4.TabIndex = 7;
-            this.label4.Text = "Admission Type";
-            // 
             // AdmisOvvrAdmiTypecmb
             // 
             this.AdmisOvvrAdmiTypecmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -102,19 +92,9 @@
             this.AdmisOvvrAdmiTypecmb.IntegralHeight = false;
             this.AdmisOvvrAdmiTypecmb.Location = new System.Drawing.Point(610, 68);
             this.AdmisOvvrAdmiTypecmb.Name = "AdmisOvvrAdmiTypecmb";
-            this.AdmisOvvrAdmiTypecmb.Size = new System.Drawing.Size(222, 21);
+            this.AdmisOvvrAdmiTypecmb.Size = new System.Drawing.Size(222, 22);
             this.AdmisOvvrAdmiTypecmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmisOvvrAdmiTypecmb.TabIndex = 6;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(6, 68);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(87, 13);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "Admission Status";
             // 
             // AdmisOvvrStatuscmb
             // 
@@ -123,7 +103,7 @@
             this.AdmisOvvrStatuscmb.IntegralHeight = false;
             this.AdmisOvvrStatuscmb.Location = new System.Drawing.Point(126, 68);
             this.AdmisOvvrStatuscmb.Name = "AdmisOvvrStatuscmb";
-            this.AdmisOvvrStatuscmb.Size = new System.Drawing.Size(222, 21);
+            this.AdmisOvvrStatuscmb.Size = new System.Drawing.Size(222, 22);
             this.AdmisOvvrStatuscmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmisOvvrStatuscmb.TabIndex = 4;
             // 
@@ -131,35 +111,27 @@
             // 
             this.AdmisOvwForenametxt.Location = new System.Drawing.Point(610, 30);
             this.AdmisOvwForenametxt.Name = "AdmisOvwForenametxt";
-            this.AdmisOvwForenametxt.Size = new System.Drawing.Size(222, 23);
+            this.AdmisOvwForenametxt.Size = new System.Drawing.Size(222, 20);
+            this.AdmisOvwForenametxt.StateCommon.Back.Color1 = System.Drawing.Color.White;
+            this.AdmisOvwForenametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmisOvwForenametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmisOvwForenametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AdmisOvwForenametxt.TabIndex = 3;
             // 
             // AdmisOvwSurnametxt
             // 
             this.AdmisOvwSurnametxt.Location = new System.Drawing.Point(126, 30);
             this.AdmisOvwSurnametxt.Name = "AdmisOvwSurnametxt";
-            this.AdmisOvwSurnametxt.Size = new System.Drawing.Size(222, 23);
+            this.AdmisOvwSurnametxt.Size = new System.Drawing.Size(222, 20);
+            this.AdmisOvwSurnametxt.StateCommon.Back.Color1 = System.Drawing.Color.White;
+            this.AdmisOvwSurnametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmisOvwSurnametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmisOvwSurnametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AdmisOvwSurnametxt.TabIndex = 2;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(488, 30);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(54, 13);
-            this.label2.TabIndex = 1;
-            this.label2.Text = "Forename";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(6, 30);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(49, 13);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Surname";
             // 
             // kryptonDataGridView1
             // 
@@ -170,14 +142,54 @@
             this.kryptonDataGridView1.Size = new System.Drawing.Size(1114, 502);
             this.kryptonDataGridView1.TabIndex = 1;
             // 
-            // AdmissionsOverview
+            // kryptonLabel1
+            // 
+            this.kryptonLabel1.Location = new System.Drawing.Point(6, 30);
+            this.kryptonLabel1.Name = "kryptonLabel1";
+            this.kryptonLabel1.Size = new System.Drawing.Size(82, 23);
+            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel1.TabIndex = 10;
+            this.kryptonLabel1.Values.Text = "&Surname:";
+            // 
+            // kryptonLabel2
+            // 
+            this.kryptonLabel2.Location = new System.Drawing.Point(6, 68);
+            this.kryptonLabel2.Name = "kryptonLabel2";
+            this.kryptonLabel2.Size = new System.Drawing.Size(63, 23);
+            this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel2.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel2.TabIndex = 11;
+            this.kryptonLabel2.Values.Text = "&Status:";
+            // 
+            // kryptonLabel3
+            // 
+            this.kryptonLabel3.Location = new System.Drawing.Point(439, 30);
+            this.kryptonLabel3.Name = "kryptonLabel3";
+            this.kryptonLabel3.Size = new System.Drawing.Size(98, 23);
+            this.kryptonLabel3.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel3.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel3.TabIndex = 12;
+            this.kryptonLabel3.Values.Text = "&First Name:";
+            // 
+            // kryptonLabel4
+            // 
+            this.kryptonLabel4.Location = new System.Drawing.Point(439, 68);
+            this.kryptonLabel4.Name = "kryptonLabel4";
+            this.kryptonLabel4.Size = new System.Drawing.Size(132, 23);
+            this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel4.TabIndex = 13;
+            this.kryptonLabel4.Values.Text = "&Admission Type:";
+            // 
+            // AdmissionSearch
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1114, 620);
             this.Controls.Add(this.kryptonDataGridView1);
             this.Controls.Add(this.groupBox1);
-            this.Name = "AdmissionsOverview";
+            this.Name = "AdmissionSearch";
             this.Text = "AdmissionsOverview";
             this.Load += new System.EventHandler(this.AdmissionsOverview_Load);
             this.groupBox1.ResumeLayout(false);
@@ -192,16 +204,16 @@
         #endregion
 
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.Label label1;
         private Krypton.Toolkit.KryptonTextBox AdmisOvwForenametxt;
         private Krypton.Toolkit.KryptonTextBox AdmisOvwSurnametxt;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
         private Krypton.Toolkit.KryptonComboBox AdmisOvvrStatuscmb;
-        private System.Windows.Forms.Label label4;
         private Krypton.Toolkit.KryptonComboBox AdmisOvvrAdmiTypecmb;
         private Krypton.Toolkit.KryptonButton AdmiViewresettxt;
         private Krypton.Toolkit.KryptonButton AdmiViewSearbnt;
         private Krypton.Toolkit.KryptonDataGridView kryptonDataGridView1;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel4;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel3;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel2;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel1;
     }
 }
