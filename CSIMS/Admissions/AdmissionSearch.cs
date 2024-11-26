@@ -27,7 +27,7 @@ namespace CSIMS.Admissions
         public AdmissionSearch()
         {
             InitializeComponent();
-            
+            kryptonDataGridView1.CellClick += kryptonDataGridView1_CellClick;
         }
 
         private void AdmissionsOverview_Load(object sender, EventArgs e)
@@ -91,11 +91,11 @@ namespace CSIMS.Admissions
         private void AdmiViewSearbnt_Click(object sender, EventArgs e)
         {
             // Check if both Forename and Surname are empty
-            if (string.IsNullOrWhiteSpace(AdmisOvwForenametxt.Text) && string.IsNullOrWhiteSpace(AdmisOvwSurnametxt.Text))
-            {
-                KryptonMessageBox.Show("Both Forename and Surname cannot be empty.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
-                return; // Exit the method if validation fails
-            }
+            //if (string.IsNullOrWhiteSpace(AdmisOvwForenametxt.Text) && string.IsNullOrWhiteSpace(AdmisOvwSurnametxt.Text))
+            //{
+            //    KryptonMessageBox.Show("Both Forename and Surname cannot be empty.", "Input Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning);
+            //    return; // Exit the method if validation fails
+            //}
 
             // Proceed with the search if validation passes
             admissionsDataAccess.GetStudentAdmissionsForSearch(kryptonDataGridView1, AdmisOvwForenametxt.Text, AdmisOvwSurnametxt.Text, AdmisOvvrAdmiTypecmb.Text, AdmisOvvrStatuscmb.Text);
@@ -116,6 +116,27 @@ namespace CSIMS.Admissions
                     }
                 }
             }
+        }
+        private void kryptonDataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Check if the clicked cell is in the "Edit" button column
+            if (e.ColumnIndex == kryptonDataGridView1.Columns["EditButton"].Index && e.RowIndex >= 0)
+            {
+                // Get the data from the selected row
+                DataGridViewRow selectedRow = kryptonDataGridView1.Rows[e.RowIndex];
+                string StudentName = selectedRow.Cells["Student Name"].Value.ToString();
+               
+                // Add more fields as needed
+
+                // Open the edit form or perform the edit action
+                EditStudent(StudentName);
+            }
+        }
+        private void EditStudent(string StudentName)
+        {
+            // Implement the logic to edit the student
+            // For example, open a new form with the student details
+            MessageBox.Show($"Editing student: {StudentName}");
         }
 
     }
