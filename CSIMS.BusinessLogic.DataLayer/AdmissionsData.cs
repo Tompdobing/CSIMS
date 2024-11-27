@@ -300,6 +300,19 @@ namespace CSIMS.BusinessLogic.DataLayer
                         adapter.Fill(dt);
                         KDataGridview.DataSource = dt;
                     }
+
+                    // Add Edit button column if it doesn't already exist
+                    if (!KDataGridview.Columns.Contains("EditButton"))
+                    {
+                        
+                        DataGridViewButtonColumn editButtonColumn = new DataGridViewButtonColumn();
+                        editButtonColumn.Name = "EditButton";
+                        editButtonColumn.HeaderText = "Edit";
+                        editButtonColumn.Text = "Edit Admissions";
+                        editButtonColumn.UseColumnTextForButtonValue = true;
+                        KDataGridview.Columns.Add(editButtonColumn);
+                    }
+
                     KDataGridview.ReadOnly = true;
                     KDataGridview.AllowUserToAddRows = false;
                     foreach (DataGridViewColumn column in KDataGridview.Columns)
@@ -313,12 +326,10 @@ namespace CSIMS.BusinessLogic.DataLayer
             catch (SqlException SQLException)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
             }
             catch (Exception ex)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
             }
             finally
             {
