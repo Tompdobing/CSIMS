@@ -49,7 +49,7 @@ namespace CSIMS.Admissions
             Controls.Clear();
             InitializeComponent();
             FormSetup();
-
+            kryptonDataGridView1.CellClick += kryptonDataGridView1_CellClick; // Reattach the event handler
         }
 
         private void SetControlFormat()
@@ -124,19 +124,18 @@ namespace CSIMS.Admissions
             {
                 // Get the data from the selected row
                 DataGridViewRow selectedRow = kryptonDataGridView1.Rows[e.RowIndex];
-                string StudentName = selectedRow.Cells["Student Name"].Value.ToString();
-               
+                string studentName = selectedRow.Cells["Student Name"].Value.ToString();
                 // Add more fields as needed
 
                 // Open the edit form or perform the edit action
-                EditStudent(StudentName);
+                EditStudent(studentName);
             }
         }
-        private void EditStudent(string StudentName)
+        private static void EditStudent(string studentName)
         {
             // Implement the logic to edit the student
             // For example, open a new form with the student details
-            MessageBox.Show($"Editing student: {StudentName}");
+            MessageBox.Show($"Editing student: {studentName}");
         }
 
     }
