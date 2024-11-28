@@ -265,11 +265,6 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-        // Other methods...
-
-
-
-
         /// <summary>
         /// Retrieves student admissions based on the search criteria and populates the provided DataGridView.
         /// </summary>
@@ -304,7 +299,6 @@ namespace CSIMS.BusinessLogic.DataLayer
                     // Add Edit button column if it doesn't already exist
                     if (!KDataGridview.Columns.Contains("EditButton"))
                     {
-                        
                         DataGridViewButtonColumn editButtonColumn = new DataGridViewButtonColumn();
                         editButtonColumn.Name = "EditButton";
                         editButtonColumn.HeaderText = "Edit";
