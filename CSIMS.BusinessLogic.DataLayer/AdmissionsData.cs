@@ -112,7 +112,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// Retrieves all student admissions from the database and displays them in the provided DataGridView.
         /// </summary>
         /// <param name="dataGridView">The DataGridView where the student admissions data will be displayed.</param>
-        public void PopulateAdmissionstoDataGridView(KryptonAdvancedDataGridView dataGridView)
+        public void PopulateAdmissionsToDataGridView(KryptonAdvancedDataGridView dataGridView)
         {
             var sqlConnection = new SqlConnection(connectionString);
 
@@ -145,12 +145,10 @@ namespace CSIMS.BusinessLogic.DataLayer
             catch (SqlException SQLException)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
             }
             catch (Exception ex)
             {
                 KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
             }
             finally
             {
@@ -162,6 +160,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// <summary>
         /// Submits a student admission to the database.
         /// </summary>
+        /// <Updates>USERSTORY:396 - Updated to point to new DataLoad SP as per </Updates>
         /// <param name="parameters">The parameters for the student admission.</param>
         public void SubmitStudentAdmission(StudentAdmissionParameters parameters)
         {
@@ -177,21 +176,10 @@ namespace CSIMS.BusinessLogic.DataLayer
                     return;
                 }
 
-                // Log control names and values
-                Console.WriteLine("Forename: " + parameters.Forename.Name + " = " + parameters.Forename.Text);
-                Console.WriteLine("Surname: " + parameters.Surname.Name + " = " + parameters.Surname.Text);
-                Console.WriteLine("AddressLine1: " + parameters.AddressLine1.Name + " = " + parameters.AddressLine1.Text);
-                Console.WriteLine("PostalCode: " + parameters.PostalCode.Name + " = " + parameters.PostalCode.Text);
-                Console.WriteLine("ParentForename: " + parameters.ParentForename.Name + " = " + parameters.ParentForename.Text);
-                Console.WriteLine("ParentSurname: " + parameters.ParentSurname.Name + " = " + parameters.ParentSurname.Text);
-                Console.WriteLine("ParentContactNumber: " + parameters.ParentContactNumber.Name + " = " + parameters.ParentContactNumber.Text);
-                Console.WriteLine("DOB: " + parameters.DOB.Name + " = " + parameters.DOB.Value);
-                Console.WriteLine("Gender: " + parameters.Gender.Name + " = " + parameters.Gender.SelectedItem);
-
                 using (var sqlConnection = new SqlConnection(connectionString))
                 {
                     sqlConnection.Open();
-                    using (var sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP", sqlConnection)
+                    using (var sqlCommand = new SqlCommand("admissions.INSERT_NEW_STUDENT_ADMISSION_SP_DEV", sqlConnection)
                     {
                         CommandType = CommandType.StoredProcedure
                     })
