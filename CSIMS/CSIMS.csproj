@@ -370,12 +370,6 @@
     <Compile Include="Admissions\NewAdmission.Designer.cs">
       <DependentUpon>NewAdmission.cs</DependentUpon>
     </Compile>
-    <Compile Include="Admissions\Reporting\AdmissionRecord.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Admissions\Reporting\AdmissionRecord.Designer.cs">
-      <DependentUpon>AdmissionRecord.cs</DependentUpon>
-    </Compile>
     <Compile Include="CSIMSHQ\CSIMSAppAssembly.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -432,9 +426,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmission.resx">
       <DependentUpon>NewAdmission.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Admissions\Reporting\AdmissionRecord.resx">
-      <DependentUpon>AdmissionRecord.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CSIMSHQ\CSIMSAppAssembly.resx">
       <DependentUpon>CSIMSAppAssembly.cs</DependentUpon>
