@@ -2,6 +2,7 @@
 using System;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.Diagnostics.Contracts;
 using System.Windows.Forms;
 
 namespace CSIMS.BusinessLogic.SettingsManager
@@ -415,6 +416,46 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     MedicalConditionCombo.Items.Add(sqlDataReader[0].ToString());
                 }
                 MedicalConditionCombo.Sorted = true;
+            }
+            catch (SqlException sqlEx)
+            {
+                KryptonMessageBox.Show(sqlEx.Message, "CSIMSHQ - SqlException", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            catch (InvalidOperationException invalidOpEx)
+            {
+                KryptonMessageBox.Show(invalidOpEx.Message, "CSIMSHQ - InvalidOperationException", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            catch (ConfigurationErrorsException configEx)
+            {
+                KryptonMessageBox.Show(configEx.Message, "CSIMSHQ - ConfigurationErrorsException", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            catch (Exception ex)
+            {
+                KryptonMessageBox.Show(ex.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+            }
+            finally
+            {
+                scon.Close();
+            }
+        }
+
+        public void GetAdmissionStatus(KryptonComboBox Statuscmb)
+        {
+            SqlConnection scon = new SqlConnection(connectionString);
+            try
+            {
+                scon.Open();
+                SqlCommand sqlCommand = new SqlCommand("config.SElECT_ADMISSION_STATUS_SP", scon)
+                {
+                    CommandType = System.Data.CommandType.StoredProcedure
+                };
+                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                Statuscmb.Items.Add("");
+                while (sqlDataReader.Read())
+                {
+                    Statuscmb.Items.Add(sqlDataReader[0].ToString());
+                }
+                Statuscmb.Sorted = true;
             }
             catch (SqlException sqlEx)
             {

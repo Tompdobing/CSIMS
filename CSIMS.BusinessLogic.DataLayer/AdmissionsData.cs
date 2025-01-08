@@ -253,11 +253,6 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-        // Other methods...
-
-
-
-
         /// <summary>
         /// Retrieves student admissions based on the search criteria and populates the provided DataGridView.
         /// </summary>
@@ -288,11 +283,10 @@ namespace CSIMS.BusinessLogic.DataLayer
                         adapter.Fill(dt);
                         KDataGridview.DataSource = dt;
                     }
-                    //blank comment
+
                     // Add Edit button column if it doesn't already exist
                     if (!KDataGridview.Columns.Contains("EditButton"))
                     {
-                        
                         DataGridViewButtonColumn editButtonColumn = new DataGridViewButtonColumn();
                         editButtonColumn.Name = "EditButton";
                         editButtonColumn.HeaderText = "Edit";
@@ -301,14 +295,35 @@ namespace CSIMS.BusinessLogic.DataLayer
                         KDataGridview.Columns.Add(editButtonColumn);
                     }
 
-                    KDataGridview.ReadOnly = true;
+                    // Add checkbox column if it doesn't already exist
+                    if (!KDataGridview.Columns.Contains("SelectRow"))
+                    {
+                        DataGridViewCheckBoxColumn selectRowColumn = new DataGridViewCheckBoxColumn();
+                        selectRowColumn.Name = "SelectRow";
+                        selectRowColumn.HeaderText = "Select";
+                        selectRowColumn.Width = 50;
+                        selectRowColumn.TrueValue = true;
+                        selectRowColumn.FalseValue = false;
+                        selectRowColumn.IndeterminateValue = DBNull.Value;
+                        KDataGridview.Columns.Add(selectRowColumn);
+                    }
+
                     KDataGridview.AllowUserToAddRows = false;
                     foreach (DataGridViewColumn column in KDataGridview.Columns)
                     {
                         column.SortMode = DataGridViewColumnSortMode.NotSortable;
+                        column.ReadOnly = column.Name != "SelectRow";
                     }
                     KDataGridview.AllowUserToOrderColumns = false;
-                    KDataGridview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+
+                    // Auto size headers based on the data in the column and prevent user from resizing columns and rows
+                    KDataGridview.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+                    KDataGridview.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+                    foreach (DataGridViewColumn column in KDataGridview.Columns)
+                    {
+                        column.Resizable = DataGridViewTriState.False;
+                    }
+                    KDataGridview.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
                 }
             }
             catch (SqlException SQLException)
