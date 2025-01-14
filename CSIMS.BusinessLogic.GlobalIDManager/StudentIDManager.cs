@@ -6,5 +6,10 @@
         {
             get; set;
         }
+
+        public int AdmissionID
+        {
+            get; set;
+        }
     }
 }
