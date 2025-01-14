@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiViewresettxt = new Krypton.Toolkit.KryptonButton();
             this.AdmiViewSearbnt = new Krypton.Toolkit.KryptonButton();
             this.AdmisOvvrAdmiTypecmb = new Krypton.Toolkit.KryptonComboBox();
@@ -36,10 +40,9 @@
             this.AdmisOvwForenametxt = new Krypton.Toolkit.KryptonTextBox();
             this.AdmisOvwSurnametxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonDataGridView1 = new Krypton.Toolkit.KryptonDataGridView();
-            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel2 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
+            this.AdmiDeDangerouschk = new Krypton.Toolkit.KryptonCheckBox();
+            this.kryptonLabel37 = new Krypton.Toolkit.KryptonLabel();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AdmisOvvrAdmiTypecmb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmisOvvrStatuscmb)).BeginInit();
@@ -48,6 +51,9 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.AdmiDeDangerouschk);
+            this.groupBox1.Controls.Add(this.kryptonLabel37);
+            this.groupBox1.Controls.Add(this.kryptonButton1);
             this.groupBox1.Controls.Add(this.kryptonLabel4);
             this.groupBox1.Controls.Add(this.kryptonLabel3);
             this.groupBox1.Controls.Add(this.kryptonLabel2);
@@ -62,14 +68,55 @@
             this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(0, 0);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1114, 118);
+            this.groupBox1.Size = new System.Drawing.Size(1114, 167);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Find Admission";
+            //this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter);
+            // 
+            // kryptonLabel4
+            // 
+            this.kryptonLabel4.Location = new System.Drawing.Point(439, 68);
+            this.kryptonLabel4.Name = "kryptonLabel4";
+            this.kryptonLabel4.Size = new System.Drawing.Size(132, 23);
+            this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel4.TabIndex = 13;
+            this.kryptonLabel4.Values.Text = "&Admission Type:";
+            // 
+            // kryptonLabel3
+            // 
+            this.kryptonLabel3.Location = new System.Drawing.Point(439, 30);
+            this.kryptonLabel3.Name = "kryptonLabel3";
+            this.kryptonLabel3.Size = new System.Drawing.Size(98, 23);
+            this.kryptonLabel3.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel3.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel3.TabIndex = 12;
+            this.kryptonLabel3.Values.Text = "&First Name:";
+            // 
+            // kryptonLabel2
+            // 
+            this.kryptonLabel2.Location = new System.Drawing.Point(6, 68);
+            this.kryptonLabel2.Name = "kryptonLabel2";
+            this.kryptonLabel2.Size = new System.Drawing.Size(63, 23);
+            this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel2.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel2.TabIndex = 11;
+            this.kryptonLabel2.Values.Text = "&Status:";
+            // 
+            // kryptonLabel1
+            // 
+            this.kryptonLabel1.Location = new System.Drawing.Point(6, 30);
+            this.kryptonLabel1.Name = "kryptonLabel1";
+            this.kryptonLabel1.Size = new System.Drawing.Size(82, 23);
+            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F);
+            this.kryptonLabel1.TabIndex = 10;
+            this.kryptonLabel1.Values.Text = "&Surname:";
             // 
             // AdmiViewresettxt
             // 
-            this.AdmiViewresettxt.Location = new System.Drawing.Point(924, 64);
+            this.AdmiViewresettxt.Location = new System.Drawing.Point(918, 53);
             this.AdmiViewresettxt.Name = "AdmiViewresettxt";
             this.AdmiViewresettxt.Size = new System.Drawing.Size(122, 25);
             this.AdmiViewresettxt.TabIndex = 9;
@@ -78,7 +125,7 @@
             // 
             // AdmiViewSearbnt
             // 
-            this.AdmiViewSearbnt.Location = new System.Drawing.Point(924, 28);
+            this.AdmiViewSearbnt.Location = new System.Drawing.Point(918, 22);
             this.AdmiViewSearbnt.Name = "AdmiViewSearbnt";
             this.AdmiViewSearbnt.Size = new System.Drawing.Size(122, 25);
             this.AdmiViewSearbnt.TabIndex = 8;
@@ -137,50 +184,38 @@
             // 
             this.kryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.kryptonDataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.kryptonDataGridView1.Location = new System.Drawing.Point(0, 118);
+            this.kryptonDataGridView1.Location = new System.Drawing.Point(0, 167);
             this.kryptonDataGridView1.Name = "kryptonDataGridView1";
-            this.kryptonDataGridView1.Size = new System.Drawing.Size(1114, 502);
+            this.kryptonDataGridView1.Size = new System.Drawing.Size(1114, 453);
             this.kryptonDataGridView1.TabIndex = 1;
             // 
-            // kryptonLabel1
+            // kryptonButton1
             // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(6, 30);
-            this.kryptonLabel1.Name = "kryptonLabel1";
-            this.kryptonLabel1.Size = new System.Drawing.Size(82, 23);
-            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel1.TabIndex = 10;
-            this.kryptonLabel1.Values.Text = "&Surname:";
+            this.kryptonButton1.Location = new System.Drawing.Point(918, 84);
+            this.kryptonButton1.Name = "kryptonButton1";
+            this.kryptonButton1.Size = new System.Drawing.Size(122, 25);
+            this.kryptonButton1.TabIndex = 14;
+            this.kryptonButton1.Values.Text = "Submit Selected";
             // 
-            // kryptonLabel2
+            // AdmiDeDangerouschk
             // 
-            this.kryptonLabel2.Location = new System.Drawing.Point(6, 68);
-            this.kryptonLabel2.Name = "kryptonLabel2";
-            this.kryptonLabel2.Size = new System.Drawing.Size(63, 23);
-            this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel2.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel2.TabIndex = 11;
-            this.kryptonLabel2.Values.Text = "&Status:";
+            this.AdmiDeDangerouschk.Location = new System.Drawing.Point(610, 122);
+            this.AdmiDeDangerouschk.Name = "AdmiDeDangerouschk";
+            this.AdmiDeDangerouschk.Size = new System.Drawing.Size(19, 13);
+            this.AdmiDeDangerouschk.TabIndex = 47;
+            this.AdmiDeDangerouschk.Values.Text = "";
+            //this.AdmiDeDangerouschk.CheckedChanged += new System.EventHandler(this.AdmiDeDangerouschk_CheckedChanged);
             // 
-            // kryptonLabel3
+            // kryptonLabel37
             // 
-            this.kryptonLabel3.Location = new System.Drawing.Point(439, 30);
-            this.kryptonLabel3.Name = "kryptonLabel3";
-            this.kryptonLabel3.Size = new System.Drawing.Size(98, 23);
-            this.kryptonLabel3.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel3.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel3.TabIndex = 12;
-            this.kryptonLabel3.Values.Text = "&First Name:";
-            // 
-            // kryptonLabel4
-            // 
-            this.kryptonLabel4.Location = new System.Drawing.Point(439, 68);
-            this.kryptonLabel4.Name = "kryptonLabel4";
-            this.kryptonLabel4.Size = new System.Drawing.Size(132, 23);
-            this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel4.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel4.TabIndex = 13;
-            this.kryptonLabel4.Values.Text = "&Admission Type:";
+            this.kryptonLabel37.Location = new System.Drawing.Point(439, 112);
+            this.kryptonLabel37.Name = "kryptonLabel37";
+            this.kryptonLabel37.Size = new System.Drawing.Size(88, 23);
+            this.kryptonLabel37.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel37.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel37.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel37.TabIndex = 46;
+            this.kryptonLabel37.Values.Text = "Select All:";
             // 
             // AdmissionSearch
             // 
@@ -215,5 +250,8 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel3;
         private Krypton.Toolkit.KryptonLabel kryptonLabel2;
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
+        private Krypton.Toolkit.KryptonButton kryptonButton1;
+        private Krypton.Toolkit.KryptonCheckBox AdmiDeDangerouschk;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel37;
     }
 }

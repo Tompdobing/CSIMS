@@ -22,17 +22,28 @@ namespace CSIMS.Admissions
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionsDataAccess = new AdmissionsData();
-
+        private static readonly StudentIDManager studentIDManager = new StudentIDManager();
+        private KryptonCheckBox selectAllCheckBox;
         #endregion
+
         public AdmissionSearch()
         {
-            InitializeComponent();
+           InitializeComponent();
             kryptonDataGridView1.CellClick += kryptonDataGridView1_CellClick;
+            kryptonDataGridView1.DataError += kryptonDataGridView1_DataError; // Add this line
         }
 
         private void AdmissionsOverview_Load(object sender, EventArgs e)
         {
             FormSetup();
+        }
+        private void kryptonDataGridView1_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            // Handle the data error event to prevent the default error dialog
+            if (e.Exception is FormatException)
+            {
+                e.ThrowException = false;
+            }
         }
         private void FormSetup()
         {
@@ -71,7 +82,6 @@ namespace CSIMS.Admissions
                 {
                     comboBox1HasValidItems = true;
                     break;
-                    
                 }
             }
 
@@ -117,6 +127,8 @@ namespace CSIMS.Admissions
                 }
             }
         }
+
+        // Change the static reference to an instance reference
         private void kryptonDataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             // Check if the clicked cell is in the "Edit" button column
@@ -124,14 +136,17 @@ namespace CSIMS.Admissions
             {
                 // Get the data from the selected row
                 DataGridViewRow selectedRow = kryptonDataGridView1.Rows[e.RowIndex];
-                string studentName = selectedRow.Cells["Student Name"].Value.ToString();
-                // Add more fields as needed
+                int admissionsID = Convert.ToInt32(selectedRow.Cells["AdmissionID"].Value); // Adjust the column name as needed
+
+                // Store the admissionsID in the StudentIDManager instance
+                studentIDManager.AdmissionID = admissionsID;
 
                 // Open the edit form or perform the edit action
-                EditStudent(studentName);
+                EditStudent(admissionsID);
             }
         }
-        private static void EditStudent(string studentName)
+
+        private static void EditStudent(int studentName)
         {
             // Implement the logic to edit the student
             // For example, open a new form with the student details
