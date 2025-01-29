@@ -3,6 +3,7 @@ using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using Krypton.Toolkit;
 using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -42,8 +43,16 @@ namespace CSIMS.Admissions
             // tabPage3.Enabled = false; // Disable the tab instead of locking it
             // tabPage4.Enabled = false; // Disable the tab instead of locking it
             controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetParRelationshipcmd, AdmiDetBehaviourLevelcmb, AdmiDetTransportcmd,
-                AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb);
+                AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb, AdmiDetResidStatcmb);
             
+            //AdmiDetFornametxt.Size = new System.Drawing.Size(200, 30); // Set the desired width and height
+            //AdmiDetFornametxt.Font = new Font("Arial", 12, FontStyle.Regular);
+            //AdmiDetFornametxt.ForeColor = Color.Black;
+            //AdmiDetFornametxt.BackColor = Color.White;
+            //AdmiDetFornametxt.BorderStyle = BorderStyle.FixedSingle;
+            //AdmiDetFornametxt.Padding = new Padding(5); // Optional: Add padding inside the textbox
+            
+
         }
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
@@ -267,51 +276,51 @@ namespace CSIMS.Admissions
             }
             var parameters = new StudentAdmissionParameters
             {
-                AddressLine1 = AdmiDetFAddr1txt,
-                AddressLine2 = AdmiDetFAddr2txt,
-                AdmissionNotes = AdmiDetParNotestxt,
-                AdoptionFlag = AdmiDetAdoptionFlagchk,
-                BehaviourLevel = AdmiDetBehaviourLevelcmb,
-                CanSchoolAdministerMeds = AdmiDetSchoolMedschk,
-                CanWalkHome = AdmiDetWalkomeFlagchk,
-                County = AdmiDetCountyCmb,
-                CreatedBy = AdmiDetFornametxt,
-                CustodyAgreement = AdmiDetECCusAgreechk,
-                DangerousStudent = AdmiDeDangerouschk,
-                DOB = AdmiDetDobdtp,
-                EmergencyCanPickUp = AdmiDetECNPickupchk,
-                EmergencyContactName = AdmiDetECNametxt,
-                EmergencyEmailAddress = AdmiDetECEmailtxt,
-                EmergencyRelationship = AdmiDetECRelationshipcmb,
-                EmergencyTelephoneNumber = AdmiDetEChoneNumberxt,
-                EmergencyWorkNumber = AdmiDetECWorknmbtxt,
-                Ethnicity = AdmiDetEthnicityCmb,
-                Forename = AdmiDetFornametxt,
-                Gender = AdmiDetGenderCmb,
-                Middlename = AdmiDetMidNmetxt,
-                ModeOfTransport = AdmiDetTransportcmd,
-                NameMediaAuth = AdmiDetSocialAuthchk,
-                Nationality = AdmiDetNatiocmb,
-                ParentContactNumber = AdmiDetParContactNumbertxt,
-                ParentalResponsibility = AdmiDetParResponsibilitychk,
-                ParentEmailAddress = AdmiDetParEmailAddresstxt,
-                ParentForename = AdmiDetParForeNametxt,
-                ParentsSeperated = AdmiDetParSepchk,
-                ParentSurname = AdmiDetParSurNametxt,
-                ParentMedicalConsent = AdmiDetECMedConcchk,
+                AddressLine1 = AdmiDetFAddr1txt.ToString(),
+                AddressLine2 = AdmiDetFAddr2txt.ToString(),
+                AdmissionNotes = AdmiDetParNotestxt.ToString(),
+                AdoptionFlag = ((int)AdmiDetAdoptionFlagchk.CheckState),
+                BehaviourLevel = AdmiDetBehaviourLevelcmb.SelectedText.ToString(),
+                CanSchoolAdministerMeds = ((int)AdmiDetSchoolMedschk.CheckState),
+                CanWalkHome = ((int)AdmiDetWalkomeFlagchk.CheckState),
+                County = AdmiDetCountyCmb.ToString(),
+                CreatedBy = AdmiDetFornametxt.ToString(),
+                CustodyAgreement = ((int)AdmiDetECCusAgreechk.CheckState),
+                DangerousStudent = ((int)AdmiDeDangerouschk.CheckState),
+                DOB = AdmiDetDobdtp.Value,
+                EmergencyCanPickUp = ((int)AdmiDetECNPickupchk.CheckState),
+                EmergencyContactName = AdmiDetECNametxt.ToString(),
+                EmergencyEmailAddress = AdmiDetECEmailtxt.ToString(),
+                EmergencyRelationship = AdmiDetECRelationshipcmb.ToString(),
+                EmergencyTelephoneNumber = AdmiDetEChoneNumberxt.ToString(),
+                EmergencyWorkNumber = AdmiDetECWorknmbtxt.ToString(),
+                Ethnicity = AdmiDetEthnicityCmb.ToString(),
+                Forename = AdmiDetFornametxt.ToString(),
+                Gender = AdmiDetGenderCmb.ToString(),
+                Middlename = AdmiDetMidNmetxt.ToString(),
+                ModeOfTransport = AdmiDetTransportcmd.ToString(),
+                NameMediaAuth = ((int)AdmiDetSocialAuthchk.CheckState),
+                Nationality = AdmiDetNatiocmb.ToString(),
+                ParentContactNumber = AdmiDetParContactNumbertxt.ToString(),
+                ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
+                ParentEmailAddress = AdmiDetParEmailAddresstxt.ToString(),
+                ParentForename = AdmiDetParForeNametxt.ToString(),
+                ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
+                ParentSurname = AdmiDetParSurNametxt.ToString(),
+                ParentMedicalConsent = ((int)AdmiDetECMedConcchk.CheckState),
                 PhotoLocation = "NEWLOCATION",
-                PhotoMediaAuth = AdmiDetSocialAuthchk,
-                PostalCode = AdmiDetPostalCodetxt,
-                PreferredName = AdmiDetPrefNametxt,
-                PreviousCustodyAgreement = AdmiDetECCusAgreechk,
-                PrimaryLanguage = AdmiDetPrimLangcmb,
-                Relationship = AdmiDetParRelationshipcmd,
-                Religion = AdmiDetReligionCmb,
-                SEN = AdmiDetSENchk,
-                SeriousMedicalFlag = AdmiDetMedCondichk,
-                SocialServiceFlag = AdmiDetSocialServicesFlagchk,
-                Surname = AdmiDetSurnametxt,
-                YPOnAntiDep = AdmiDetAntiDepchk
+                PhotoMediaAuth = ((int)AdmiDetSocialAuthchk.CheckState),
+                PostalCode = AdmiDetPostalCodetxt.ToString(),
+                PreferredName = AdmiDetPrefNametxt.ToString(),
+                PreviousCustodyAgreement = ((int)AdmiDetECCusAgreechk.CheckState),
+                PrimaryLanguage = AdmiDetPrimLangcmb.ToString(),
+                Relationship = AdmiDetParRelationshipcmd.ToString(),
+                Religion = AdmiDetReligionCmb.ToString(),
+                SEN = ((int)AdmiDetSENchk.CheckState),
+                SeriousMedicalFlag = ((int)AdmiDetMedCondichk.CheckState),
+                SocialServiceFlag = ((int)AdmiDetSocialServicesFlagchk.CheckState),
+                Surname = AdmiDetSurnametxt.ToString(),
+                YPOnAntiDep = ((int)AdmiDetAntiDepchk.CheckState)
             };
 
             admissionData.SubmitStudentAdmission(parameters);
@@ -364,6 +373,11 @@ namespace CSIMS.Admissions
                 KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
                     "Authorization Notice", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
             }
+        }
+
+        private void AdmiDetMidNmetxt_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

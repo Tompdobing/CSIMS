@@ -180,8 +180,8 @@ namespace CSIMS
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-      TestBuildForm testBuildForm = new TestBuildForm();
-            testBuildForm.ShowDialog();
+      NewAdmission newAdmission = new NewAdmission();
+            newAdmission.ShowDialog();
         }
 
         private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)

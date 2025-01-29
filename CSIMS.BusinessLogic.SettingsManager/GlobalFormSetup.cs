@@ -21,6 +21,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
             myForm.PaletteMode = PaletteMode.SparkleBlue;
+            myForm.Palette = customPalette;
             myForm.AutoScroll = true;
             SetFormPosition(myForm);
             //myForm.ShowScrollbars = true;
@@ -91,7 +92,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
             // Set padding and font for KryptonTextBox
             //customPalette.InputControlStyles.InputControlCommon.StateCommon.Content.Padding = new Padding(7);
-            //customPalette.InputControlStyles.InputControlCommon.StateCommon.Content.GetContentShortTextFont = new Font("Trebuchet MS", 12, FontStyle.Regular);
+            //customPalette.InputControlStyles.InputControlCommon.StateCommon.Content.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Regular);
         }
         public void SetTextBoxPadding(KryptonForm form)
         {
