@@ -167,10 +167,10 @@ namespace CSIMS.BusinessLogic.DataLayer
             // Validate required fields
             try
             {
-                if (string.IsNullOrWhiteSpace(parameters.Forename.Text) || string.IsNullOrWhiteSpace(parameters.Surname.Text) ||
-                    string.IsNullOrWhiteSpace(parameters.AddressLine1.Text) || string.IsNullOrWhiteSpace(parameters.PostalCode.Text) ||
-                    string.IsNullOrWhiteSpace(parameters.ParentForename.Text) || string.IsNullOrWhiteSpace(parameters.ParentSurname.Text) ||
-                    string.IsNullOrWhiteSpace(parameters.ParentContactNumber.Text) || parameters.DOB.Value == null)
+                if (string.IsNullOrWhiteSpace(parameters.Forename) || string.IsNullOrWhiteSpace(parameters.Surname) ||
+                    string.IsNullOrWhiteSpace(parameters.AddressLine1) || string.IsNullOrWhiteSpace(parameters.PostalCode) ||
+                    string.IsNullOrWhiteSpace(parameters.ParentForename) || string.IsNullOrWhiteSpace(parameters.ParentSurname) ||
+                    string.IsNullOrWhiteSpace(parameters.ParentContactNumber) || parameters.DOB == null)
                 {
                     KryptonMessageBox.Show("Please fill in all required fields.", "CSIMSHQ - Validation Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
                     return;
@@ -186,51 +186,51 @@ namespace CSIMS.BusinessLogic.DataLayer
                     {
                         var sqlParameters = new (string, SqlDbType, object)[]
                         {
-                            ("@AddressLine1", SqlDbType.NVarChar, parameters.AddressLine1.Text),
-                            ("@AddressLine2", SqlDbType.NVarChar, parameters.AddressLine2.Text),
-                            ("@AdmissionNotes", SqlDbType.NVarChar, parameters.AdmissionNotes.Text),
-                            ("@AdoptionFlag", SqlDbType.Int, parameters.AdoptionFlag.Checked ? 1 : 0),
-                            ("@BehaviourLevel", SqlDbType.NVarChar, parameters.BehaviourLevel.SelectedItem),
-                            ("@CanSchoolAdministerMeds", SqlDbType.Int, parameters.CanSchoolAdministerMeds.Checked ? 1 : 0),
-                            ("@CanWalkHome", SqlDbType.Int, parameters.CanWalkHome.Checked ? 1 : 0),
-                            ("@County", SqlDbType.NVarChar, parameters.County.SelectedItem),
-                            ("@CreatedBy", SqlDbType.NVarChar, parameters.CreatedBy.Text),
-                            ("@CustodyAgreement", SqlDbType.Int, parameters.CustodyAgreement.Checked ? 1 : 0),
-                            ("@DangerousStudent", SqlDbType.Int, parameters.DangerousStudent.Checked ? 1 : 0),
-                            ("@DateOfBirth", SqlDbType.Date, parameters.DOB.Value.ToShortDateString()),
-                            ("@EmergencyCanPickUp", SqlDbType.Int, parameters.EmergencyCanPickUp.Checked ? 1 : 0),
-                            ("@EmergencyContactName", SqlDbType.NVarChar, parameters.EmergencyContactName.Text),
-                            ("@EmergencyEmailAddress", SqlDbType.NVarChar, parameters.EmergencyEmailAddress.Text),
-                            ("@EmergencyRelationship", SqlDbType.NVarChar, parameters.EmergencyRelationship.SelectedItem),
-                            ("@EmergencyTelephoneNumber", SqlDbType.NVarChar, parameters.EmergencyTelephoneNumber.Text),
-                            ("@EmergencyWorkNumber", SqlDbType.NVarChar, parameters.EmergencyWorkNumber.Text),
-                            ("@Ethnicity", SqlDbType.NVarChar, parameters.Ethnicity.SelectedItem),
-                            ("@Forename", SqlDbType.NVarChar, parameters.Forename.Text),
-                            ("@Gender", SqlDbType.NVarChar, parameters.Gender.SelectedItem),
-                            ("@Middlename", SqlDbType.NVarChar, parameters.Middlename.Text),
-                            ("@ModeOfTransport", SqlDbType.NVarChar, parameters.ModeOfTransport.SelectedItem),
-                            ("@NameMediaAuth", SqlDbType.Int, parameters.NameMediaAuth.Checked ? 1 : 0),
-                            ("@Nationality", SqlDbType.NVarChar, parameters.Nationality.SelectedItem),
-                            ("@ParentContactNumber", SqlDbType.NVarChar, parameters.ParentContactNumber.Text),
-                            ("@ParentalResponsibility", SqlDbType.Int, parameters.ParentalResponsibility.Checked ? 1 : 0),
-                            ("@ParentEmailAddress", SqlDbType.NVarChar, parameters.ParentEmailAddress.Text),
-                            ("@ParentForename", SqlDbType.NVarChar, parameters.ParentForename.Text),
-                            ("@ParentsSeperated", SqlDbType.Int, parameters.ParentsSeperated.Checked ? 1 : 0),
-                            ("@ParentSurname", SqlDbType.NVarChar, parameters.ParentSurname.Text),
-                            ("@ParentMedicalConsent", SqlDbType.Int, parameters.ParentMedicalConsent.Checked ? 1 : 0),
+                            ("@AddressLine1", SqlDbType.NVarChar, parameters.AddressLine1),
+                            ("@AddressLine2", SqlDbType.NVarChar, parameters.AddressLine2),
+                            ("@AdmissionNotes", SqlDbType.NVarChar, parameters.AdmissionNotes),
+                            ("@AdoptionFlag", SqlDbType.Bit, parameters.AdoptionFlag != 0 ? 1 : 0),
+                            ("@BehaviourLevel", SqlDbType.NVarChar, parameters.BehaviourLevel),
+                            ("@CanSchoolAdministerMeds", SqlDbType.Bit , parameters.CanSchoolAdministerMeds != 0 ? 1 : 0),
+                            ("@CanWalkHome", SqlDbType.Int, parameters.CanWalkHome != 0 ? 1 : 0),
+                            ("@County", SqlDbType.NVarChar, parameters.County),
+                            ("@CreatedBy", SqlDbType.NVarChar, parameters.CreatedBy),
+                            ("@CustodyAgreement", SqlDbType.Int, parameters.CustodyAgreement != 0 ? 1 : 0),
+                            ("@DangerousStudent", SqlDbType.Int, parameters.DangerousStudent != 0 ? 1 : 0  ),
+                            ("@DateOfBirth", SqlDbType.Date, parameters.DOB.ToShortDateString()),
+                            ("@EmergencyCanPickUp", SqlDbType.Int, parameters.EmergencyCanPickUp != 0 ? 1 : 0),
+                            ("@EmergencyContactName", SqlDbType.NVarChar, parameters.EmergencyContactName),
+                            ("@EmergencyEmailAddress", SqlDbType.NVarChar, parameters.EmergencyEmailAddress),
+                            ("@EmergencyRelationship", SqlDbType.NVarChar, parameters.EmergencyRelationship),
+                            ("@EmergencyTelephoneNumber", SqlDbType.NVarChar, parameters.EmergencyTelephoneNumber),
+                            ("@EmergencyWorkNumber", SqlDbType.NVarChar, parameters.EmergencyWorkNumber),
+                            ("@Ethnicity", SqlDbType.NVarChar, parameters.Ethnicity),
+                            ("@Forename", SqlDbType.NVarChar, parameters.Forename),
+                            ("@Gender", SqlDbType.NVarChar, parameters.Gender),
+                            ("@Middlename", SqlDbType.NVarChar, parameters.Middlename),
+                            ("@ModeOfTransport", SqlDbType.NVarChar, parameters.ModeOfTransport),
+                            ("@NameMediaAuth", SqlDbType.Int, parameters.NameMediaAuth != 0 ? 1 : 0),
+                            ("@Nationality", SqlDbType.NVarChar, parameters.Nationality),
+                            ("@ParentContactNumber", SqlDbType.NVarChar, parameters.ParentContactNumber),
+                            ("@ParentalResponsibility", SqlDbType.Int, parameters.ParentalResponsibility != 0 ? 1 : 0),
+                            ("@ParentEmailAddress", SqlDbType.NVarChar, parameters.ParentEmailAddress),
+                            ("@ParentForename", SqlDbType.NVarChar, parameters.ParentForename),
+                            ("@ParentsSeperated", SqlDbType.Int, parameters.ParentsSeperated != 0 ? 1 : 0),
+                            ("@ParentSurname", SqlDbType.NVarChar, parameters.ParentSurname),
+                            ("@ParentMedicalConsent", SqlDbType.Int, parameters.ParentMedicalConsent != 0 ? 1 : 0),
                             ("@PhotoLocation", SqlDbType.NVarChar, parameters.PhotoLocation),
-                            ("@PhotoMediaAuth", SqlDbType.Int, parameters.PhotoMediaAuth.Checked ? 1 : 0),
-                            ("@PostalCode", SqlDbType.NVarChar, parameters.PostalCode.Text),
-                            ("@PreferredName", SqlDbType.NVarChar, parameters.PreferredName.Text),
-                            ("@PreviousCustodyAgreement", SqlDbType.Int, parameters.PreviousCustodyAgreement.Checked ? 1 : 0),
-                            ("@PrimaryLanguage", SqlDbType.NVarChar, parameters.PrimaryLanguage.Text),
-                            ("@Relationship", SqlDbType.NVarChar, parameters.Relationship.SelectedItem),
-                            ("@Religion", SqlDbType.NVarChar, parameters.Religion.SelectedItem),
-                            ("@SEN", SqlDbType.Int, parameters.SEN.Checked ? 1 : 0),
-                            ("@SeriousMedicalFlag", SqlDbType.Int, parameters.SeriousMedicalFlag.Checked ? 1 : 0),
-                            ("@SocialServiceFlag", SqlDbType.Int, parameters.SocialServiceFlag.Checked ? 1 : 0),
-                            ("@Surname", SqlDbType.NVarChar, parameters.Surname.Text),
-                            ("@YPOnAntiDep", SqlDbType.Int, parameters.YPOnAntiDep.Checked ? 1 : 0)
+                            ("@PhotoMediaAuth", SqlDbType.Int, parameters.PhotoMediaAuth != 0 ? 1 : 0),
+                            ("@PostalCode", SqlDbType.NVarChar, parameters.PostalCode),
+                            ("@PreferredName", SqlDbType.NVarChar, parameters.PreferredName),
+                            ("@PreviousCustodyAgreement", SqlDbType.Int, parameters.PreviousCustodyAgreement != 0 ? 1 : 0),
+                            ("@PrimaryLanguage", SqlDbType.NVarChar, parameters.PrimaryLanguage),
+                            ("@Relationship", SqlDbType.NVarChar, parameters.Relationship),
+                            ("@Religion", SqlDbType.NVarChar, parameters.Religion),
+                            ("@SEN", SqlDbType.Bit, parameters.SEN != 0 ? 1 : 0),
+                            ("@SeriousMedicalFlag", SqlDbType.Int, parameters.SeriousMedicalFlag != 0 ? 1 : 0),
+                            ("@SocialServiceFlag", SqlDbType.Int, parameters.SocialServiceFlag != 0 ? 1 : 0),
+                            ("@Surname", SqlDbType.NVarChar, parameters.Surname),
+                            ("@YPOnAntiDep", SqlDbType.Int, parameters.YPOnAntiDep != 0 ? 1 : 0)
                         };
 
                         foreach (var (name, type, value) in sqlParameters)
@@ -283,7 +283,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                         adapter.Fill(dt);
                         KDataGridview.DataSource = dt;
                     }
-
+                    //bl
                     // Add Edit button column if it doesn't already exist
                     if (!KDataGridview.Columns.Contains("EditButton"))
                     {

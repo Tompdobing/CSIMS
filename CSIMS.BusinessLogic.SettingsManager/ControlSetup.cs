@@ -188,13 +188,15 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// <param name="Religion">The combo box to populate with religion values.</param>
         /// <param name="Counties">The combo box to populate with county values.</param>
         /// <param name="EmergencyRelation">The combo box to populate with emergency relation values.</param>
+        /// <param name="Country">The combo box to populate with country values.</param>
+        /// <param name="ResidencyStatus">The combo box to populate with residency status values.</param>
         /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
         /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
         /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
         /// <exception cref="Exception">Thrown when a general error occurs.</exception>
         public void PopulateAdmissionsComboboxes(KryptonComboBox Gender, KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel,
-                                         KryptonComboBox TransportMode, KryptonComboBox Ethnicity, KryptonComboBox Language, KryptonComboBox Religion,
-                                         KryptonComboBox Counties, KryptonComboBox EmergencyRelation, KryptonComboBox Country)
+                                                 KryptonComboBox TransportMode, KryptonComboBox Ethnicity, KryptonComboBox Language, KryptonComboBox Religion,
+                                                 KryptonComboBox Counties, KryptonComboBox EmergencyRelation, KryptonComboBox Country, KryptonComboBox ResidencyStatus)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
@@ -206,14 +208,12 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 };
                 SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
 
-
                 Gender.Items.Add("");
                 while (sqlDataReader.Read())
                 {
                     Gender.Items.Add(sqlDataReader[0].ToString());
                 }
                 Gender.Sorted = true;
-
 
                 // Move to the next result set for Nationality
                 if (sqlDataReader.NextResult())
@@ -300,7 +300,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     {
                         Counties.Items.Add(sqlDataReader[0].ToString());
                     }
-                    Counties.Sorted = true; ;
+                    Counties.Sorted = true;
                 }
 
                 // Move to the next result set for EmergencyRelation
@@ -323,11 +323,21 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     }
                     Country.Sorted = true;
                 }
+
+                if (sqlDataReader.NextResult())
+                {
+                    ResidencyStatus.Items.Add("");
+                    while (sqlDataReader.Read())
+                    {
+                        ResidencyStatus.Items.Add(sqlDataReader[0].ToString());
+                    }
+                    ResidencyStatus.Sorted = true;
+                }
             }
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-            }
+             }
             finally
             {
                 scon.Close();
