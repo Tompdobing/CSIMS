@@ -32,6 +32,12 @@
             this.label5 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.kryptonComboBox1 = new Krypton.Toolkit.KryptonComboBox();
+            this.kryptonLabel49 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel48 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel47 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonTextBox1 = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetFAddr1txt = new Krypton.Toolkit.KryptonTextBox();
             this.AdmiDetSchoolMedschk = new Krypton.Toolkit.KryptonCheckBox();
             this.kryptonLabel43 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetSENchk = new Krypton.Toolkit.KryptonCheckBox();
@@ -62,7 +68,7 @@
             this.AdmiPersonDetTab = new System.Windows.Forms.TabPage();
             this.kryptonLabel46 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetResidStatcmb = new Krypton.Toolkit.KryptonComboBox();
-            this.kryptonDateTimePicker1 = new Krypton.Toolkit.KryptonDateTimePicker();
+            this.AdmiDetProStartxt = new Krypton.Toolkit.KryptonDateTimePicker();
             this.kryptonLabel45 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetDobdtp = new Krypton.Toolkit.KryptonDateTimePicker();
             this.AdmiDetPrefNametxt = new Krypton.Toolkit.KryptonTextBox();
@@ -87,31 +93,21 @@
             this.AdmiDetMidNmetxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiParGuardDetTab = new System.Windows.Forms.TabPage();
-            this.AdmiDetParForeNametxt = new System.Windows.Forms.TextBox();
-            this.kryptonLabel20 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetParNotestxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel19 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetParResponsibilitychk = new Krypton.Toolkit.KryptonCheckBox();
-            this.AdmiDetParRelationshipcmd = new Krypton.Toolkit.KryptonComboBox();
             this.kryptonLabel18 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel17 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetParEmailAddresstxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel16 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetParContactNumbertxt = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonLabel8 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetParSurNametxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel7 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiAddressDetTab = new System.Windows.Forms.TabPage();
+            this.AdmiDetCountyCmb = new Krypton.Toolkit.KryptonComboBox();
+            this.AdmiDetCitytxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetFAddr2txt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel15 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetPostalCodetxt = new Krypton.Toolkit.KryptonTextBox();
-            this.AdmiDetCountryCmb = new Krypton.Toolkit.KryptonComboBox();
             this.kryptonLabel14 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel13 = new Krypton.Toolkit.KryptonLabel();
-            this.AdmiDetCitytxt = new Krypton.Toolkit.KryptonTextBox();
-            this.AdmiDetCountyCmb = new Krypton.Toolkit.KryptonComboBox();
             this.kryptonLabel12 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel11 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel10 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiEmerContDetTab = new System.Windows.Forms.TabPage();
             this.kryptonLabel26 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetECNPickupchk = new Krypton.Toolkit.KryptonCheckBox();
@@ -136,14 +132,25 @@
             this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton3 = new System.Windows.Forms.ToolStripButton();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.AdmiDetFAddr1txt = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonTextBox1 = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonLabel47 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel48 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel10 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonTextBox2 = new Krypton.Toolkit.KryptonTextBox();
-            this.AdmiDetFAddr2txt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetCountryCmb = new Krypton.Toolkit.KryptonComboBox();
+            this.AdmiDetPostalCodetxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetParForeNametxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetParRelationshipcmd = new Krypton.Toolkit.KryptonComboBox();
+            this.AdmiDetParContactNumbertxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetParOccupDettxt = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonLabel50 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel51 = new Krypton.Toolkit.KryptonLabel();
+            this.AdmiDetParEmpNameDettxt = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonLabel52 = new Krypton.Toolkit.KryptonLabel();
+            this.AdmiDetParEmpAddrDettxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetParEmailAddresstxt = new Krypton.Toolkit.KryptonTextBox();
+            this.AdmiDetParAddrDettxt = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonLabel53 = new Krypton.Toolkit.KryptonLabel();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonComboBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetTransportcmd)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetBehaviourLevelcmb)).BeginInit();
             this.tabControl1.SuspendLayout();
@@ -155,15 +162,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetPrimLangcmb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetGenderCmb)).BeginInit();
             this.AdmiParGuardDetTab.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetParRelationshipcmd)).BeginInit();
             this.AdmiAddressDetTab.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountryCmb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountyCmb)).BeginInit();
             this.AdmiEmerContDetTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetECRelationshipcmb)).BeginInit();
             this.statusStrip1.SuspendLayout();
             this.kryptonToolStrip1.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountryCmb)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetParRelationshipcmd)).BeginInit();
             this.SuspendLayout();
             // 
             // label5
@@ -187,7 +194,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 55);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1410, 913);
+            this.panel1.Size = new System.Drawing.Size(1648, 913);
             this.panel1.TabIndex = 2;
             this.panel1.Click += new System.EventHandler(this.panel1_Click);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -195,6 +202,8 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.SystemColors.AppWorkspace;
+            this.groupBox1.Controls.Add(this.kryptonComboBox1);
+            this.groupBox1.Controls.Add(this.kryptonLabel49);
             this.groupBox1.Controls.Add(this.kryptonLabel48);
             this.groupBox1.Controls.Add(this.kryptonLabel47);
             this.groupBox1.Controls.Add(this.kryptonTextBox1);
@@ -219,8 +228,6 @@
             this.groupBox1.Controls.Add(this.AdmiDetAdoptionFlagchk);
             this.groupBox1.Controls.Add(this.kryptonLabel34);
             this.groupBox1.Controls.Add(this.AdmiDetBehaviourLevelcmb);
-            this.groupBox1.Controls.Add(this.kryptonLabel33);
-            this.groupBox1.Controls.Add(this.AdmiDetParSepchk);
             this.groupBox1.Controls.Add(this.kryptonLabel31);
             this.groupBox1.Controls.Add(this.AdmiDetSocialServicesFlagchk);
             this.groupBox1.Controls.Add(this.kryptonLabel30);
@@ -233,6 +240,103 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "&Additional Admission Details - Office Use Only!";
             this.groupBox1.Enter += new System.EventHandler(this.groupBox1_Enter_1);
+            // 
+            // kryptonComboBox1
+            // 
+            this.kryptonComboBox1.CueHint.CueHintText = "Applicant\'s County";
+            this.kryptonComboBox1.CueHint.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.kryptonComboBox1.DropDownWidth = 190;
+            this.kryptonComboBox1.IntegralHeight = false;
+            this.kryptonComboBox1.Location = new System.Drawing.Point(857, 251);
+            this.kryptonComboBox1.Name = "kryptonComboBox1";
+            this.kryptonComboBox1.Size = new System.Drawing.Size(248, 28);
+            this.kryptonComboBox1.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.kryptonComboBox1.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.kryptonComboBox1.StateCommon.ComboBox.Border.Width = 1;
+            this.kryptonComboBox1.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonComboBox1.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(1);
+            this.kryptonComboBox1.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.kryptonComboBox1.StateCommon.Item.Back.Color1 = System.Drawing.Color.Cyan;
+            this.kryptonComboBox1.TabIndex = 66;
+            this.kryptonComboBox1.ToolTipValues.CloseIntervalDelay = 10000;
+            this.kryptonComboBox1.ToolTipValues.Description = "Country in which the applicant resides";
+            this.kryptonComboBox1.ToolTipValues.EnableToolTips = true;
+            this.kryptonComboBox1.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // kryptonLabel49
+            // 
+            this.kryptonLabel49.Location = new System.Drawing.Point(762, 256);
+            this.kryptonLabel49.Name = "kryptonLabel49";
+            this.kryptonLabel49.Size = new System.Drawing.Size(89, 23);
+            this.kryptonLabel49.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel49.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel49.TabIndex = 65;
+            this.kryptonLabel49.Values.Text = "ComboBox";
+            // 
+            // kryptonLabel48
+            // 
+            this.kryptonLabel48.Location = new System.Drawing.Point(748, 211);
+            this.kryptonLabel48.Name = "kryptonLabel48";
+            this.kryptonLabel48.Size = new System.Drawing.Size(79, 23);
+            this.kryptonLabel48.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel48.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel48.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel48.TabIndex = 60;
+            this.kryptonLabel48.Values.Text = "NonMand";
+            // 
+            // kryptonLabel47
+            // 
+            this.kryptonLabel47.Location = new System.Drawing.Point(775, 171);
+            this.kryptonLabel47.Name = "kryptonLabel47";
+            this.kryptonLabel47.Size = new System.Drawing.Size(50, 23);
+            this.kryptonLabel47.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel47.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel47.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel47.TabIndex = 59;
+            this.kryptonLabel47.Values.Text = "Mand";
+            // 
+            // kryptonTextBox1
+            // 
+            this.kryptonTextBox1.CueHint.CueHintText = "Middle Names(s)";
+            this.kryptonTextBox1.Location = new System.Drawing.Point(851, 211);
+            this.kryptonTextBox1.Name = "kryptonTextBox1";
+            this.kryptonTextBox1.Size = new System.Drawing.Size(319, 34);
+            this.kryptonTextBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.kryptonTextBox1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.kryptonTextBox1.StateCommon.Border.Rounding = 0F;
+            this.kryptonTextBox1.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonTextBox1.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.kryptonTextBox1.TabIndex = 58;
+            this.kryptonTextBox1.ToolTipValues.CloseIntervalDelay = 10000;
+            this.kryptonTextBox1.ToolTipValues.Description = "This field not mandatory";
+            this.kryptonTextBox1.ToolTipValues.EnableToolTips = true;
+            this.kryptonTextBox1.ToolTipValues.Heading = "Non-Mandatory Field";
+            // 
+            // AdmiDetFAddr1txt
+            // 
+            this.AdmiDetFAddr1txt.CueHint.CueHintText = "Address Line 1";
+            this.AdmiDetFAddr1txt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetFAddr1txt.Location = new System.Drawing.Point(851, 171);
+            this.AdmiDetFAddr1txt.Name = "AdmiDetFAddr1txt";
+            this.AdmiDetFAddr1txt.Size = new System.Drawing.Size(325, 34);
+            this.AdmiDetFAddr1txt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetFAddr1txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetFAddr1txt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetFAddr1txt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetFAddr1txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetFAddr1txt.TabIndex = 31;
+            this.AdmiDetFAddr1txt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetFAddr1txt.ToolTipValues.Description = "This field is mandatory";
+            this.AdmiDetFAddr1txt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetFAddr1txt.ToolTipValues.Heading = "Mandatory Field";
+            this.AdmiDetFAddr1txt.TextChanged += new System.EventHandler(this.AdmiDetFAddr1txt_TextChanged);
             // 
             // AdmiDetSchoolMedschk
             // 
@@ -446,7 +550,7 @@
             // 
             // kryptonLabel33
             // 
-            this.kryptonLabel33.Location = new System.Drawing.Point(14, 140);
+            this.kryptonLabel33.Location = new System.Drawing.Point(650, 122);
             this.kryptonLabel33.Name = "kryptonLabel33";
             this.kryptonLabel33.Size = new System.Drawing.Size(153, 23);
             this.kryptonLabel33.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -458,7 +562,7 @@
             // AdmiDetParSepchk
             // 
             this.AdmiDetParSepchk.AutoCheck = false;
-            this.AdmiDetParSepchk.Location = new System.Drawing.Point(278, 150);
+            this.AdmiDetParSepchk.Location = new System.Drawing.Point(900, 132);
             this.AdmiDetParSepchk.Name = "AdmiDetParSepchk";
             this.AdmiDetParSepchk.Size = new System.Drawing.Size(19, 13);
             this.AdmiDetParSepchk.TabIndex = 36;
@@ -507,10 +611,10 @@
             // 
             this.tabControl1.Appearance = System.Windows.Forms.TabAppearance.Buttons;
             this.tabControl1.Controls.Add(this.AdmiPersonDetTab);
-            this.tabControl1.Controls.Add(this.AdmiParGuardDetTab);
             this.tabControl1.Controls.Add(this.AdmiAddressDetTab);
-            this.tabControl1.Controls.Add(this.AdmiEmerContDetTab);
+            this.tabControl1.Controls.Add(this.AdmiParGuardDetTab);
             this.tabControl1.Controls.Add(this.AdmiEducHistDetTab);
+            this.tabControl1.Controls.Add(this.AdmiEmerContDetTab);
             this.tabControl1.Location = new System.Drawing.Point(3, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -522,7 +626,7 @@
             this.AdmiPersonDetTab.BackColor = System.Drawing.SystemColors.Control;
             this.AdmiPersonDetTab.Controls.Add(this.kryptonLabel46);
             this.AdmiPersonDetTab.Controls.Add(this.AdmiDetResidStatcmb);
-            this.AdmiPersonDetTab.Controls.Add(this.kryptonDateTimePicker1);
+            this.AdmiPersonDetTab.Controls.Add(this.AdmiDetProStartxt);
             this.AdmiPersonDetTab.Controls.Add(this.kryptonLabel45);
             this.AdmiPersonDetTab.Controls.Add(this.AdmiDetDobdtp);
             this.AdmiPersonDetTab.Controls.Add(this.AdmiDetPrefNametxt);
@@ -555,7 +659,7 @@
             // 
             // kryptonLabel46
             // 
-            this.kryptonLabel46.Location = new System.Drawing.Point(34, 430);
+            this.kryptonLabel46.Location = new System.Drawing.Point(6, 430);
             this.kryptonLabel46.Name = "kryptonLabel46";
             this.kryptonLabel46.Size = new System.Drawing.Size(142, 23);
             this.kryptonLabel46.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -569,7 +673,7 @@
             this.AdmiDetResidStatcmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmiDetResidStatcmb.DropDownWidth = 190;
             this.AdmiDetResidStatcmb.IntegralHeight = false;
-            this.AdmiDetResidStatcmb.Location = new System.Drawing.Point(190, 430);
+            this.AdmiDetResidStatcmb.Location = new System.Drawing.Point(162, 430);
             this.AdmiDetResidStatcmb.Name = "AdmiDetResidStatcmb";
             this.AdmiDetResidStatcmb.Size = new System.Drawing.Size(319, 28);
             this.AdmiDetResidStatcmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -581,21 +685,21 @@
             this.AdmiDetResidStatcmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.AdmiDetResidStatcmb.TabIndex = 36;
             // 
-            // kryptonDateTimePicker1
+            // AdmiDetProStartxt
             // 
-            this.kryptonDateTimePicker1.CalendarTodayDate = new System.DateTime(2025, 1, 24, 0, 0, 0, 0);
-            this.kryptonDateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.kryptonDateTimePicker1.Location = new System.Drawing.Point(738, 34);
-            this.kryptonDateTimePicker1.Name = "kryptonDateTimePicker1";
-            this.kryptonDateTimePicker1.Size = new System.Drawing.Size(208, 27);
-            this.kryptonDateTimePicker1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.kryptonDateTimePicker1.StateCommon.Border.Color2 = System.Drawing.Color.White;
-            this.kryptonDateTimePicker1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            this.AdmiDetProStartxt.CalendarTodayDate = new System.DateTime(2025, 1, 24, 0, 0, 0, 0);
+            this.AdmiDetProStartxt.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.AdmiDetProStartxt.Location = new System.Drawing.Point(738, 34);
+            this.AdmiDetProStartxt.Name = "AdmiDetProStartxt";
+            this.AdmiDetProStartxt.Size = new System.Drawing.Size(208, 27);
+            this.AdmiDetProStartxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetProStartxt.StateCommon.Border.Color2 = System.Drawing.Color.White;
+            this.AdmiDetProStartxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.kryptonDateTimePicker1.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonDateTimePicker1.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
-            this.kryptonDateTimePicker1.TabIndex = 35;
+            this.AdmiDetProStartxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetProStartxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetProStartxt.TabIndex = 35;
             // 
             // kryptonLabel45
             // 
@@ -612,7 +716,7 @@
             // 
             this.AdmiDetDobdtp.CalendarTodayDate = new System.DateTime(2025, 1, 24, 0, 0, 0, 0);
             this.AdmiDetDobdtp.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.AdmiDetDobdtp.Location = new System.Drawing.Point(190, 235);
+            this.AdmiDetDobdtp.Location = new System.Drawing.Point(162, 235);
             this.AdmiDetDobdtp.Name = "AdmiDetDobdtp";
             this.AdmiDetDobdtp.Size = new System.Drawing.Size(319, 27);
             this.AdmiDetDobdtp.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -627,7 +731,7 @@
             // AdmiDetPrefNametxt
             // 
             this.AdmiDetPrefNametxt.CueHint.CueHintText = "Preferred Name";
-            this.AdmiDetPrefNametxt.Location = new System.Drawing.Point(190, 182);
+            this.AdmiDetPrefNametxt.Location = new System.Drawing.Point(162, 182);
             this.AdmiDetPrefNametxt.Name = "AdmiDetPrefNametxt";
             this.AdmiDetPrefNametxt.Size = new System.Drawing.Size(319, 34);
             this.AdmiDetPrefNametxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -646,7 +750,7 @@
             // 
             this.AdmiDetSurnametxt.CueHint.CueHintText = "Admission Surname";
             this.AdmiDetSurnametxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.AdmiDetSurnametxt.Location = new System.Drawing.Point(190, 124);
+            this.AdmiDetSurnametxt.Location = new System.Drawing.Point(162, 124);
             this.AdmiDetSurnametxt.Name = "AdmiDetSurnametxt";
             this.AdmiDetSurnametxt.Size = new System.Drawing.Size(319, 34);
             this.AdmiDetSurnametxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -665,7 +769,7 @@
             // 
             this.AdmiDetFornametxt.CueHint.CueHintText = "Admission Forname";
             this.AdmiDetFornametxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.AdmiDetFornametxt.Location = new System.Drawing.Point(190, 23);
+            this.AdmiDetFornametxt.Location = new System.Drawing.Point(162, 23);
             this.AdmiDetFornametxt.Name = "AdmiDetFornametxt";
             this.AdmiDetFornametxt.Size = new System.Drawing.Size(319, 34);
             this.AdmiDetFornametxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -682,7 +786,7 @@
             // 
             // kryptonLabel44
             // 
-            this.kryptonLabel44.Location = new System.Drawing.Point(77, 378);
+            this.kryptonLabel44.Location = new System.Drawing.Point(49, 378);
             this.kryptonLabel44.Name = "kryptonLabel44";
             this.kryptonLabel44.Size = new System.Drawing.Size(99, 23);
             this.kryptonLabel44.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -696,7 +800,7 @@
             this.AdmiDetNatiocmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmiDetNatiocmb.DropDownWidth = 190;
             this.AdmiDetNatiocmb.IntegralHeight = false;
-            this.AdmiDetNatiocmb.Location = new System.Drawing.Point(190, 378);
+            this.AdmiDetNatiocmb.Location = new System.Drawing.Point(162, 378);
             this.AdmiDetNatiocmb.Name = "AdmiDetNatiocmb";
             this.AdmiDetNatiocmb.Size = new System.Drawing.Size(319, 28);
             this.AdmiDetNatiocmb.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
@@ -769,7 +873,7 @@
             // 
             // kryptonLabel9
             // 
-            this.kryptonLabel9.Location = new System.Drawing.Point(304, 284);
+            this.kryptonLabel9.Location = new System.Drawing.Point(276, 284);
             this.kryptonLabel9.Name = "kryptonLabel9";
             this.kryptonLabel9.Size = new System.Drawing.Size(45, 23);
             this.kryptonLabel9.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -781,7 +885,7 @@
             // 
             // AdmiDetAgetxt
             // 
-            this.AdmiDetAgetxt.Location = new System.Drawing.Point(391, 278);
+            this.AdmiDetAgetxt.Location = new System.Drawing.Point(363, 278);
             this.AdmiDetAgetxt.Name = "AdmiDetAgetxt";
             this.AdmiDetAgetxt.Size = new System.Drawing.Size(118, 34);
             this.AdmiDetAgetxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -796,7 +900,7 @@
             // 
             // kryptonLabel32
             // 
-            this.kryptonLabel32.Location = new System.Drawing.Point(569, 254);
+            this.kryptonLabel32.Location = new System.Drawing.Point(607, 327);
             this.kryptonLabel32.Name = "kryptonLabel32";
             this.kryptonLabel32.Size = new System.Drawing.Size(149, 23);
             this.kryptonLabel32.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -807,7 +911,7 @@
             // 
             // kryptonLabel6
             // 
-            this.kryptonLabel6.Location = new System.Drawing.Point(41, 188);
+            this.kryptonLabel6.Location = new System.Drawing.Point(13, 188);
             this.kryptonLabel6.Name = "kryptonLabel6";
             this.kryptonLabel6.Size = new System.Drawing.Size(135, 23);
             this.kryptonLabel6.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -821,7 +925,7 @@
             this.AdmiDetPrimLangcmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmiDetPrimLangcmb.DropDownWidth = 190;
             this.AdmiDetPrimLangcmb.IntegralHeight = false;
-            this.AdmiDetPrimLangcmb.Location = new System.Drawing.Point(738, 255);
+            this.AdmiDetPrimLangcmb.Location = new System.Drawing.Point(776, 328);
             this.AdmiDetPrimLangcmb.Name = "AdmiDetPrimLangcmb";
             this.AdmiDetPrimLangcmb.Size = new System.Drawing.Size(319, 22);
             this.AdmiDetPrimLangcmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -835,7 +939,7 @@
             // 
             // kryptonLabel5
             // 
-            this.kryptonLabel5.Location = new System.Drawing.Point(104, 327);
+            this.kryptonLabel5.Location = new System.Drawing.Point(76, 327);
             this.kryptonLabel5.Name = "kryptonLabel5";
             this.kryptonLabel5.Size = new System.Drawing.Size(72, 23);
             this.kryptonLabel5.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -850,7 +954,7 @@
             this.AdmiDetGenderCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.AdmiDetGenderCmb.DropDownWidth = 190;
             this.AdmiDetGenderCmb.IntegralHeight = false;
-            this.AdmiDetGenderCmb.Location = new System.Drawing.Point(190, 327);
+            this.AdmiDetGenderCmb.Location = new System.Drawing.Point(162, 327);
             this.AdmiDetGenderCmb.Name = "AdmiDetGenderCmb";
             this.AdmiDetGenderCmb.Size = new System.Drawing.Size(319, 28);
             this.AdmiDetGenderCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
@@ -865,7 +969,7 @@
             // 
             // kryptonLabel4
             // 
-            this.kryptonLabel4.Location = new System.Drawing.Point(69, 237);
+            this.kryptonLabel4.Location = new System.Drawing.Point(41, 237);
             this.kryptonLabel4.Name = "kryptonLabel4";
             this.kryptonLabel4.Size = new System.Drawing.Size(107, 23);
             this.kryptonLabel4.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -877,7 +981,7 @@
             // 
             // kryptonLabel3
             // 
-            this.kryptonLabel3.Location = new System.Drawing.Point(88, 130);
+            this.kryptonLabel3.Location = new System.Drawing.Point(60, 130);
             this.kryptonLabel3.Name = "kryptonLabel3";
             this.kryptonLabel3.Size = new System.Drawing.Size(88, 23);
             this.kryptonLabel3.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -888,7 +992,7 @@
             // 
             // kryptonLabel2
             // 
-            this.kryptonLabel2.Location = new System.Drawing.Point(37, 76);
+            this.kryptonLabel2.Location = new System.Drawing.Point(9, 76);
             this.kryptonLabel2.Name = "kryptonLabel2";
             this.kryptonLabel2.Size = new System.Drawing.Size(139, 23);
             this.kryptonLabel2.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -900,7 +1004,7 @@
             // AdmiDetMidNmetxt
             // 
             this.AdmiDetMidNmetxt.CueHint.CueHintText = "Middle Names(s)";
-            this.AdmiDetMidNmetxt.Location = new System.Drawing.Point(190, 70);
+            this.AdmiDetMidNmetxt.Location = new System.Drawing.Point(162, 70);
             this.AdmiDetMidNmetxt.Name = "AdmiDetMidNmetxt";
             this.AdmiDetMidNmetxt.Size = new System.Drawing.Size(319, 34);
             this.AdmiDetMidNmetxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -919,7 +1023,7 @@
             // 
             // kryptonLabel1
             // 
-            this.kryptonLabel1.Location = new System.Drawing.Point(30, 29);
+            this.kryptonLabel1.Location = new System.Drawing.Point(2, 29);
             this.kryptonLabel1.Name = "kryptonLabel1";
             this.kryptonLabel1.Size = new System.Drawing.Size(141, 23);
             this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -929,61 +1033,36 @@
             // 
             // AdmiParGuardDetTab
             // 
-            this.AdmiParGuardDetTab.BackColor = System.Drawing.SystemColors.AppWorkspace;
+            this.AdmiParGuardDetTab.BackColor = System.Drawing.SystemColors.Control;
+            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel53);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParAddrDettxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParEmailAddresstxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParEmpAddrDettxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel52);
+            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel51);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParEmpNameDettxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel50);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParOccupDettxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParContactNumbertxt);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParRelationshipcmd);
             this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParForeNametxt);
-            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel20);
-            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParNotestxt);
             this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel19);
             this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParResponsibilitychk);
-            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParRelationshipcmd);
             this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel18);
             this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel17);
-            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParEmailAddresstxt);
             this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel16);
-            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParContactNumbertxt);
-            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel8);
-            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParSurNametxt);
             this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel7);
+            this.AdmiParGuardDetTab.Controls.Add(this.kryptonLabel33);
+            this.AdmiParGuardDetTab.Controls.Add(this.AdmiDetParSepchk);
             this.AdmiParGuardDetTab.Location = new System.Drawing.Point(4, 25);
             this.AdmiParGuardDetTab.Name = "AdmiParGuardDetTab";
             this.AdmiParGuardDetTab.Size = new System.Drawing.Size(1182, 492);
             this.AdmiParGuardDetTab.TabIndex = 2;
             this.AdmiParGuardDetTab.Text = "Parent / Guardian Details";
             // 
-            // AdmiDetParForeNametxt
-            // 
-            this.AdmiDetParForeNametxt.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetParForeNametxt.Location = new System.Drawing.Point(199, 13);
-            this.AdmiDetParForeNametxt.Name = "AdmiDetParForeNametxt";
-            this.AdmiDetParForeNametxt.Size = new System.Drawing.Size(235, 26);
-            this.AdmiDetParForeNametxt.TabIndex = 18;
-            // 
-            // kryptonLabel20
-            // 
-            this.kryptonLabel20.Location = new System.Drawing.Point(8, 342);
-            this.kryptonLabel20.Name = "kryptonLabel20";
-            this.kryptonLabel20.Size = new System.Drawing.Size(127, 23);
-            this.kryptonLabel20.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel20.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel20.TabIndex = 17;
-            this.kryptonLabel20.Values.Text = "&Parental Notes:";
-            // 
-            // AdmiDetParNotestxt
-            // 
-            this.AdmiDetParNotestxt.Location = new System.Drawing.Point(199, 333);
-            this.AdmiDetParNotestxt.Multiline = true;
-            this.AdmiDetParNotestxt.Name = "AdmiDetParNotestxt";
-            this.AdmiDetParNotestxt.Size = new System.Drawing.Size(681, 140);
-            this.AdmiDetParNotestxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParNotestxt.StateCommon.Border.Rounding = 6F;
-            this.AdmiDetParNotestxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetParNotestxt.TabIndex = 16;
-            // 
             // kryptonLabel19
             // 
-            this.kryptonLabel19.Location = new System.Drawing.Point(7, 284);
+            this.kryptonLabel19.Location = new System.Drawing.Point(55, 422);
             this.kryptonLabel19.Name = "kryptonLabel19";
             this.kryptonLabel19.Size = new System.Drawing.Size(187, 23);
             this.kryptonLabel19.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -993,40 +1072,25 @@
             // 
             // AdmiDetParResponsibilitychk
             // 
-            this.AdmiDetParResponsibilitychk.Location = new System.Drawing.Point(271, 294);
+            this.AdmiDetParResponsibilitychk.Location = new System.Drawing.Point(373, 432);
             this.AdmiDetParResponsibilitychk.Name = "AdmiDetParResponsibilitychk";
             this.AdmiDetParResponsibilitychk.Size = new System.Drawing.Size(19, 13);
             this.AdmiDetParResponsibilitychk.TabIndex = 14;
             this.AdmiDetParResponsibilitychk.Values.Text = "";
             // 
-            // AdmiDetParRelationshipcmd
-            // 
-            this.AdmiDetParRelationshipcmd.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.AdmiDetParRelationshipcmd.DropDownWidth = 190;
-            this.AdmiDetParRelationshipcmd.IntegralHeight = false;
-            this.AdmiDetParRelationshipcmd.Location = new System.Drawing.Point(199, 236);
-            this.AdmiDetParRelationshipcmd.Name = "AdmiDetParRelationshipcmd";
-            this.AdmiDetParRelationshipcmd.Size = new System.Drawing.Size(319, 22);
-            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.Rounding = 0F;
-            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.AdmiDetParRelationshipcmd.TabIndex = 13;
-            // 
             // kryptonLabel18
             // 
-            this.kryptonLabel18.Location = new System.Drawing.Point(8, 236);
+            this.kryptonLabel18.Location = new System.Drawing.Point(8, 72);
             this.kryptonLabel18.Name = "kryptonLabel18";
-            this.kryptonLabel18.Size = new System.Drawing.Size(109, 23);
+            this.kryptonLabel18.Size = new System.Drawing.Size(207, 23);
             this.kryptonLabel18.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
             this.kryptonLabel18.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel18.TabIndex = 12;
-            this.kryptonLabel18.Values.Text = "&Relationship:";
+            this.kryptonLabel18.Values.Text = "&Relationship To Applicant:";
             // 
             // kryptonLabel17
             // 
-            this.kryptonLabel17.Location = new System.Drawing.Point(7, 177);
+            this.kryptonLabel17.Location = new System.Drawing.Point(85, 169);
             this.kryptonLabel17.Name = "kryptonLabel17";
             this.kryptonLabel17.Size = new System.Drawing.Size(120, 23);
             this.kryptonLabel17.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -1034,91 +1098,39 @@
             this.kryptonLabel17.TabIndex = 9;
             this.kryptonLabel17.Values.Text = "Email &Address:";
             // 
-            // AdmiDetParEmailAddresstxt
-            // 
-            this.AdmiDetParEmailAddresstxt.Location = new System.Drawing.Point(199, 177);
-            this.AdmiDetParEmailAddresstxt.Name = "AdmiDetParEmailAddresstxt";
-            this.AdmiDetParEmailAddresstxt.Size = new System.Drawing.Size(319, 26);
-            this.AdmiDetParEmailAddresstxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Width = 1;
-            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
-            this.AdmiDetParEmailAddresstxt.TabIndex = 8;
-            // 
             // kryptonLabel16
             // 
-            this.kryptonLabel16.Location = new System.Drawing.Point(7, 122);
+            this.kryptonLabel16.Location = new System.Drawing.Point(85, 122);
             this.kryptonLabel16.Name = "kryptonLabel16";
             this.kryptonLabel16.Size = new System.Drawing.Size(126, 23);
             this.kryptonLabel16.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
             this.kryptonLabel16.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel16.TabIndex = 7;
-            this.kryptonLabel16.Values.Text = "Phone &Number:";
-            // 
-            // AdmiDetParContactNumbertxt
-            // 
-            this.AdmiDetParContactNumbertxt.Location = new System.Drawing.Point(199, 122);
-            this.AdmiDetParContactNumbertxt.Name = "AdmiDetParContactNumbertxt";
-            this.AdmiDetParContactNumbertxt.Size = new System.Drawing.Size(319, 26);
-            this.AdmiDetParContactNumbertxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParContactNumbertxt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetParContactNumbertxt.StateCommon.Border.Width = 1;
-            this.AdmiDetParContactNumbertxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetParContactNumbertxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
-            this.AdmiDetParContactNumbertxt.TabIndex = 6;
-            // 
-            // kryptonLabel8
-            // 
-            this.kryptonLabel8.Location = new System.Drawing.Point(7, 68);
-            this.kryptonLabel8.Name = "kryptonLabel8";
-            this.kryptonLabel8.Size = new System.Drawing.Size(135, 23);
-            this.kryptonLabel8.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel8.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel8.TabIndex = 5;
-            this.kryptonLabel8.Values.Text = "Parent &Surname:";
-            // 
-            // AdmiDetParSurNametxt
-            // 
-            this.AdmiDetParSurNametxt.Location = new System.Drawing.Point(199, 68);
-            this.AdmiDetParSurNametxt.Name = "AdmiDetParSurNametxt";
-            this.AdmiDetParSurNametxt.Size = new System.Drawing.Size(319, 26);
-            this.AdmiDetParSurNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetParSurNametxt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetParSurNametxt.StateCommon.Border.Width = 1;
-            this.AdmiDetParSurNametxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetParSurNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
-            this.AdmiDetParSurNametxt.TabIndex = 4;
+            this.kryptonLabel16.Values.Text = "Phone Number:";
             // 
             // kryptonLabel7
             // 
-            this.kryptonLabel7.Location = new System.Drawing.Point(7, 16);
+            this.kryptonLabel7.Location = new System.Drawing.Point(26, 22);
             this.kryptonLabel7.Name = "kryptonLabel7";
-            this.kryptonLabel7.Size = new System.Drawing.Size(145, 23);
+            this.kryptonLabel7.Size = new System.Drawing.Size(189, 23);
             this.kryptonLabel7.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
             this.kryptonLabel7.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel7.TabIndex = 3;
-            this.kryptonLabel7.Values.Text = "Parent &Forename:";
+            this.kryptonLabel7.Values.Text = "Parent/Guardian &Name:";
             // 
             // AdmiAddressDetTab
             // 
-            this.AdmiAddressDetTab.BackColor = System.Drawing.SystemColors.AppWorkspace;
+            this.AdmiAddressDetTab.BackColor = System.Drawing.SystemColors.Control;
+            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCountryCmb);
+            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetPostalCodetxt);
+            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCountyCmb);
+            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCitytxt);
             this.AdmiAddressDetTab.Controls.Add(this.AdmiDetFAddr2txt);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonTextBox2);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel10);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel15);
-            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetPostalCodetxt);
-            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCountryCmb);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel14);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel13);
-            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCitytxt);
-            this.AdmiAddressDetTab.Controls.Add(this.AdmiDetCountyCmb);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel12);
             this.AdmiAddressDetTab.Controls.Add(this.kryptonLabel11);
             this.AdmiAddressDetTab.Location = new System.Drawing.Point(4, 25);
@@ -1127,10 +1139,76 @@
             this.AdmiAddressDetTab.Size = new System.Drawing.Size(1182, 492);
             this.AdmiAddressDetTab.TabIndex = 1;
             this.AdmiAddressDetTab.Text = "Address Details";
+            this.AdmiAddressDetTab.Click += new System.EventHandler(this.AdmiAddressDetTab_Click);
+            // 
+            // AdmiDetCountyCmb
+            // 
+            this.AdmiDetCountyCmb.CueHint.CueHintText = "Applicant\'s County";
+            this.AdmiDetCountyCmb.CueHint.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCountyCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.AdmiDetCountyCmb.DropDownWidth = 190;
+            this.AdmiDetCountyCmb.IntegralHeight = false;
+            this.AdmiDetCountyCmb.Location = new System.Drawing.Point(147, 186);
+            this.AdmiDetCountyCmb.Name = "AdmiDetCountyCmb";
+            this.AdmiDetCountyCmb.Size = new System.Drawing.Size(248, 28);
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.Width = 1;
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(1);
+            this.AdmiDetCountyCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.AdmiDetCountyCmb.StateCommon.Item.Back.Color1 = System.Drawing.Color.Cyan;
+            this.AdmiDetCountyCmb.TabIndex = 64;
+            this.AdmiDetCountyCmb.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetCountyCmb.ToolTipValues.Description = "Country in which the applicant resides";
+            this.AdmiDetCountyCmb.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetCountyCmb.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetCitytxt
+            // 
+            this.AdmiDetCitytxt.CueHint.CueHintText = "City";
+            this.AdmiDetCitytxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetCitytxt.Location = new System.Drawing.Point(147, 129);
+            this.AdmiDetCitytxt.Name = "AdmiDetCitytxt";
+            this.AdmiDetCitytxt.Size = new System.Drawing.Size(248, 34);
+            this.AdmiDetCitytxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetCitytxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetCitytxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetCitytxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCitytxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetCitytxt.TabIndex = 63;
+            this.AdmiDetCitytxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetCitytxt.ToolTipValues.Description = "This field is mandatory";
+            this.AdmiDetCitytxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetCitytxt.ToolTipValues.Heading = "City which the applicant resides";
+            // 
+            // AdmiDetFAddr2txt
+            // 
+            this.AdmiDetFAddr2txt.CueHint.CueHintText = "Address Line 2";
+            this.AdmiDetFAddr2txt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetFAddr2txt.Location = new System.Drawing.Point(147, 72);
+            this.AdmiDetFAddr2txt.Name = "AdmiDetFAddr2txt";
+            this.AdmiDetFAddr2txt.Size = new System.Drawing.Size(425, 34);
+            this.AdmiDetFAddr2txt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetFAddr2txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetFAddr2txt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetFAddr2txt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetFAddr2txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetFAddr2txt.TabIndex = 62;
+            this.AdmiDetFAddr2txt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetFAddr2txt.ToolTipValues.Description = "This field is mandatory";
+            this.AdmiDetFAddr2txt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetFAddr2txt.ToolTipValues.Heading = "Mandatory Field";
             // 
             // kryptonLabel15
             // 
-            this.kryptonLabel15.Location = new System.Drawing.Point(6, 289);
+            this.kryptonLabel15.Location = new System.Drawing.Point(35, 243);
             this.kryptonLabel15.Name = "kryptonLabel15";
             this.kryptonLabel15.Size = new System.Drawing.Size(104, 23);
             this.kryptonLabel15.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -1139,37 +1217,9 @@
             this.kryptonLabel15.Values.Text = "&Postal Code:";
             this.kryptonLabel15.Click += new System.EventHandler(this.kryptonLabel15_Click);
             // 
-            // AdmiDetPostalCodetxt
-            // 
-            this.AdmiDetPostalCodetxt.Location = new System.Drawing.Point(181, 289);
-            this.AdmiDetPostalCodetxt.Name = "AdmiDetPostalCodetxt";
-            this.AdmiDetPostalCodetxt.Size = new System.Drawing.Size(319, 26);
-            this.AdmiDetPostalCodetxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetPostalCodetxt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetPostalCodetxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetPostalCodetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
-            this.AdmiDetPostalCodetxt.TabIndex = 12;
-            // 
-            // AdmiDetCountryCmb
-            // 
-            this.AdmiDetCountryCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.AdmiDetCountryCmb.DropDownWidth = 190;
-            this.AdmiDetCountryCmb.IntegralHeight = false;
-            this.AdmiDetCountryCmb.Location = new System.Drawing.Point(181, 231);
-            this.AdmiDetCountryCmb.Name = "AdmiDetCountryCmb";
-            this.AdmiDetCountryCmb.Size = new System.Drawing.Size(319, 22);
-            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.Rounding = 0F;
-            this.AdmiDetCountryCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.AdmiDetCountryCmb.TabIndex = 11;
-            // 
             // kryptonLabel14
             // 
-            this.kryptonLabel14.Location = new System.Drawing.Point(6, 231);
+            this.kryptonLabel14.Location = new System.Drawing.Point(63, 296);
             this.kryptonLabel14.Name = "kryptonLabel14";
             this.kryptonLabel14.Size = new System.Drawing.Size(76, 23);
             this.kryptonLabel14.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -1179,7 +1229,7 @@
             // 
             // kryptonLabel13
             // 
-            this.kryptonLabel13.Location = new System.Drawing.Point(6, 111);
+            this.kryptonLabel13.Location = new System.Drawing.Point(92, 135);
             this.kryptonLabel13.Name = "kryptonLabel13";
             this.kryptonLabel13.Size = new System.Drawing.Size(47, 23);
             this.kryptonLabel13.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -1187,37 +1237,9 @@
             this.kryptonLabel13.TabIndex = 9;
             this.kryptonLabel13.Values.Text = "&City:";
             // 
-            // AdmiDetCitytxt
-            // 
-            this.AdmiDetCitytxt.Location = new System.Drawing.Point(181, 111);
-            this.AdmiDetCitytxt.Name = "AdmiDetCitytxt";
-            this.AdmiDetCitytxt.Size = new System.Drawing.Size(319, 26);
-            this.AdmiDetCitytxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCitytxt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetCitytxt.StateCommon.Content.Font = new System.Drawing.Font("Trebuchet MS", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetCitytxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(4);
-            this.AdmiDetCitytxt.TabIndex = 8;
-            // 
-            // AdmiDetCountyCmb
-            // 
-            this.AdmiDetCountyCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.AdmiDetCountyCmb.DropDownWidth = 190;
-            this.AdmiDetCountyCmb.IntegralHeight = false;
-            this.AdmiDetCountyCmb.Location = new System.Drawing.Point(181, 187);
-            this.AdmiDetCountyCmb.Name = "AdmiDetCountyCmb";
-            this.AdmiDetCountyCmb.Size = new System.Drawing.Size(319, 22);
-            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetCountyCmb.StateCommon.ComboBox.Border.Rounding = 0F;
-            this.AdmiDetCountyCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
-            this.AdmiDetCountyCmb.TabIndex = 7;
-            // 
             // kryptonLabel12
             // 
-            this.kryptonLabel12.Location = new System.Drawing.Point(6, 187);
+            this.kryptonLabel12.Location = new System.Drawing.Point(70, 189);
             this.kryptonLabel12.Name = "kryptonLabel12";
             this.kryptonLabel12.Size = new System.Drawing.Size(69, 23);
             this.kryptonLabel12.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -1227,23 +1249,13 @@
             // 
             // kryptonLabel11
             // 
-            this.kryptonLabel11.Location = new System.Drawing.Point(6, 70);
+            this.kryptonLabel11.Location = new System.Drawing.Point(15, 78);
             this.kryptonLabel11.Name = "kryptonLabel11";
             this.kryptonLabel11.Size = new System.Drawing.Size(124, 23);
             this.kryptonLabel11.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
             this.kryptonLabel11.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonLabel11.TabIndex = 5;
             this.kryptonLabel11.Values.Text = "&Address Line 2:";
-            // 
-            // kryptonLabel10
-            // 
-            this.kryptonLabel10.Location = new System.Drawing.Point(6, 21);
-            this.kryptonLabel10.Name = "kryptonLabel10";
-            this.kryptonLabel10.Size = new System.Drawing.Size(124, 23);
-            this.kryptonLabel10.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel10.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel10.TabIndex = 3;
-            this.kryptonLabel10.Values.Text = "&Address Line 1:";
             // 
             // AdmiEmerContDetTab
             // 
@@ -1442,7 +1454,7 @@
             this.charlbl});
             this.statusStrip1.Location = new System.Drawing.Point(0, 891);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1410, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(1648, 22);
             this.statusStrip1.TabIndex = 20;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -1478,7 +1490,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1410, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1648, 31);
             this.kryptonToolStrip1.TabIndex = 19;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -1516,78 +1528,27 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1410, 55);
+            this.panel2.Size = new System.Drawing.Size(1648, 55);
             this.panel2.TabIndex = 3;
             this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
-            // AdmiDetFAddr1txt
+            // kryptonLabel10
             // 
-            this.AdmiDetFAddr1txt.CueHint.CueHintText = "Address Line 1";
-            this.AdmiDetFAddr1txt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.AdmiDetFAddr1txt.Location = new System.Drawing.Point(851, 171);
-            this.AdmiDetFAddr1txt.Name = "AdmiDetFAddr1txt";
-            this.AdmiDetFAddr1txt.Size = new System.Drawing.Size(325, 34);
-            this.AdmiDetFAddr1txt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.AdmiDetFAddr1txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetFAddr1txt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetFAddr1txt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetFAddr1txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
-            this.AdmiDetFAddr1txt.TabIndex = 31;
-            this.AdmiDetFAddr1txt.ToolTipValues.Description = "This field is mandatory";
-            this.AdmiDetFAddr1txt.ToolTipValues.EnableToolTips = true;
-            this.AdmiDetFAddr1txt.ToolTipValues.Heading = "Mandatory Field";
-            this.AdmiDetFAddr1txt.ToolTipValues.ToolTipStyle = Krypton.Toolkit.LabelStyle.KeyTip;
-            // 
-            // kryptonTextBox1
-            // 
-            this.kryptonTextBox1.CueHint.CueHintText = "Middle Names(s)";
-            this.kryptonTextBox1.Location = new System.Drawing.Point(851, 211);
-            this.kryptonTextBox1.Name = "kryptonTextBox1";
-            this.kryptonTextBox1.Size = new System.Drawing.Size(319, 34);
-            this.kryptonTextBox1.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.kryptonTextBox1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.kryptonTextBox1.StateCommon.Border.Rounding = 0F;
-            this.kryptonTextBox1.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonTextBox1.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
-            this.kryptonTextBox1.TabIndex = 58;
-            this.kryptonTextBox1.ToolTipValues.CloseIntervalDelay = 10000;
-            this.kryptonTextBox1.ToolTipValues.Description = "This field not mandatory";
-            this.kryptonTextBox1.ToolTipValues.EnableToolTips = true;
-            this.kryptonTextBox1.ToolTipValues.Heading = "Non-Mandatory Field";
-            // 
-            // kryptonLabel47
-            // 
-            this.kryptonLabel47.Location = new System.Drawing.Point(775, 171);
-            this.kryptonLabel47.Name = "kryptonLabel47";
-            this.kryptonLabel47.Size = new System.Drawing.Size(50, 23);
-            this.kryptonLabel47.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel47.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel47.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel47.TabIndex = 59;
-            this.kryptonLabel47.Values.Text = "Mand";
-            // 
-            // kryptonLabel48
-            // 
-            this.kryptonLabel48.Location = new System.Drawing.Point(748, 211);
-            this.kryptonLabel48.Name = "kryptonLabel48";
-            this.kryptonLabel48.Size = new System.Drawing.Size(79, 23);
-            this.kryptonLabel48.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel48.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel48.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel48.TabIndex = 60;
-            this.kryptonLabel48.Values.Text = "NonMand";
+            this.kryptonLabel10.Location = new System.Drawing.Point(15, 26);
+            this.kryptonLabel10.Name = "kryptonLabel10";
+            this.kryptonLabel10.Size = new System.Drawing.Size(124, 23);
+            this.kryptonLabel10.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel10.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel10.TabIndex = 3;
+            this.kryptonLabel10.Values.Text = "&Address Line 1:";
             // 
             // kryptonTextBox2
             // 
             this.kryptonTextBox2.CueHint.CueHintText = "Address Line 1";
             this.kryptonTextBox2.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.kryptonTextBox2.Location = new System.Drawing.Point(181, 15);
+            this.kryptonTextBox2.Location = new System.Drawing.Point(147, 20);
             this.kryptonTextBox2.Name = "kryptonTextBox2";
-            this.kryptonTextBox2.Size = new System.Drawing.Size(325, 34);
+            this.kryptonTextBox2.Size = new System.Drawing.Size(425, 34);
             this.kryptonTextBox2.StateCommon.Border.Color1 = System.Drawing.Color.Black;
             this.kryptonTextBox2.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
@@ -1596,37 +1557,268 @@
             this.kryptonTextBox2.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.kryptonTextBox2.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
             this.kryptonTextBox2.TabIndex = 61;
+            this.kryptonTextBox2.ToolTipValues.CloseIntervalDelay = 10000;
             this.kryptonTextBox2.ToolTipValues.Description = "This field is mandatory";
             this.kryptonTextBox2.ToolTipValues.EnableToolTips = true;
             this.kryptonTextBox2.ToolTipValues.Heading = "Mandatory Field";
-            this.kryptonTextBox2.ToolTipValues.ToolTipStyle = Krypton.Toolkit.LabelStyle.KeyTip;
             // 
-            // AdmiDetFAddr2txt
+            // AdmiDetCountryCmb
             // 
-            this.AdmiDetFAddr2txt.CueHint.CueHintText = "Address Line 1";
-            this.AdmiDetFAddr2txt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.AdmiDetFAddr2txt.Location = new System.Drawing.Point(181, 64);
-            this.AdmiDetFAddr2txt.Name = "AdmiDetFAddr2txt";
-            this.AdmiDetFAddr2txt.Size = new System.Drawing.Size(325, 34);
-            this.AdmiDetFAddr2txt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
-            this.AdmiDetFAddr2txt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            this.AdmiDetCountryCmb.CueHint.CueHintText = "Applicant\'s Country";
+            this.AdmiDetCountryCmb.CueHint.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCountryCmb.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.AdmiDetCountryCmb.DropDownWidth = 190;
+            this.AdmiDetCountryCmb.IntegralHeight = false;
+            this.AdmiDetCountryCmb.Location = new System.Drawing.Point(145, 293);
+            this.AdmiDetCountryCmb.Name = "AdmiDetCountryCmb";
+            this.AdmiDetCountryCmb.Size = new System.Drawing.Size(248, 28);
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
             | Krypton.Toolkit.PaletteDrawBorders.Left) 
             | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.AdmiDetFAddr2txt.StateCommon.Border.Rounding = 0F;
-            this.AdmiDetFAddr2txt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AdmiDetFAddr2txt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
-            this.AdmiDetFAddr2txt.TabIndex = 62;
-            this.AdmiDetFAddr2txt.ToolTipValues.Description = "This field is mandatory";
-            this.AdmiDetFAddr2txt.ToolTipValues.EnableToolTips = true;
-            this.AdmiDetFAddr2txt.ToolTipValues.Heading = "Mandatory Field";
-            this.AdmiDetFAddr2txt.ToolTipValues.ToolTipStyle = Krypton.Toolkit.LabelStyle.KeyTip;
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Border.Width = 1;
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(1);
+            this.AdmiDetCountryCmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.AdmiDetCountryCmb.StateCommon.Item.Back.Color1 = System.Drawing.Color.Cyan;
+            this.AdmiDetCountryCmb.TabIndex = 67;
+            this.AdmiDetCountryCmb.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetCountryCmb.ToolTipValues.Description = "Country in which the applicant resides";
+            this.AdmiDetCountryCmb.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetCountryCmb.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetPostalCodetxt
+            // 
+            this.AdmiDetPostalCodetxt.CueHint.CueHintText = "Postal Code ";
+            this.AdmiDetPostalCodetxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetPostalCodetxt.Location = new System.Drawing.Point(147, 237);
+            this.AdmiDetPostalCodetxt.Name = "AdmiDetPostalCodetxt";
+            this.AdmiDetPostalCodetxt.Size = new System.Drawing.Size(325, 34);
+            this.AdmiDetPostalCodetxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetPostalCodetxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetPostalCodetxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetPostalCodetxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetPostalCodetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetPostalCodetxt.TabIndex = 65;
+            this.AdmiDetPostalCodetxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetPostalCodetxt.ToolTipValues.Description = "The postalcode of the applicant.";
+            this.AdmiDetPostalCodetxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetPostalCodetxt.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetParForeNametxt
+            // 
+            this.AdmiDetParForeNametxt.CueHint.CueHintText = "Parent/Guardian Name";
+            this.AdmiDetParForeNametxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParForeNametxt.Location = new System.Drawing.Point(247, 16);
+            this.AdmiDetParForeNametxt.Name = "AdmiDetParForeNametxt";
+            this.AdmiDetParForeNametxt.Size = new System.Drawing.Size(384, 34);
+            this.AdmiDetParForeNametxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParForeNametxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParForeNametxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParForeNametxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParForeNametxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParForeNametxt.TabIndex = 32;
+            this.AdmiDetParForeNametxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParForeNametxt.ToolTipValues.Description = "This field is mandatory";
+            this.AdmiDetParForeNametxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParForeNametxt.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetParRelationshipcmd
+            // 
+            this.AdmiDetParRelationshipcmd.CueHint.CueHintText = "Relationship to Applicant";
+            this.AdmiDetParRelationshipcmd.CueHint.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParRelationshipcmd.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.AdmiDetParRelationshipcmd.DropDownWidth = 190;
+            this.AdmiDetParRelationshipcmd.IntegralHeight = false;
+            this.AdmiDetParRelationshipcmd.Location = new System.Drawing.Point(247, 68);
+            this.AdmiDetParRelationshipcmd.Name = "AdmiDetParRelationshipcmd";
+            this.AdmiDetParRelationshipcmd.Size = new System.Drawing.Size(248, 28);
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Border.Width = 1;
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Content.Padding = new System.Windows.Forms.Padding(1);
+            this.AdmiDetParRelationshipcmd.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
+            this.AdmiDetParRelationshipcmd.StateCommon.Item.Back.Color1 = System.Drawing.Color.Cyan;
+            this.AdmiDetParRelationshipcmd.TabIndex = 67;
+            this.AdmiDetParRelationshipcmd.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParRelationshipcmd.ToolTipValues.Description = "Parent/Guardians relationship to applicant";
+            this.AdmiDetParRelationshipcmd.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParRelationshipcmd.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetParContactNumbertxt
+            // 
+            this.AdmiDetParContactNumbertxt.CueHint.CueHintText = "Parent/Guardian Phone Number";
+            this.AdmiDetParContactNumbertxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParContactNumbertxt.Location = new System.Drawing.Point(247, 114);
+            this.AdmiDetParContactNumbertxt.Name = "AdmiDetParContactNumbertxt";
+            this.AdmiDetParContactNumbertxt.Size = new System.Drawing.Size(294, 34);
+            this.AdmiDetParContactNumbertxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParContactNumbertxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParContactNumbertxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParContactNumbertxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParContactNumbertxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParContactNumbertxt.TabIndex = 67;
+            this.AdmiDetParContactNumbertxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParContactNumbertxt.ToolTipValues.Description = "Parent/Guardian Phone Number";
+            this.AdmiDetParContactNumbertxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParContactNumbertxt.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // AdmiDetParOccupDettxt
+            // 
+            this.AdmiDetParOccupDettxt.CueHint.CueHintText = "Parent/Guardian Occupation";
+            this.AdmiDetParOccupDettxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParOccupDettxt.Location = new System.Drawing.Point(247, 226);
+            this.AdmiDetParOccupDettxt.Name = "AdmiDetParOccupDettxt";
+            this.AdmiDetParOccupDettxt.Size = new System.Drawing.Size(384, 34);
+            this.AdmiDetParOccupDettxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParOccupDettxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParOccupDettxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParOccupDettxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParOccupDettxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParOccupDettxt.TabIndex = 68;
+            this.AdmiDetParOccupDettxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParOccupDettxt.ToolTipValues.Description = "Parent/Guardian Occupation";
+            this.AdmiDetParOccupDettxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParOccupDettxt.ToolTipValues.Heading = "Non-Mandatory Field";
+            // 
+            // kryptonLabel50
+            // 
+            this.kryptonLabel50.Location = new System.Drawing.Point(110, 232);
+            this.kryptonLabel50.Name = "kryptonLabel50";
+            this.kryptonLabel50.Size = new System.Drawing.Size(101, 23);
+            this.kryptonLabel50.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel50.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel50.TabIndex = 69;
+            this.kryptonLabel50.Values.Text = "&Occupation:";
+            // 
+            // kryptonLabel51
+            // 
+            this.kryptonLabel51.Location = new System.Drawing.Point(85, 281);
+            this.kryptonLabel51.Name = "kryptonLabel51";
+            this.kryptonLabel51.Size = new System.Drawing.Size(134, 23);
+            this.kryptonLabel51.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel51.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel51.TabIndex = 71;
+            this.kryptonLabel51.Values.Text = "&Employer Name:";
+            // 
+            // AdmiDetParEmpNameDettxt
+            // 
+            this.AdmiDetParEmpNameDettxt.CueHint.CueHintText = "Parent/Guardian Employer Name";
+            this.AdmiDetParEmpNameDettxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParEmpNameDettxt.Location = new System.Drawing.Point(247, 275);
+            this.AdmiDetParEmpNameDettxt.Name = "AdmiDetParEmpNameDettxt";
+            this.AdmiDetParEmpNameDettxt.Size = new System.Drawing.Size(384, 34);
+            this.AdmiDetParEmpNameDettxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParEmpNameDettxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParEmpNameDettxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParEmpNameDettxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParEmpNameDettxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParEmpNameDettxt.TabIndex = 70;
+            this.AdmiDetParEmpNameDettxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParEmpNameDettxt.ToolTipValues.Description = "Parent/Guardian Employer Name";
+            this.AdmiDetParEmpNameDettxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParEmpNameDettxt.ToolTipValues.Heading = "Non-Mandatory Field";
+            // 
+            // kryptonLabel52
+            // 
+            this.kryptonLabel52.Location = new System.Drawing.Point(64, 345);
+            this.kryptonLabel52.Name = "kryptonLabel52";
+            this.kryptonLabel52.Size = new System.Drawing.Size(155, 23);
+            this.kryptonLabel52.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel52.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel52.TabIndex = 72;
+            this.kryptonLabel52.Values.Text = "&Employer Address*:";
+            // 
+            // AdmiDetParEmpAddrDettxt
+            // 
+            this.AdmiDetParEmpAddrDettxt.CueHint.CueHintText = "Parent/Guardian Employer Address";
+            this.AdmiDetParEmpAddrDettxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParEmpAddrDettxt.Location = new System.Drawing.Point(247, 324);
+            this.AdmiDetParEmpAddrDettxt.Multiline = true;
+            this.AdmiDetParEmpAddrDettxt.Name = "AdmiDetParEmpAddrDettxt";
+            this.AdmiDetParEmpAddrDettxt.Size = new System.Drawing.Size(304, 92);
+            this.AdmiDetParEmpAddrDettxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParEmpAddrDettxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParEmpAddrDettxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParEmpAddrDettxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParEmpAddrDettxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParEmpAddrDettxt.TabIndex = 73;
+            this.AdmiDetParEmpAddrDettxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParEmpAddrDettxt.ToolTipValues.Description = "Parent/Guardian Employer Address";
+            this.AdmiDetParEmpAddrDettxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParEmpAddrDettxt.ToolTipValues.Heading = "Non-Mandatory Field";
+            // 
+            // AdmiDetParEmailAddresstxt
+            // 
+            this.AdmiDetParEmailAddresstxt.CueHint.CueHintText = "Parent/Guardian Email Address";
+            this.AdmiDetParEmailAddresstxt.Location = new System.Drawing.Point(247, 169);
+            this.AdmiDetParEmailAddresstxt.Name = "AdmiDetParEmailAddresstxt";
+            this.AdmiDetParEmailAddresstxt.Size = new System.Drawing.Size(384, 34);
+            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParEmailAddresstxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParEmailAddresstxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParEmailAddresstxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParEmailAddresstxt.TabIndex = 67;
+            this.AdmiDetParEmailAddresstxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParEmailAddresstxt.ToolTipValues.Description = "This field not mandatory";
+            this.AdmiDetParEmailAddresstxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParEmailAddresstxt.ToolTipValues.Heading = "Parent/Guardian Email Address";
+            // 
+            // AdmiDetParAddrDettxt
+            // 
+            this.AdmiDetParAddrDettxt.CueHint.CueHintText = "Parent/Guardian Address";
+            this.AdmiDetParAddrDettxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
+            this.AdmiDetParAddrDettxt.Location = new System.Drawing.Point(808, 16);
+            this.AdmiDetParAddrDettxt.Multiline = true;
+            this.AdmiDetParAddrDettxt.Name = "AdmiDetParAddrDettxt";
+            this.AdmiDetParAddrDettxt.Size = new System.Drawing.Size(363, 92);
+            this.AdmiDetParAddrDettxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
+            this.AdmiDetParAddrDettxt.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.AdmiDetParAddrDettxt.StateCommon.Border.Rounding = 0F;
+            this.AdmiDetParAddrDettxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AdmiDetParAddrDettxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(5);
+            this.AdmiDetParAddrDettxt.TabIndex = 74;
+            this.AdmiDetParAddrDettxt.ToolTipValues.CloseIntervalDelay = 10000;
+            this.AdmiDetParAddrDettxt.ToolTipValues.Description = "Parent/Guardian Address";
+            this.AdmiDetParAddrDettxt.ToolTipValues.EnableToolTips = true;
+            this.AdmiDetParAddrDettxt.ToolTipValues.Heading = "Mandatory Field";
+            // 
+            // kryptonLabel53
+            // 
+            this.kryptonLabel53.Location = new System.Drawing.Point(702, 16);
+            this.kryptonLabel53.Name = "kryptonLabel53";
+            this.kryptonLabel53.Size = new System.Drawing.Size(81, 23);
+            this.kryptonLabel53.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel53.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel53.TabIndex = 75;
+            this.kryptonLabel53.Values.Text = "&Address*:";
             // 
             // NewAdmissionsImproved
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.ClientSize = new System.Drawing.Size(1427, 897);
+            this.ClientSize = new System.Drawing.Size(1665, 897);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "NewAdmissionsImproved";
@@ -1637,6 +1829,7 @@
             this.panel1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonComboBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetTransportcmd)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetBehaviourLevelcmb)).EndInit();
             this.tabControl1.ResumeLayout(false);
@@ -1650,10 +1843,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetGenderCmb)).EndInit();
             this.AdmiParGuardDetTab.ResumeLayout(false);
             this.AdmiParGuardDetTab.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetParRelationshipcmd)).EndInit();
             this.AdmiAddressDetTab.ResumeLayout(false);
             this.AdmiAddressDetTab.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountryCmb)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountyCmb)).EndInit();
             this.AdmiEmerContDetTab.ResumeLayout(false);
             this.AdmiEmerContDetTab.PerformLayout();
@@ -1664,6 +1855,8 @@
             this.kryptonToolStrip1.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetCountryCmb)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiDetParRelationshipcmd)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -1697,28 +1890,16 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel1;
         private System.Windows.Forms.TabPage AdmiAddressDetTab;
         private Krypton.Toolkit.KryptonLabel kryptonLabel15;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetPostalCodetxt;
-        private Krypton.Toolkit.KryptonComboBox AdmiDetCountryCmb;
         private Krypton.Toolkit.KryptonLabel kryptonLabel14;
         private Krypton.Toolkit.KryptonLabel kryptonLabel13;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetCitytxt;
-        private Krypton.Toolkit.KryptonComboBox AdmiDetCountyCmb;
         private Krypton.Toolkit.KryptonLabel kryptonLabel12;
         private Krypton.Toolkit.KryptonLabel kryptonLabel11;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel10;
         private System.Windows.Forms.TabPage AdmiParGuardDetTab;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel20;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetParNotestxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel19;
         private Krypton.Toolkit.KryptonCheckBox AdmiDetParResponsibilitychk;
-        private Krypton.Toolkit.KryptonComboBox AdmiDetParRelationshipcmd;
         private Krypton.Toolkit.KryptonLabel kryptonLabel18;
         private Krypton.Toolkit.KryptonLabel kryptonLabel17;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetParEmailAddresstxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel16;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetParContactNumbertxt;
-        private Krypton.Toolkit.KryptonLabel kryptonLabel8;
-        private Krypton.Toolkit.KryptonTextBox AdmiDetParSurNametxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel7;
         private System.Windows.Forms.TabPage AdmiEmerContDetTab;
         private Krypton.Toolkit.KryptonLabel kryptonLabel27;
@@ -1766,12 +1947,11 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel44;
         private Krypton.Toolkit.KryptonComboBox AdmiDetNatiocmb;
         private System.Windows.Forms.ToolStripButton toolStripButton3;
-        private System.Windows.Forms.TextBox AdmiDetParForeNametxt;
         private Krypton.Toolkit.KryptonTextBox AdmiDetFornametxt;
         private Krypton.Toolkit.KryptonTextBox AdmiDetSurnametxt;
         private Krypton.Toolkit.KryptonTextBox AdmiDetPrefNametxt;
         private Krypton.Toolkit.KryptonDateTimePicker AdmiDetDobdtp;
-        private Krypton.Toolkit.KryptonDateTimePicker kryptonDateTimePicker1;
+        private Krypton.Toolkit.KryptonDateTimePicker AdmiDetProStartxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel45;
         private Krypton.Toolkit.KryptonLabel kryptonLabel46;
         private Krypton.Toolkit.KryptonComboBox AdmiDetResidStatcmb;
@@ -1781,6 +1961,25 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel47;
         private Krypton.Toolkit.KryptonTextBox kryptonTextBox1;
         private Krypton.Toolkit.KryptonTextBox AdmiDetFAddr2txt;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetCitytxt;
+        private Krypton.Toolkit.KryptonComboBox AdmiDetCountyCmb;
+        private Krypton.Toolkit.KryptonComboBox kryptonComboBox1;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel49;
+        private Krypton.Toolkit.KryptonComboBox AdmiDetCountryCmb;
         private Krypton.Toolkit.KryptonTextBox kryptonTextBox2;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel10;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetPostalCodetxt;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParForeNametxt;
+        private Krypton.Toolkit.KryptonComboBox AdmiDetParRelationshipcmd;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParContactNumbertxt;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel50;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParOccupDettxt;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel51;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParEmpNameDettxt;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParEmpAddrDettxt;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel52;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel53;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParAddrDettxt;
+        private Krypton.Toolkit.KryptonTextBox AdmiDetParEmailAddresstxt;
     }
 }

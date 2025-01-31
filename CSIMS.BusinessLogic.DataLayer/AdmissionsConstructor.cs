@@ -43,8 +43,10 @@ namespace CSIMS.BusinessLogic.DataLayer
         public string PreferredName { get; set; }
         public int PreviousCustodyAgreement { get; set; }
         public string PrimaryLanguage { get; set; }
+        public DateTime ProposedStartDate {  get; set; }
         public string Relationship { get; set; }
         public string Religion { get; set; }
+        public string ResidencyStatus { get; set; }
         public int SEN { get; set; }
         public int SeriousMedicalFlag { get; set; }
         public int SocialServiceFlag { get; set; }

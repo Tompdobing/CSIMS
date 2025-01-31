@@ -37,6 +37,7 @@ namespace CSIMS.Admissions
         {
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
+            GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
@@ -44,7 +45,7 @@ namespace CSIMS.Admissions
             // tabPage4.Enabled = false; // Disable the tab instead of locking it
             controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetParRelationshipcmd, AdmiDetBehaviourLevelcmb, AdmiDetTransportcmd,
                 AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb, AdmiDetResidStatcmb);
-            
+            AdmiDetPostalCodetxt.MaxLength = 8;
             //AdmiDetFornametxt.Size = new System.Drawing.Size(200, 30); // Set the desired width and height
             //AdmiDetFornametxt.Font = new Font("Arial", 12, FontStyle.Regular);
             //AdmiDetFornametxt.ForeColor = Color.Black;
@@ -278,7 +279,7 @@ namespace CSIMS.Admissions
             {
                 AddressLine1 = AdmiDetFAddr1txt.ToString(),
                 AddressLine2 = AdmiDetFAddr2txt.ToString(),
-                AdmissionNotes = AdmiDetParNotestxt.ToString(),
+                //AdmissionNotes = AdmiDetParNotestxt.ToString(),
                 AdoptionFlag = ((int)AdmiDetAdoptionFlagchk.CheckState),
                 BehaviourLevel = AdmiDetBehaviourLevelcmb.SelectedText.ToString(),
                 CanSchoolAdministerMeds = ((int)AdmiDetSchoolMedschk.CheckState),
@@ -306,7 +307,7 @@ namespace CSIMS.Admissions
                 ParentEmailAddress = AdmiDetParEmailAddresstxt.ToString(),
                 ParentForename = AdmiDetParForeNametxt.ToString(),
                 ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
-                ParentSurname = AdmiDetParSurNametxt.ToString(),
+                //ParentSurname = AdmiDetParSurNametxt.ToString(),
                 ParentMedicalConsent = ((int)AdmiDetECMedConcchk.CheckState),
                 PhotoLocation = "NEWLOCATION",
                 PhotoMediaAuth = ((int)AdmiDetSocialAuthchk.CheckState),
@@ -314,8 +315,10 @@ namespace CSIMS.Admissions
                 PreferredName = AdmiDetPrefNametxt.ToString(),
                 PreviousCustodyAgreement = ((int)AdmiDetECCusAgreechk.CheckState),
                 PrimaryLanguage = AdmiDetPrimLangcmb.ToString(),
+                ProposedStartDate = AdmiDetProStartxt.Value,
                 Relationship = AdmiDetParRelationshipcmd.ToString(),
                 Religion = AdmiDetReligionCmb.ToString(),
+                ResidencyStatus = AdmiDetResidStatcmb.ToString(),
                 SEN = ((int)AdmiDetSENchk.CheckState),
                 SeriousMedicalFlag = ((int)AdmiDetMedCondichk.CheckState),
                 SocialServiceFlag = ((int)AdmiDetSocialServicesFlagchk.CheckState),
@@ -376,6 +379,16 @@ namespace CSIMS.Admissions
         }
 
         private void AdmiDetMidNmetxt_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AdmiAddressDetTab_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void AdmiDetFAddr1txt_TextChanged(object sender, EventArgs e)
         {
 
         }
