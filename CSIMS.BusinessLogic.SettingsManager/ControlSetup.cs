@@ -180,29 +180,21 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// </summary>
         /// <param name="Gender">The combo box to populate with gender values.</param>
         /// <param name="Nationality">The combo box to populate with nationality values.</param>
-        /// <param name="Relationship">The combo box to populate with relationship values.</param>
-        /// <param name="BehaviourLevel">The combo box to populate with behavior level values.</param>
-        /// <param name="TransportMode">The combo box to populate with transport mode values.</param>
-        /// <param name="Ethnicity">The combo box to populate with ethnicity values.</param>
-        /// <param name="Language">The combo box to populate with mother tongue values.</param>
-        /// <param name="Religion">The combo box to populate with religion values.</param>
-        /// <param name="Counties">The combo box to populate with county values.</param>
-        /// <param name="EmergencyRelation">The combo box to populate with emergency relation values.</param>
-        /// <param name="Country">The combo box to populate with country values.</param>
         /// <param name="ResidencyStatus">The combo box to populate with residency status values.</param>
+        /// <param name="CountyName">The combo box to populate with county values.</param>
+        /// <param name="Country">The combo box to populate with country values.</param>
+        /// <param name="Relationship">The combo box to populate with relationship values.</param>
         /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
         /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
         /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
         /// <exception cref="Exception">Thrown when a general error occurs.</exception>
-        public void PopulateAdmissionsComboboxes(KryptonComboBox Gender, KryptonComboBox Nationality, KryptonComboBox Relationship, KryptonComboBox BehaviourLevel,
-                                                 KryptonComboBox TransportMode, KryptonComboBox Ethnicity, KryptonComboBox Language, KryptonComboBox Religion,
-                                                 KryptonComboBox Counties, KryptonComboBox EmergencyRelation, KryptonComboBox Country, KryptonComboBox ResidencyStatus)
+        public void PopulateAdmissionsComboboxes(KryptonComboBox Gender, KryptonComboBox Nationality, KryptonComboBox ResidencyStatus, KryptonComboBox CountyName, KryptonComboBox Country, KryptonComboBox Relationship, KryptonComboBox ECRelationship)
         {
             SqlConnection scon = new SqlConnection(connectionString);
             try
             {
                 scon.Open();
-                SqlCommand sqlCommand = new SqlCommand("config.ADMISSIONS_POPULATE_ADMISSIONS_COMBOBOX_SP", scon)
+                SqlCommand sqlCommand = new SqlCommand("[config].SELECT_FORM_CONTROL_VALUES_FOR_ADMISSIONS_SP", scon)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
                 };
@@ -225,105 +217,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     }
                     Nationality.Sorted = true;
                 }
-
-                // Move to the next result set for Relationship
-                if (sqlDataReader.NextResult())
-                {
-                    Relationship.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Relationship.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Relationship.Sorted = true;
-                }
-
-                // Move to the next result set for BehaviourLevel
-                if (sqlDataReader.NextResult())
-                {
-                    BehaviourLevel.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        BehaviourLevel.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    BehaviourLevel.Sorted = true;
-                }
-
-                // Move to the next result set for TransportMode
-                if (sqlDataReader.NextResult())
-                {
-                    TransportMode.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        TransportMode.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    TransportMode.Sorted = true;
-                }
-
-                // Move to the next result set for Ethnicity
-                if (sqlDataReader.NextResult())
-                {
-                    Ethnicity.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Ethnicity.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Ethnicity.Sorted = true;
-                }
-
-                // Move to the next result set for Language
-                if (sqlDataReader.NextResult())
-                {
-                    Language.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Language.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Language.Sorted = true;
-                }
-
-                // Move to the next result set for Religion
-                if (sqlDataReader.NextResult())
-                {
-                    Religion.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Religion.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Religion.Sorted = true;
-                }
-
-                // Move to the next result set for Counties
-                if (sqlDataReader.NextResult())
-                {
-                    Counties.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Counties.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Counties.Sorted = true;
-                }
-
-                // Move to the next result set for EmergencyRelation
-                if (sqlDataReader.NextResult())
-                {
-                    EmergencyRelation.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        EmergencyRelation.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    EmergencyRelation.Sorted = true;
-                }
-
-                if (sqlDataReader.NextResult())
-                {
-                    Country.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Country.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Country.Sorted = true;
-                }
-
+                // Move to the next result set for ResidencyStatus
                 if (sqlDataReader.NextResult())
                 {
                     ResidencyStatus.Items.Add("");
@@ -333,11 +227,45 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     }
                     ResidencyStatus.Sorted = true;
                 }
+                // Move to the next result set for CountyName
+                if (sqlDataReader.NextResult())
+                {
+                    CountyName.Items.Add("");
+                    while (sqlDataReader.Read())
+                    {
+                        CountyName.Items.Add(sqlDataReader[0].ToString());
+                    }
+                    CountyName.Sorted = true;
+                }
+
+                // Move to the next result set for Country
+                if (sqlDataReader.NextResult())
+                {
+                    Country.Items.Add("");
+                    while (sqlDataReader.Read())
+                    {
+                        Country.Items.Add(sqlDataReader[0].ToString());
+                    }
+                    Country.Sorted = true;
+                }
+                // Move to the next result set for Relationship
+                if (sqlDataReader.NextResult())
+                {
+                    Relationship.Items.Add("");
+                    ECRelationship.Items.Add("");
+                    while (sqlDataReader.Read())
+                    {
+                        Relationship.Items.Add(sqlDataReader[0].ToString());
+                        ECRelationship.Items.Add(sqlDataReader[0].ToString());
+                    }
+                    Relationship.Sorted = true;
+                }
+
             }
             catch (Exception EX)
             {
                 KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-             }
+            }
             finally
             {
                 scon.Close();

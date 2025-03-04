@@ -37,22 +37,14 @@ namespace CSIMS.Admissions
         {
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
-            GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
-            localFormSetup.SetFormIcon(this);
+                       localFormSetup.SetFormIcon(this);
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
-            // tabPage3.Enabled = false; // Disable the tab instead of locking it
-            // tabPage4.Enabled = false; // Disable the tab instead of locking it
-            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetParRelationshipcmd, AdmiDetBehaviourLevelcmb, AdmiDetTransportcmd,
-                AdmiDetEthnicityCmb, AdmiDetPrimLangcmb, AdmiDetReligionCmb, AdmiDetCountyCmb, AdmiDetECRelationshipcmb, AdmiDetCountryCmb, AdmiDetResidStatcmb);
+
+            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetECRelationshipcmb);
             AdmiDetPostalCodetxt.MaxLength = 8;
-            //AdmiDetFornametxt.Size = new System.Drawing.Size(200, 30); // Set the desired width and height
-            //AdmiDetFornametxt.Font = new Font("Arial", 12, FontStyle.Regular);
-            //AdmiDetFornametxt.ForeColor = Color.Black;
-            //AdmiDetFornametxt.BackColor = Color.White;
-            //AdmiDetFornametxt.BorderStyle = BorderStyle.FixedSingle;
-            //AdmiDetFornametxt.Padding = new Padding(5); // Optional: Add padding inside the textbox
-            
+
+
 
         }
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -142,71 +134,6 @@ namespace CSIMS.Admissions
             }
         }
 
-
-        private void PopulateControlsRandomly(Form form)
-        {
-            Random random = new Random();
-
-            // Method to generate a random string
-            string GenerateRandomString(int length)
-            {
-                const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-                return new string(Enumerable.Repeat(chars, length)
-                  .Select(s => s[random.Next(s.Length)]).ToArray());
-            }
-
-            // Method to generate a random date before 2013
-            DateTime GenerateRandomDate()
-            {
-                DateTime start = new DateTime(1900, 1, 1);
-                DateTime end = new DateTime(2013, 1, 1);
-                int range = (end - start).Days;
-                return start.AddDays(random.Next(range));
-            }
-
-            // Recursive method to handle controls within containers
-            void HandleControls(Control.ControlCollection controls)
-            {
-                foreach (Control control in controls)
-                {
-                    if (control is TextBox textBox)
-                    {
-                        if (control.Name == AdmiDetPostalCodetxt.Name)
-                        {
-                            textBox.Text = GenerateRandomString(6);
-                        }
-                        // Populate TextBox with a random string
-                        textBox.Text = GenerateRandomString(10); // Example: 10 characters long
-                    }
-                    else if (control is KryptonComboBox comboBox)
-                    {
-                        // Select a random item from the ComboBox if it has items
-                        if (comboBox.Items.Count > 0)
-                        {
-                            comboBox.SelectedIndex = random.Next(0, comboBox.Items.Count);
-                        }
-                    }
-                    else if (control is KryptonCheckBox checkBox)
-                    {
-                        // Randomly check or leave the CheckBox unchecked
-                        checkBox.Checked = random.Next(2) == 0;
-                    }
-                    else if (control is KryptonDateTimePicker dateTimePicker)
-                    {
-                        // Set a random date before 2013
-                        dateTimePicker.Value = GenerateRandomDate();
-                    }
-                    else if (control.HasChildren)
-                    {
-                        // If the control has children, recursively handle them
-                        HandleControls(control.Controls);
-                    }
-                }
-            }
-
-            HandleControls(form.Controls);
-        }
-
         private void AdmiDetDobdtp_ValueChanged(object sender, EventArgs e)
         {
             // Method intentionally left empty.
@@ -257,10 +184,6 @@ namespace CSIMS.Admissions
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            // Debug statement to check the value of Ethnicity
-
-
-
             if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
                 string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
                 string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
@@ -277,60 +200,50 @@ namespace CSIMS.Admissions
             }
             var parameters = new StudentAdmissionParameters
             {
-                AddressLine1 = AdmiDetFAddr1txt.ToString(),
-                AddressLine2 = AdmiDetFAddr2txt.ToString(),
-                //AdmissionNotes = AdmiDetParNotestxt.ToString(),
-                AdoptionFlag = ((int)AdmiDetAdoptionFlagchk.CheckState),
-                BehaviourLevel = AdmiDetBehaviourLevelcmb.SelectedText.ToString(),
-                CanSchoolAdministerMeds = ((int)AdmiDetSchoolMedschk.CheckState),
-                CanWalkHome = ((int)AdmiDetWalkomeFlagchk.CheckState),
-                County = AdmiDetCountyCmb.ToString(),
-                CreatedBy = AdmiDetFornametxt.ToString(),
-                CustodyAgreement = ((int)AdmiDetECCusAgreechk.CheckState),
-                DangerousStudent = ((int)AdmiDeDangerouschk.CheckState),
-                DOB = AdmiDetDobdtp.Value,
-                EmergencyCanPickUp = ((int)AdmiDetECNPickupchk.CheckState),
-                EmergencyContactName = AdmiDetECNametxt.ToString(),
-                EmergencyEmailAddress = AdmiDetECEmailtxt.ToString(),
-                EmergencyRelationship = AdmiDetECRelationshipcmb.ToString(),
-                EmergencyTelephoneNumber = AdmiDetEChoneNumberxt.ToString(),
-                EmergencyWorkNumber = AdmiDetECWorknmbtxt.ToString(),
-                Ethnicity = AdmiDetEthnicityCmb.ToString(),
-                Forename = AdmiDetFornametxt.ToString(),
-                Gender = AdmiDetGenderCmb.ToString(),
-                Middlename = AdmiDetMidNmetxt.ToString(),
-                ModeOfTransport = AdmiDetTransportcmd.ToString(),
-                NameMediaAuth = ((int)AdmiDetSocialAuthchk.CheckState),
-                Nationality = AdmiDetNatiocmb.ToString(),
-                ParentContactNumber = AdmiDetParContactNumbertxt.ToString(),
-                ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
-                ParentEmailAddress = AdmiDetParEmailAddresstxt.ToString(),
-                ParentForename = AdmiDetParForeNametxt.ToString(),
-                ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
-                //ParentSurname = AdmiDetParSurNametxt.ToString(),
-                ParentMedicalConsent = ((int)AdmiDetECMedConcchk.CheckState),
-                PhotoLocation = "NEWLOCATION",
-                PhotoMediaAuth = ((int)AdmiDetSocialAuthchk.CheckState),
-                PostalCode = AdmiDetPostalCodetxt.ToString(),
-                PreferredName = AdmiDetPrefNametxt.ToString(),
-                PreviousCustodyAgreement = ((int)AdmiDetECCusAgreechk.CheckState),
-                PrimaryLanguage = AdmiDetPrimLangcmb.ToString(),
+                FirstName = AdmiDetFornametxt.Text,
+                MiddleName = AdmiDetMidNmetxt.Text,
+                LastName = AdmiDetSurnametxt.Text,
+                DateOfBirth = AdmiDetDobdtp.Value,
+                Gender = AdmiDetGenderCmb.Text,
+                Nationality = AdmiDetNatiocmb.Text,
                 ProposedStartDate = AdmiDetProStartxt.Value,
-                Relationship = AdmiDetParRelationshipcmd.ToString(),
-                Religion = AdmiDetReligionCmb.ToString(),
-                ResidencyStatus = AdmiDetResidStatcmb.ToString(),
-                SEN = ((int)AdmiDetSENchk.CheckState),
-                SeriousMedicalFlag = ((int)AdmiDetMedCondichk.CheckState),
-                SocialServiceFlag = ((int)AdmiDetSocialServicesFlagchk.CheckState),
-                Surname = AdmiDetSurnametxt.ToString(),
-                YPOnAntiDep = ((int)AdmiDetAntiDepchk.CheckState)
+                ResidencyStatus = AdmiDetResidStatcmb.Text,
+                CreatedBy = AdmiDetFornametxt.Text,
+                AddressLine1 = AdmiDetFAddr1txt.Text,
+                AddressLine2 = AdmiDetFAddr2txt.Text,
+                City = AdmiDetCitytxt.Text,
+                County = AdmiDetCountyCmb.Text,
+                PostalCode = AdmiDetPostalCodetxt.Text,
+                Country = AdmiDetCountryCmb.Text,
+                ParentName = AdmiDetParForeNametxt.Text,
+                ParentAddress = AdmiDetParAddrDettxt.Text,
+                RelationshipToApplicant = AdmiDetParRelationshipcmd.Text,
+                PhoneNumber = AdmiDetParContactNumbertxt.Text,
+                EmailAddress = AdmiDetParEmailAddresstxt.Text,
+                Occupation = AdmiDetParOccupDettxt.Text,
+                EmployerName = AdmiDetParEmpNameDettxt.Text,
+                EmployerAddress = AdmiDetParEmpAddrDettxt.Text,
+                ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
+                ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
+                SchoolName = AdmiDetSchNametxt.Text,
+                SchoolAddress = AdmiDetSchAddrtxt.Text,
+                LastKeyStageCompleted = AdmiDetKeyStgAtxt.Text,
+                TargetGrade = AdmiDetTargetGradetxt.Text,
+                AttendancePercentage = decimal.Parse(AdmiDetAttendancetxt.Text),
+                ContactName = AdmiDetECNametxt.Text,
+                RelationshipToApplicantEC = AdmiDetECRelationshipcmb.Text,
+                ECPhoneNumber = AdmiDetEChoneNumberxt.Text,
+                ECAlternatePhoneNumber = AdmiDetEChoneNumberxt.Text,
+                ECContactAddress = AdmiDetECAddrbtxt.Text
             };
 
             admissionData.SubmitStudentAdmission(parameters);
-
         }
 
 
+        /// <summary>
+        /// Calculates the age based on the date of birth and sets the age text.
+        /// </summary>
         private void CalculateAndSetAge()
         {
             DateTime dob = AdmiDetDobdtp.Value;
@@ -361,7 +274,7 @@ namespace CSIMS.Admissions
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            PopulateControlsRandomly(this);
+            PopulateControlsWithRandomData();
         }
 
         private void panel2_Paint(object sender, PaintEventArgs e)
@@ -371,11 +284,12 @@ namespace CSIMS.Admissions
 
         private void AdmiDetSchoolMedschk_CheckStateChanged(object sender, EventArgs e)
         {
-            if (AdmiDetSchoolMedschk.CheckState == CheckState.Checked)
-            {
-                KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
-                    "Authorization Notice", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
-            }
+            //----------------CODE REMOVED FOR BUILD -------------------
+            //if (AdmiDetSchoolMedschk.CheckState == CheckState.Checked)
+            //{
+            //    KryptonMessageBox.Show("By checking this box, you authorize the school to administer medication to the student. Please note that the school will not be held responsible for any adverse effects or incorrect administration of medication.",
+            //        "Authorization Notice", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button3);
+            //}
         }
 
         private void AdmiDetMidNmetxt_TextChanged(object sender, EventArgs e)
@@ -391,6 +305,66 @@ namespace CSIMS.Admissions
         private void AdmiDetFAddr1txt_TextChanged(object sender, EventArgs e)
         {
 
+        }
+        /// <summary>
+        /// Populates the form controls with random data for testing purposes.
+        /// </summary>
+        private void PopulateControlsWithRandomData()
+        {
+            Random random = new Random();
+
+            // Method to generate a random string
+            string GenerateRandomString(int length)
+            {
+                const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                return new string(Enumerable.Repeat(chars, length)
+                  .Select(s => s[random.Next(s.Length)]).ToArray());
+            }
+
+            // Method to generate a random date
+            DateTime GenerateRandomDate()
+            {
+                DateTime start = new DateTime(1900, 1, 1);
+                DateTime end = DateTime.Now;
+                int range = (end - start).Days;
+                return start.AddDays(random.Next(range));
+            }
+
+            // Populate controls with random data
+            AdmiDetFornametxt.Text = GenerateRandomString(10);
+            AdmiDetMidNmetxt.Text = GenerateRandomString(10);
+            AdmiDetSurnametxt.Text = GenerateRandomString(10);
+            AdmiDetDobdtp.Value = GenerateRandomDate();
+            AdmiDetGenderCmb.SelectedIndex = random.Next(0, AdmiDetGenderCmb.Items.Count);
+            AdmiDetNatiocmb.SelectedIndex = random.Next(0, AdmiDetNatiocmb.Items.Count);
+            AdmiDetProStartxt.Value = GenerateRandomDate();
+            AdmiDetResidStatcmb.SelectedIndex = random.Next(0, AdmiDetResidStatcmb.Items.Count);
+            AdmiDetFAddr1txt.Text = GenerateRandomString(15);
+            AdmiDetFAddr2txt.Text = GenerateRandomString(15);
+            AdmiDetCitytxt.Text = GenerateRandomString(10);
+            AdmiDetCountyCmb.SelectedIndex = random.Next(0, AdmiDetCountyCmb.Items.Count);
+            AdmiDetPostalCodetxt.Text = "AB12 3CD"; // Example of a valid UK postcode
+            AdmiDetCountryCmb.SelectedIndex = random.Next(0, AdmiDetCountryCmb.Items.Count);
+            AdmiDetParForeNametxt.Text = GenerateRandomString(10);
+            AdmiDetParAddrDettxt.Text = GenerateRandomString(15);
+            AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
+            AdmiDetParContactNumbertxt.Text = GenerateRandomString(10);
+            AdmiDetParEmailAddresstxt.Text = $"{GenerateRandomString(5)}@example.com";
+            AdmiDetParOccupDettxt.Text = GenerateRandomString(10);
+            AdmiDetParEmpNameDettxt.Text = GenerateRandomString(10);
+            AdmiDetParEmpAddrDettxt.Text = GenerateRandomString(15);
+            AdmiDetParResponsibilitychk.Checked = random.Next(2) == 0;
+            AdmiDetParSepchk.Checked = random.Next(2) == 0;
+            AdmiDetSchNametxt.Text = GenerateRandomString(10);
+            AdmiDetSchAddrtxt.Text = GenerateRandomString(15);
+            AdmiDetKeyStgAtxt.Text = GenerateRandomString(5);
+            AdmiDetTargetGradetxt.Text = GenerateRandomString(5);
+            AdmiDetAttendancetxt.Text = random.Next(0, 101).ToString();
+            AdmiDetECNametxt.Text = GenerateRandomString(10);
+            AdmiDetECRelationshipcmb.SelectedIndex = random.Next(0, AdmiDetECRelationshipcmb.Items.Count);
+            AdmiDetEChoneNumberxt.Text = GenerateRandomString(10);
+            AdmiDetECWorknmbtxt.Text = GenerateRandomString(10);
+            AdmiDetECAddrbtxt.Text = GenerateRandomString(15);
         }
     }
 }
