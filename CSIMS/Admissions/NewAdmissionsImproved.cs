@@ -22,6 +22,7 @@ namespace CSIMS.Admissions
 
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
+        private System.Windows.Forms.Button toggleButton;
         #endregion
         public NewAdmissionsImproved()
         {
@@ -261,11 +262,14 @@ namespace CSIMS.Admissions
             AdmiDetAgetxt.Text = $"{years} Years {months} Months";
         }
 
-        private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
-        {
-            CalculateAndSetAge();
 
-        }
+        //### METHOD DEFUNCT ###
+        //----------------------
+        //private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
+        //{
+        //    CalculateAndSetAge();
+        //  
+        //}
 
         private void AdmiDetECMedContxt_CheckedChanged(object sender, EventArgs e)
         {
@@ -324,7 +328,7 @@ namespace CSIMS.Admissions
             // Method to generate a random date
             DateTime GenerateRandomDate()
             {
-                DateTime start = new DateTime(1900, 1, 1);
+                DateTime start = new DateTime(2000, 1, 1,0,0,0,DateTimeKind.Utc);
                 DateTime end = DateTime.Now;
                 int range = (end - start).Days;
                 return start.AddDays(random.Next(range));
@@ -366,6 +370,19 @@ namespace CSIMS.Admissions
             AdmiDetECWorknmbtxt.Text = GenerateRandomString(10);
             AdmiDetECAddrbtxt.Text = GenerateRandomString(15);
         }
+
+        private void AdmiDetDobdtp_Leave_1(object sender, EventArgs e)
+        {
+            CalculateAndSetAge();
+        }
+        //private void toggleButton_Click(object sender, EventArgs e)
+        //{
+        //    groupBox1.Visible = !groupBox1.Visible;
+        //    toggleButton.Text = groupBox1.Visible ? "Collapse" : "Expand";
+        //}
+
+
+
     }
 }
 
