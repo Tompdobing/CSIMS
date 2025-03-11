@@ -2,9 +2,12 @@
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using Krypton.Toolkit;
+using Krypton.Toolkit.Suite.Extended.Core;
+using Krypton.Toolkit.Suite.Extended.Data.Visualisation.ScottPlot;
 using System;
 using System.Drawing;
 using System.Linq;
+using System.Windows.Controls.Primitives;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
@@ -44,7 +47,7 @@ namespace CSIMS.Admissions
 
             controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetECRelationshipcmb);
             AdmiDetPostalCodetxt.MaxLength = 8;
-
+            
 
 
         }

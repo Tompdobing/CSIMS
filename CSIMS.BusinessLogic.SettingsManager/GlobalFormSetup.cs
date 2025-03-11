@@ -31,7 +31,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
         public void DynamicFormSettings(KryptonForm form, string FormText = "", string Version = "")
         {
-            form.Text = "Crystal: Student Information Management: " + FormText;
+            form.Text = "Crystal: SIMs : " + GetVersionProduct() + " Version " + FormText;
         }
 
         // write a method will set the back color of all textboxes on a form to light gray
@@ -100,6 +100,11 @@ namespace CSIMS.BusinessLogic.SettingsManager
             {
                 textBox.StateCommon.Content.Padding = new Padding(7);
             }
+        }
+
+        private string GetVersionProduct()
+        {
+            return "Winter";
         }
     }
 }
