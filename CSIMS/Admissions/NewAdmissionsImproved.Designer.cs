@@ -116,6 +116,7 @@
             this.kryptonLabel23 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel24 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel25 = new Krypton.Toolkit.KryptonLabel();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.charlbl = new System.Windows.Forms.ToolStripStatusLabel();
             this.miniToolStrip = new Krypton.Toolkit.KryptonToolStrip();
@@ -166,7 +167,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 55);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1540, 934);
+            this.panel1.Size = new System.Drawing.Size(1312, 934);
             this.panel1.TabIndex = 2;
             this.panel1.Click += new System.EventHandler(this.panel1_Click);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -294,6 +295,7 @@
             this.tabControl1.Controls.Add(this.AdmiParGuardDetTab);
             this.tabControl1.Controls.Add(this.AdmiEducHistDetTab);
             this.tabControl1.Controls.Add(this.AdmiEmerContDetTab);
+            this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Location = new System.Drawing.Point(3, 12);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -362,7 +364,7 @@
             // 
             this.AdmiDetProStartxt.CalendarTodayDate = new System.DateTime(2025, 1, 24, 0, 0, 0, 0);
             this.AdmiDetProStartxt.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.AdmiDetProStartxt.Location = new System.Drawing.Point(738, 34);
+            this.AdmiDetProStartxt.Location = new System.Drawing.Point(963, 25);
             this.AdmiDetProStartxt.Name = "AdmiDetProStartxt";
             this.AdmiDetProStartxt.Size = new System.Drawing.Size(208, 27);
             this.AdmiDetProStartxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -376,7 +378,7 @@
             // 
             // kryptonLabel45
             // 
-            this.kryptonLabel45.Location = new System.Drawing.Point(553, 36);
+            this.kryptonLabel45.Location = new System.Drawing.Point(749, 25);
             this.kryptonLabel45.Name = "kryptonLabel45";
             this.kryptonLabel45.Size = new System.Drawing.Size(165, 23);
             this.kryptonLabel45.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
@@ -441,9 +443,10 @@
             // 
             // AdmiDetFornametxt
             // 
+            this.AdmiDetFornametxt.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.AdmiDetFornametxt.CueHint.CueHintText = "Admission Forname";
             this.AdmiDetFornametxt.CueHint.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center;
-            this.AdmiDetFornametxt.Location = new System.Drawing.Point(233, 29);
+            this.AdmiDetFornametxt.Location = new System.Drawing.Point(233, 25);
             this.AdmiDetFornametxt.Name = "AdmiDetFornametxt";
             this.AdmiDetFornametxt.Size = new System.Drawing.Size(319, 34);
             this.AdmiDetFornametxt.StateCommon.Border.Color1 = System.Drawing.Color.Black;
@@ -1498,6 +1501,16 @@
             this.kryptonLabel25.TabIndex = 17;
             this.kryptonLabel25.Values.Text = "Contact &Name:";
             // 
+            // tabPage1
+            // 
+            this.tabPage1.Location = new System.Drawing.Point(4, 25);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(1182, 492);
+            this.tabPage1.TabIndex = 6;
+            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
             // statusStrip1
             // 
             this.statusStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
@@ -1505,7 +1518,7 @@
             this.charlbl});
             this.statusStrip1.Location = new System.Drawing.Point(0, 912);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1540, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(1312, 22);
             this.statusStrip1.TabIndex = 20;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -1541,7 +1554,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1540, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1312, 31);
             this.kryptonToolStrip1.TabIndex = 19;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -1579,7 +1592,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1540, 55);
+            this.panel2.Size = new System.Drawing.Size(1312, 55);
             this.panel2.TabIndex = 3;
             this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
@@ -1588,7 +1601,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.ClientSize = new System.Drawing.Size(1557, 897);
+            this.ClientSize = new System.Drawing.Size(1329, 897);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "NewAdmissionsImproved";
@@ -1724,5 +1737,6 @@
         private Krypton.Toolkit.KryptonTextBox AdmiDetECWorknmbtxt;
         private Krypton.Toolkit.KryptonTextBox AdmiDetECAddrbtxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel22;
+        private System.Windows.Forms.TabPage tabPage1;
     }
 }
