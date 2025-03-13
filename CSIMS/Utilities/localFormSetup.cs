@@ -14,5 +14,9 @@ namespace CSIMS
         {
             form.Icon = Properties.Resources.school;
         }
+
+        public string AdmissionNoteDetails { get; set; }
+
+
     }
 }

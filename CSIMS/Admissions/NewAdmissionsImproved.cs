@@ -2,11 +2,15 @@
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using Krypton.Toolkit;
+using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
 using Krypton.Toolkit.Suite.Extended.Core;
 using Krypton.Toolkit.Suite.Extended.Data.Visualisation.ScottPlot;
+using Krypton.Toolkit.Suite.Extended.Dialogs;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Controls.Primitives;
 using System.Windows.Forms;
 
@@ -45,9 +49,11 @@ namespace CSIMS.Admissions
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
 
-            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetNatiocmb, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetECRelationshipcmb);
+            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
             AdmiDetPostalCodetxt.MaxLength = 8;
-            
+            //AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
+            //PopulateRandomData();
+            LockdownAdmiBasNotesDGV();
 
 
         }
@@ -188,60 +194,70 @@ namespace CSIMS.Admissions
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
-                string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
-                string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
-                string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
-                string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
+            try
             {
-                KryptonMessageBox.Show("You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
-                return;
-            }
-            if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
-            {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                return;
-            }
-            var parameters = new StudentAdmissionParameters
-            {
-                FirstName = AdmiDetFornametxt.Text,
-                MiddleName = AdmiDetMidNmetxt.Text,
-                LastName = AdmiDetSurnametxt.Text,
-                DateOfBirth = AdmiDetDobdtp.Value,
-                Gender = AdmiDetGenderCmb.Text,
-                Nationality = AdmiDetNatiocmb.Text,
-                ProposedStartDate = AdmiDetProStartxt.Value,
-                ResidencyStatus = AdmiDetResidStatcmb.Text,
-                CreatedBy = AdmiDetFornametxt.Text,
-                AddressLine1 = AdmiDetFAddr1txt.Text,
-                AddressLine2 = AdmiDetFAddr2txt.Text,
-                City = AdmiDetCitytxt.Text,
-                County = AdmiDetCountyCmb.Text,
-                PostalCode = AdmiDetPostalCodetxt.Text,
-                Country = AdmiDetCountryCmb.Text,
-                ParentName = AdmiDetParForeNametxt.Text,
-                ParentAddress = AdmiDetParAddrDettxt.Text,
-                RelationshipToApplicant = AdmiDetParRelationshipcmd.Text,
-                PhoneNumber = AdmiDetParContactNumbertxt.Text,
-                EmailAddress = AdmiDetParEmailAddresstxt.Text,
-                Occupation = AdmiDetParOccupDettxt.Text,
-                EmployerName = AdmiDetParEmpNameDettxt.Text,
-                EmployerAddress = AdmiDetParEmpAddrDettxt.Text,
-                ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
-                ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
-                SchoolName = AdmiDetSchNametxt.Text,
-                SchoolAddress = AdmiDetSchAddrtxt.Text,
-                LastKeyStageCompleted = AdmiDetKeyStgAtxt.Text,
-                TargetGrade = AdmiDetTargetGradetxt.Text,
-                AttendancePercentage = decimal.Parse(AdmiDetAttendancetxt.Text),
-                ContactName = AdmiDetECNametxt.Text,
-                RelationshipToApplicantEC = AdmiDetECRelationshipcmb.Text,
-                ECPhoneNumber = AdmiDetEChoneNumberxt.Text,
-                ECAlternatePhoneNumber = AdmiDetEChoneNumberxt.Text,
-                ECContactAddress = AdmiDetECAddrbtxt.Text
-            };
+                if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
+                    string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
+                    string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
+                    string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
+                    string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
+                {
+                    throw new Exception("111You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode");
+                }
+                if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
+                {
+                    throw new Exception("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format");
+                }
+                var parameters = new StudentAdmissionParameters
+                {
+                    FirstName = AdmiDetFornametxt.Text,
+                    MiddleName = AdmiDetMidNmetxt.Text,
+                    LastName = AdmiDetSurnametxt.Text,
+                    DateOfBirth = AdmiDetDobdtp.Value,
+                    Gender = AdmiDetGenderCmb.Text,
+                    Nationality = AdmiDetReligion.Text,
+                    ProposedStartDate = AdmiDetProStartxt.Value,
+                    ResidencyStatus = AdmiDetResidStatcmb.Text,
+                    CreatedBy = AdmiDetFornametxt.Text,
+                    AddressLine1 = AdmiDetFAddr1txt.Text,
+                    AddressLine2 = AdmiDetFAddr2txt.Text,
+                    City = AdmiDetCitytxt.Text,
+                    County = AdmiDetCountyCmb.Text,
+                    PostalCode = AdmiDetPostalCodetxt.Text,
+                    Country = AdmiDetCountryCmb.Text,
+                    ParentName = AdmiDetParForeNametxt.Text,
+                    ParentAddress = AdmiDetParAddrDettxt.Text,
+                    RelationshipToApplicant = AdmiDetParRelationshipcmd.Text,
+                    PhoneNumber = AdmiDetParContactNumbertxt.Text,
+                    EmailAddress = AdmiDetParEmailAddresstxt.Text,
+                    Occupation = AdmiDetParOccupDettxt.Text,
+                    EmployerName = AdmiDetParEmpNameDettxt.Text,
+                    EmployerAddress = AdmiDetParEmpAddrDettxt.Text,
+                    ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
+                    ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
+                    SchoolName = AdmiDetSchNametxt.Text,
+                    SchoolAddress = AdmiDetSchAddrtxt.Text,
+                    LastKeyStageCompleted = AdmiDetKeyStgAtxt.Text,
+                    TargetGrade = AdmiDetTargetGradetxt.Text,
+                    AttendancePercentage = decimal.Parse(AdmiDetAttendancetxt.Text),
+                    ContactName = AdmiDetTargetGradetxt.Text,
+                    RelationshipToApplicantEC = AdmiDetTargetGradetxt.Text,
+                    ECPhoneNumber = AdmiDetTargetGradetxt.Text,
+                    ECAlternatePhoneNumber = AdmiDetTargetGradetxt.Text,
+                    ECContactAddress = AdmiDetTargetGradetxt.Text
+                };
 
-            admissionData.SubmitStudentAdmission(parameters);
+                admissionData.SubmitStudentAdmission(parameters);
+                if (!string.IsNullOrEmpty(localFormSetup.AdmissionNoteDetails))
+                {
+                    admissionData.AddNotesFromAdvancedDataGridView(AdmiBasNotesDGV);
+                }
+            }
+            catch (Exception ex)
+            {
+                KryptonExceptionCaptureDialog exceptionDialog = new KryptonExceptionCaptureDialog(ex, "An error occurred", true, true);
+                exceptionDialog.ShowDialog();
+            }
         }
 
 
@@ -281,9 +297,25 @@ namespace CSIMS.Admissions
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            PopulateControlsWithRandomData();
+            
+            //PopulateControlsWithRandomData();
         }
+        private void PopulateRandomData()
+        {
+            AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
+   
+        
+            var random = new Random();
+            var names = new List<string> { "John Doe", "Jane Smith", "Alice Johnson", "Bob Brown" };
 
+            for (int i = 0; i < 10; i++)
+            {
+                var rowIndex = AdmiBasNotesDGV.Rows.Add();
+                var row = AdmiBasNotesDGV.Rows[rowIndex];
+                row.Cells["NoteText"].Value = names[random.Next(names.Count)];
+
+            }
+        }
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
             // Method intentionally left empty.
@@ -343,7 +375,7 @@ namespace CSIMS.Admissions
             AdmiDetSurnametxt.Text = GenerateRandomString(10);
             AdmiDetDobdtp.Value = GenerateRandomDate();
             AdmiDetGenderCmb.SelectedIndex = random.Next(0, AdmiDetGenderCmb.Items.Count);
-            AdmiDetNatiocmb.SelectedIndex = random.Next(0, AdmiDetNatiocmb.Items.Count);
+            AdmiDetReligion.SelectedIndex = random.Next(0, AdmiDetReligion.Items.Count);
             AdmiDetProStartxt.Value = GenerateRandomDate();
             AdmiDetResidStatcmb.SelectedIndex = random.Next(0, AdmiDetResidStatcmb.Items.Count);
             AdmiDetFAddr1txt.Text = GenerateRandomString(15);
@@ -367,22 +399,55 @@ namespace CSIMS.Admissions
             AdmiDetKeyStgAtxt.Text = GenerateRandomString(5);
             AdmiDetTargetGradetxt.Text = GenerateRandomString(5);
             AdmiDetAttendancetxt.Text = random.Next(0, 101).ToString();
-            AdmiDetECNametxt.Text = GenerateRandomString(10);
-            AdmiDetECRelationshipcmb.SelectedIndex = random.Next(0, AdmiDetECRelationshipcmb.Items.Count);
-            AdmiDetEChoneNumberxt.Text = GenerateRandomString(10);
-            AdmiDetECWorknmbtxt.Text = GenerateRandomString(10);
-            AdmiDetECAddrbtxt.Text = GenerateRandomString(15);
+            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+            AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
+            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+            AdmiDetTargetGradetxt.Text = GenerateRandomString(15);
         }
 
         private void AdmiDetDobdtp_Leave_1(object sender, EventArgs e)
         {
             CalculateAndSetAge();
         }
-        //private void toggleButton_Click(object sender, EventArgs e)
-        //{
-        //    groupBox1.Visible = !groupBox1.Visible;
-        //    toggleButton.Text = groupBox1.Visible ? "Collapse" : "Expand";
-        //}
+
+        private void toolStripButton4_Click(object sender, EventArgs e)
+        {
+            NewAdmissionNote newAdmissionNote = new NewAdmissionNote();
+            newAdmissionNote.ShowDialog();
+            //admissionData.AddNotesFromAdvancedDataGridView(AdmiBasNotesDGV);
+        }
+
+        private void AdmiPersonDetTab_Click(object sender, EventArgs e)
+        {
+
+        }
+        public void AddAdmissionNoteRow(string noteDetails)
+        {
+
+            if (AdmiBasNotesDGV.Columns.Count == 0)
+            {
+                AdmiBasNotesDGV.Columns.Add("NoteDetails", "Note Details");
+                AdmiBasNotesDGV.Columns.Add("CreatedBy", "Created By");
+                AdmiBasNotesDGV.Columns.Add("CreatedDate", "Created Date");
+            }
+
+            if (!string.IsNullOrEmpty(noteDetails))
+            {
+                AdmiBasNotesDGV.Rows.Add(noteDetails, "CSIMS.HQ", DateTime.Now.ToString("dd/MM/yy HH:mm:ss"));
+                
+            }
+            localFormSetup.AdmissionNoteDetails = null;
+        }
+        private void LockdownAdmiBasNotesDGV()
+        {
+            AdmiBasNotesDGV.AllowUserToAddRows = false;
+            AdmiBasNotesDGV.AllowUserToDeleteRows = false;
+            AdmiBasNotesDGV.AllowUserToOrderColumns = false;
+            AdmiBasNotesDGV.ReadOnly = true;
+            AdmiBasNotesDGV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            AdmiBasNotesDGV.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+        }
 
 
 

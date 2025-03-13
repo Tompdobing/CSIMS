@@ -358,6 +358,12 @@
     <Compile Include="Admissions\CreateNewAdmission.Designer.cs">
       <DependentUpon>CreateNewAdmission.cs</DependentUpon>
     </Compile>
+    <Compile Include="Admissions\NewAdmissionNote.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\NewAdmissionNote.Designer.cs">
+      <DependentUpon>NewAdmissionNote.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admissions\NewAdmissionsImproved.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -426,6 +432,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\CreateNewAdmission.resx">
       <DependentUpon>CreateNewAdmission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admissions\NewAdmissionNote.resx">
+      <DependentUpon>NewAdmissionNote.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmissionsImproved.resx">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
