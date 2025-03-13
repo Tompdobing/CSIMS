@@ -1,6 +1,8 @@
 ﻿using CSIMS.BusinessLogic.SettingsManager;
+using CSIMS.BusinessLogic.Validator;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
+using Krypton.Toolkit.Suite.Extended.Dialogs;
 using System;
 using System.Data;
 using System.Data.SqlClient;
@@ -14,6 +16,7 @@ namespace CSIMS.BusinessLogic.DataLayer
     public class AdmissionsData
     {
         private readonly string connectionString = GlobalSettings.ConnectionString;
+        private readonly EntryValidator entryValidator = new EntryValidator();
 
         /// <summary>
         ///  Retrieves all student admissions from the database and displays them in the provided DataGridView.
@@ -30,7 +33,6 @@ namespace CSIMS.BusinessLogic.DataLayer
                 var sqlCommand = new SqlCommand("[admissions].[SELECT_ALL_STUDENT_ADMISSIONS_SP]", sqlConnection)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
-
                 };
 
                 using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
@@ -46,18 +48,17 @@ namespace CSIMS.BusinessLogic.DataLayer
                 foreach (DataGridViewColumn column in dataGridView.Columns)
                     column.SortMode = DataGridViewColumnSortMode.NotSortable;
 
-
                 dataGridView.AllowUserToOrderColumns = false;
                 dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             }
             catch (SqlException SQLException)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
                 return;
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
                 return;
             }
             finally
@@ -70,7 +71,6 @@ namespace CSIMS.BusinessLogic.DataLayer
         /// Retrieves student admission records from the database.
         /// </summary>
         /// <returns>A DataTable containing the student admission records.</returns>
-        /// <example> </example>
         public DataTable GetDataFromDatabase()
         {
             DataTable dt = new DataTable();
@@ -94,11 +94,11 @@ namespace CSIMS.BusinessLogic.DataLayer
                 }
                 catch (SqlException SQLException)
                 {
-                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
                 }
                 catch (Exception ex)
                 {
-                    KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                    EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
                 }
                 finally
                 {
@@ -123,7 +123,6 @@ namespace CSIMS.BusinessLogic.DataLayer
                 var sqlCommand = new SqlCommand("[admissions].[SELECT_ACTIVE_ADMISSIONS_FOR_CURRENT_YEAR_SP]", sqlConnection)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
-
                 };
 
                 using (SqlDataAdapter adapter = new SqlDataAdapter(sqlCommand))
@@ -138,17 +137,16 @@ namespace CSIMS.BusinessLogic.DataLayer
                 foreach (DataGridViewColumn column in dataGridView.Columns)
                     column.SortMode = DataGridViewColumnSortMode.NotSortable;
 
-
                 dataGridView.AllowUserToOrderColumns = false;
                 dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             }
             catch (SqlException SQLException)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
             }
             finally
             {
@@ -156,11 +154,9 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
-
         /// <summary>
         /// Submits a student admission to the database.
         /// </summary>
-        /// <Updates>USERSTORY:396 - Updated to point to new DataLoad SP as per </Updates>
         /// <param name="parameters">The parameters for the student admission.</param>
         public void SubmitStudentAdmission(StudentAdmissionParameters parameters)
         {
@@ -186,42 +182,42 @@ namespace CSIMS.BusinessLogic.DataLayer
                     {
                         var sqlParameters = new[]
                         {
-                            new SqlParameter("@FirstName", SqlDbType.NVarChar) { Value = parameters.FirstName },
-                            new SqlParameter("@MiddleName", SqlDbType.NVarChar) { Value = parameters.MiddleName },
-                            new SqlParameter("@LastName", SqlDbType.NVarChar) { Value = parameters.LastName },
-                            new SqlParameter("@DateOfBirth", SqlDbType.Date) { Value = parameters.DateOfBirth },
-                            new SqlParameter("@Gender", SqlDbType.NVarChar) { Value = parameters.Gender },
-                            new SqlParameter("@Nationality", SqlDbType.NVarChar) { Value = parameters.Nationality },
-                            new SqlParameter("@ProposedStartDate", SqlDbType.Date) { Value = parameters.ProposedStartDate },
-                            new SqlParameter("@ResidencyStatus", SqlDbType.NVarChar) { Value = parameters.ResidencyStatus },
-                            new SqlParameter("@CreatedBy", SqlDbType.NVarChar) { Value = parameters.CreatedBy },
-                            new SqlParameter("@AddressLine1", SqlDbType.NVarChar) { Value = parameters.AddressLine1 },
-                            new SqlParameter("@AddressLine2", SqlDbType.NVarChar) { Value = parameters.AddressLine2 },
-                            new SqlParameter("@City", SqlDbType.NVarChar) { Value = parameters.City },
-                            new SqlParameter("@County", SqlDbType.NVarChar) { Value = parameters.County },
-                            new SqlParameter("@PostalCode", SqlDbType.NVarChar) { Value = parameters.PostalCode },
-                            new SqlParameter("@Country", SqlDbType.NVarChar) { Value = parameters.Country },
-                            new SqlParameter("@ParentName", SqlDbType.NVarChar) { Value = parameters.ParentName },
-                            new SqlParameter("@ParentAddress", SqlDbType.NVarChar) { Value = parameters.ParentAddress },
-                            new SqlParameter("@RelationshipToApplicant", SqlDbType.NVarChar) { Value = parameters.RelationshipToApplicant },
-                            new SqlParameter("@PhoneNumber", SqlDbType.NVarChar) { Value = parameters.PhoneNumber },
-                            new SqlParameter("@EmailAddress", SqlDbType.NVarChar) { Value = parameters.EmailAddress },
-                            new SqlParameter("@Occupation", SqlDbType.NVarChar) { Value = parameters.Occupation },
-                            new SqlParameter("@EmployerName", SqlDbType.NVarChar) { Value = parameters.EmployerName },
-                            new SqlParameter("@EmployerAddress", SqlDbType.NVarChar) { Value = parameters.EmployerAddress },
-                            new SqlParameter("@ParentalResponsibility", SqlDbType.Int) { Value = parameters.ParentalResponsibility != 0 ? 1 : 0 },
-                            new SqlParameter("@ParentsSeperated", SqlDbType.Int) { Value = parameters.ParentsSeperated != 0 ? 1 : 0 },
-                            new SqlParameter("@SchoolName", SqlDbType.NVarChar) { Value = parameters.SchoolName },
-                            new SqlParameter("@SchoolAddress", SqlDbType.NVarChar) { Value = parameters.SchoolAddress },
-                            new SqlParameter("@LastKeyStageCompleted", SqlDbType.NVarChar) { Value = parameters.LastKeyStageCompleted },
-                            new SqlParameter("@TargetGrade", SqlDbType.NVarChar) { Value = parameters.TargetGrade },
-                            new SqlParameter("@AttendancePercentage", SqlDbType.Decimal) { Value = parameters.AttendancePercentage },
-                            new SqlParameter("@ContactName", SqlDbType.NVarChar) { Value = parameters.ContactName },
-                            new SqlParameter("@RelationshipToApplicantEC", SqlDbType.NVarChar) { Value = parameters.RelationshipToApplicantEC },
-                            new SqlParameter("@ECPhoneNumber", SqlDbType.NVarChar) { Value = parameters.ECPhoneNumber },
-                            new SqlParameter("@ECAlternatePhoneNumber", SqlDbType.NVarChar) { Value = parameters.ECAlternatePhoneNumber },
-                            new SqlParameter("@ECContactAddress", SqlDbType.NVarChar) { Value = parameters.ECContactAddress }
-                        };
+                                new SqlParameter("@FirstName", SqlDbType.NVarChar) { Value = parameters.FirstName },
+                                new SqlParameter("@MiddleName", SqlDbType.NVarChar) { Value = parameters.MiddleName },
+                                new SqlParameter("@LastName", SqlDbType.NVarChar) { Value = parameters.LastName },
+                                new SqlParameter("@DateOfBirth", SqlDbType.Date) { Value = parameters.DateOfBirth },
+                                new SqlParameter("@Gender", SqlDbType.NVarChar) { Value = parameters.Gender },
+                                new SqlParameter("@Nationality", SqlDbType.NVarChar) { Value = parameters.Nationality },
+                                new SqlParameter("@ProposedStartDate", SqlDbType.Date) { Value = parameters.ProposedStartDate },
+                                new SqlParameter("@ResidencyStatus", SqlDbType.NVarChar) { Value = parameters.ResidencyStatus },
+                                new SqlParameter("@CreatedBy", SqlDbType.NVarChar) { Value = parameters.CreatedBy },
+                                new SqlParameter("@AddressLine1", SqlDbType.NVarChar) { Value = parameters.AddressLine1 },
+                                new SqlParameter("@AddressLine2", SqlDbType.NVarChar) { Value = parameters.AddressLine2 },
+                                new SqlParameter("@City", SqlDbType.NVarChar) { Value = parameters.City },
+                                new SqlParameter("@County", SqlDbType.NVarChar) { Value = parameters.County },
+                                new SqlParameter("@PostalCode", SqlDbType.NVarChar) { Value = parameters.PostalCode },
+                                new SqlParameter("@Country", SqlDbType.NVarChar) { Value = parameters.Country },
+                                new SqlParameter("@ParentName", SqlDbType.NVarChar) { Value = parameters.ParentName },
+                                new SqlParameter("@ParentAddress", SqlDbType.NVarChar) { Value = parameters.ParentAddress },
+                                new SqlParameter("@RelationshipToApplicant", SqlDbType.NVarChar) { Value = parameters.RelationshipToApplicant },
+                                new SqlParameter("@PhoneNumber", SqlDbType.NVarChar) { Value = parameters.PhoneNumber },
+                                new SqlParameter("@EmailAddress", SqlDbType.NVarChar) { Value = parameters.EmailAddress },
+                                new SqlParameter("@Occupation", SqlDbType.NVarChar) { Value = parameters.Occupation },
+                                new SqlParameter("@EmployerName", SqlDbType.NVarChar) { Value = parameters.EmployerName },
+                                new SqlParameter("@EmployerAddress", SqlDbType.NVarChar) { Value = parameters.EmployerAddress },
+                                new SqlParameter("@ParentalResponsibility", SqlDbType.Int) { Value = parameters.ParentalResponsibility != 0 ? 1 : 0 },
+                                new SqlParameter("@ParentsSeperated", SqlDbType.Int) { Value = parameters.ParentsSeperated != 0 ? 1 : 0 },
+                                new SqlParameter("@SchoolName", SqlDbType.NVarChar) { Value = parameters.SchoolName },
+                                new SqlParameter("@SchoolAddress", SqlDbType.NVarChar) { Value = parameters.SchoolAddress },
+                                new SqlParameter("@LastKeyStageCompleted", SqlDbType.NVarChar) { Value = parameters.LastKeyStageCompleted },
+                                new SqlParameter("@TargetGrade", SqlDbType.NVarChar) { Value = parameters.TargetGrade },
+                                new SqlParameter("@AttendancePercentage", SqlDbType.Decimal) { Value = parameters.AttendancePercentage },
+                                new SqlParameter("@ContactName", SqlDbType.NVarChar) { Value = parameters.ContactName },
+                                new SqlParameter("@RelationshipToApplicantEC", SqlDbType.NVarChar) { Value = parameters.RelationshipToApplicantEC },
+                                new SqlParameter("@ECPhoneNumber", SqlDbType.NVarChar) { Value = parameters.ECPhoneNumber },
+                                new SqlParameter("@ECAlternatePhoneNumber", SqlDbType.NVarChar) { Value = parameters.ECAlternatePhoneNumber },
+                                new SqlParameter("@ECContactAddress", SqlDbType.NVarChar) { Value = parameters.ECContactAddress }
+                            };
 
                         sqlCommand.Parameters.AddRange(sqlParameters);
                         sqlCommand.ExecuteNonQuery();
@@ -231,11 +227,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException sqlEx)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + sqlEx.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(sqlEx, "SQL Exception", true, true);
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
             }
         }
 
@@ -269,7 +265,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                         adapter.Fill(dt);
                         KDataGridview.DataSource = dt;
                     }
-                    //bl
+
                     // Add Edit button column if it doesn't already exist
                     if (!KDataGridview.Columns.Contains("EditButton"))
                     {
@@ -314,11 +310,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException SQLException)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + SQLException.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show("CSIMSHQ Encountered an error \n\n" + ex.Message, "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
             }
             finally
             {
@@ -326,7 +322,53 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
         }
 
+        /// <summary>
+        /// Adds notes from a data grid view to a database using a stored procedure.
+        /// </summary>
+        /// <param name="kryptonAdvanced">Represents a grid view containing rows of notes to be processed and added to the database.</param>
+        public void AddNotesFromAdvancedDataGridView(KryptonAdvancedDataGridView kryptonAdvanced)
+        {
+            SqlConnection sqlConnection = new SqlConnection(connectionString);
+            try
+            {
+                sqlConnection.Open();
+                using (SqlCommand sqlCommand = new SqlCommand("admissions.INSERT_ADMISSION_APPLICATION_NOTES_SP", sqlConnection))
+                {
+                    sqlCommand.CommandType = CommandType.StoredProcedure;
+
+                    foreach (DataGridViewRow row in kryptonAdvanced.Rows)
+                    {
+                        if (row.IsNewRow) continue;
+
+                        var NoteText = row.Cells["NoteText"].Value;
+
+                        sqlCommand.Parameters.Clear();
+
+                        sqlCommand.Parameters.AddWithValue("@NoteText", NoteText ?? DBNull.Value);
+                        sqlCommand.Parameters.AddWithValue("@CreatedBy", "CSIMS.HQ");
+                        sqlCommand.Parameters.AddWithValue("@CreatedDate", "CSIMS.HQ");
+
+                        sqlCommand.ExecuteNonQuery();
+                    }
+                    MessageBox.Show("success");
+                }
+            }
+            catch (SqlException SQLException)
+            {
+                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
+            }
+            catch (Exception ex)
+            {
+                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+            }
+            finally
+            {
+                sqlConnection.Close();
+            }
+        }
     }
+
+
 
 } // End of AdmissionsData class
 

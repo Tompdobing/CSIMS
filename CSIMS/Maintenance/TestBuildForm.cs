@@ -1,4 +1,7 @@
-﻿using System;
+﻿using CSIMS.BusinessLogic.Validator;
+using Krypton.Toolkit;
+using Krypton.Toolkit.Suite.Extended.Dialogs;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +13,7 @@ using System.Windows.Forms;
 
 namespace CSIMS.Maintenance
 {
-    public partial class TestBuildForm : Form
+    public partial class TestBuildForm : KryptonForm
     {
         public TestBuildForm()
         {
@@ -24,6 +27,18 @@ namespace CSIMS.Maintenance
         private void TestBuildForm_Load(object sender, EventArgs e)
         {
             ExecuteFormLoad();
+            string userName = KryptonInputBox.Show("Enter your name", "Name", "John Doe");
+            EntryValidator entryValidator = new EntryValidator();
+
+            try
+            {
+                // Simulate an exception for testing
+                throw new Exception("Sample Exception");
+            }
+            catch (Exception ex)
+            {
+                EntryValidator.HandleExceptionWithDialog(ex, "Error", true, true);
+            }
         }
         /// <summary>
         /// This method is called when the form is loaded
@@ -39,14 +54,26 @@ namespace CSIMS.Maintenance
             //kryptonTextBox1.StateCommon.Content.Color1 = Color.Black;
             //kryptonTextBox1.StateCommon.Back.Color1 = Color.White;
             ////kryptonTextBox1.StateCommon.Back.GetBackColor2 = Color.White;
+
+            Exception sampleException = new Exception("Sample Exception");
+            KryptonExceptionCaptureDialog kryptonExceptionCaptureDialog = new KryptonExceptionCaptureDialog(sampleException, "Error", true, false);
+            kryptonExceptionCaptureDialog.Font = new Font("Segoe UI", 25);
+            kryptonExceptionCaptureDialog.ShowDialog();
         }
 
+        private void PopulateRandomData()
+        {
 
+        }
 
+        private void kryptonButton1_Click(object sender, EventArgs e)
+        {
 
+        }
 
+        private void kryptonButton2_Click(object sender, EventArgs e)
+        {
 
-
-
+        }
     }
 }

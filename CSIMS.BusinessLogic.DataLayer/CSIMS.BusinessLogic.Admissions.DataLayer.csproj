@@ -273,6 +273,10 @@
       <Project>{d9a6fdb7-eed8-47ea-af97-6127705fa78d}</Project>
       <Name>CSIMS.BusinessLogic.SettingsManager</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.Validator\CSIMS.BusinessLogic.Validator.csproj">
+      <Project>{5268F920-D91E-49E7-86E1-5E12C50A8B26}</Project>
+      <Name>CSIMS.BusinessLogic.Validator</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
