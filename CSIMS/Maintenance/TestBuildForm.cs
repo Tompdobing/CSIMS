@@ -1,6 +1,9 @@
 ﻿using CSIMS.BusinessLogic.Validator;
+using CSIMS.Properties;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Dialogs;
+using Krypton.Toolkit.Suite.Extended.Settings.Classes;
+using Krypton.Toolkit.Suite.Extended.Specialised.Dialogs;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -28,37 +31,24 @@ namespace CSIMS.Maintenance
         {
             ExecuteFormLoad();
             string userName = KryptonInputBox.Show("Enter your name", "Name", "John Doe");
-            EntryValidator entryValidator = new EntryValidator();
 
-            try
-            {
-                // Simulate an exception for testing
-                throw new Exception("Sample Exception");
-            }
-            catch (Exception ex)
-            {
-                EntryValidator.HandleExceptionWithDialog(ex, "Error", true, true);
-            }
+
+
+            //KryptonSplashDialog splashDialog = new KryptonSplashDialog(true, @"Extended Toolkit Test App", Resources.production);
+            //splashDialog.ShowDialog();
         }
         /// <summary>
         /// This method is called when the form is loaded
         /// </summary>
         private void ExecuteFormLoad()
         {
-            // Customize the appearance of the textbox using Krypton Toolkit
-            //kryptonTextBox1.StateCommon.Border.Color1 = Color.Gray;
-            //kryptonTextBox1.StateCommon.Border.Color2 = Color.Gray;
-            //kryptonTextBox1.StateCommon.Border.DrawBorders = Krypton.Toolkit.PaletteDrawBorders.All;
-            //kryptonTextBox1.StateCommon.Border.Rounding = 5;
-            //kryptonTextBox1.StateCommon.Content.Font = new Font("Arial", 12, FontStyle.Regular);
-            //kryptonTextBox1.StateCommon.Content.Color1 = Color.Black;
-            //kryptonTextBox1.StateCommon.Back.Color1 = Color.White;
-            ////kryptonTextBox1.StateCommon.Back.GetBackColor2 = Color.White;
+            //SpecialisedDialogBooleanSettingsManager settingsManager = new SpecialisedDialogBooleanSettingsManager();
+            //settingsManager.LoadSettings();
 
-            Exception sampleException = new Exception("Sample Exception");
-            KryptonExceptionCaptureDialog kryptonExceptionCaptureDialog = new KryptonExceptionCaptureDialog(sampleException, "Error", true, false);
-            kryptonExceptionCaptureDialog.Font = new Font("Segoe UI", 25);
-            kryptonExceptionCaptureDialog.ShowDialog();
+            //Exception sampleException = new Exception("Sample Exception");
+            //KryptonExceptionCaptureDialog kryptonExceptionCaptureDialog = new KryptonExceptionCaptureDialog(sampleException, "Error", true, false);
+            //kryptonExceptionCaptureDialog.Font = new Font("Segoe UI", 25, FontStyle.Bold);
+            //kryptonExceptionCaptureDialog.ShowDialog();
         }
 
         private void PopulateRandomData()
