@@ -1,4 +1,5 @@
-﻿using CSIMS.BusinessLogic.Validator;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using CSIMS.BusinessLogic.Validator;
 using CSIMS.Properties;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Dialogs;
@@ -18,9 +19,12 @@ namespace CSIMS.Maintenance
 {
     public partial class TestBuildForm : KryptonForm
     {
+        
         public TestBuildForm()
         {
             InitializeComponent();
+            this.Palette = PaletteManager.Instance.GlobalPalette;
+            this.PaletteMode = PaletteMode.Custom;
         }
         /// <summary>
         /// This method is called when the form is loaded   
@@ -30,7 +34,9 @@ namespace CSIMS.Maintenance
         private void TestBuildForm_Load(object sender, EventArgs e)
         {
             ExecuteFormLoad();
-            string userName = KryptonInputBox.Show("Enter your name", "Name", "John Doe");
+            //string userName = KryptonInputBox.Show("Enter your name", "Name", "John Doe");
+            
+            
 
 
 

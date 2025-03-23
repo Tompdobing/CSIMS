@@ -68,32 +68,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 primaryScreenBounds.Y + (primaryScreenBounds.Height - KForm.Height) / 2);
         }
 
-        public void CreateCustomPalette()
-        {
-            customPalette = new KryptonCustomPaletteBase();
-
-            // Set custom colors for the palette
-            //customPalette.BasePaletteMode = PaletteMode.ProfessionalSystem;
-            //customPalette.ButtonStyles.ButtonCommon.StateCommon.Back.Color1 = Color.FromArgb(255, 128, 128);
-            //customPalette.ButtonStyles.ButtonCommon.StateCommon.Back.Color2 = Color.FromArgb(255, 64, 64);
-            //customPalette.ButtonStyles.ButtonCommon.StateCommon.Content.ShortText.Color1 = Color.White;
-            //customPalette.ButtonStyles.ButtonCommon.StateCommon.Content.ShortText.Color2 = Color.White;
-
-            //customPalette.FormStyles.FormMain.StateCommon.Back.Color1 = Color.FromArgb(220, 217, 211);
-            //customPalette.FormStyles.FormMain.StateCommon.Back.Color2 = Color.FromArgb(220, 217, 211);
-
-            //customPalette.HeaderStyles.HeaderForm.StateCommon.Back.Color1 = Color.FromArgb(128, 128, 255);
-            //customPalette.HeaderStyles.HeaderForm.StateCommon.Back.Color2 = Color.FromArgb(64, 64, 255);
-            //customPalette.HeaderStyles.HeaderForm.StateCommon.Content.ShortText.Color1 = Color.White;
-            //customPalette.HeaderStyles.HeaderForm.Content.ShortText.Color2 = Color.White;
-
-            //customPalette.PanelStyles.PanelCommon.StateCommon.Back.Color1 = Color.FromArgb(255, 255, 255);
-            //customPalette.PanelStyles.PanelCommon.StateCommon.Back.Color2 = Color.FromArgb(255, 255, 255);
-
-            // Set padding and font for KryptonTextBox
-            //customPalette.InputControlStyles.InputControlCommon.StateCommon.Content.Padding = new Padding(7);
-            //customPalette.InputControlStyles.InputControlCommon.StateCommon.Content.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Regular);
-        }
+       
         public void SetTextBoxPadding(KryptonForm form)
         {
             foreach (KryptonTextBox textBox in form.Controls.OfType<KryptonTextBox>())
