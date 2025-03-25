@@ -1,4 +1,5 @@
-﻿using CSIMS.BusinessLogic.Validator;
+﻿using CSIMS.BusinessLogic.SettingsManager;
+using CSIMS.BusinessLogic.Validator;
 using CSIMS.Properties;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Dialogs;
@@ -16,11 +17,13 @@ using System.Windows.Forms;
 
 namespace CSIMS.Maintenance
 {
-    public partial class TestBuildForm : KryptonForm
+    public partial class TestBuildForm : BaseForm
     {
+        
         public TestBuildForm()
         {
             InitializeComponent();
+            
         }
         /// <summary>
         /// This method is called when the form is loaded   
@@ -30,40 +33,23 @@ namespace CSIMS.Maintenance
         private void TestBuildForm_Load(object sender, EventArgs e)
         {
             ExecuteFormLoad();
-            string userName = KryptonInputBox.Show("Enter your name", "Name", "John Doe");
+            
+
+                        
+            
+            
 
 
-
-            //KryptonSplashDialog splashDialog = new KryptonSplashDialog(true, @"Extended Toolkit Test App", Resources.production);
-            //splashDialog.ShowDialog();
+            
         }
         /// <summary>
         /// This method is called when the form is loaded
         /// </summary>
         private void ExecuteFormLoad()
         {
-            //SpecialisedDialogBooleanSettingsManager settingsManager = new SpecialisedDialogBooleanSettingsManager();
-            //settingsManager.LoadSettings();
-
-            //Exception sampleException = new Exception("Sample Exception");
-            //KryptonExceptionCaptureDialog kryptonExceptionCaptureDialog = new KryptonExceptionCaptureDialog(sampleException, "Error", true, false);
-            //kryptonExceptionCaptureDialog.Font = new Font("Segoe UI", 25, FontStyle.Bold);
-            //kryptonExceptionCaptureDialog.ShowDialog();
+           
+           
         }
 
-        private void PopulateRandomData()
-        {
-
-        }
-
-        private void kryptonButton1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void kryptonButton2_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

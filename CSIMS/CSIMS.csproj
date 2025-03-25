@@ -409,6 +409,12 @@
     <Compile Include="Maintenance\MaintenanceWindow.Designer.cs">
       <DependentUpon>MaintenanceWindow.cs</DependentUpon>
     </Compile>
+    <Compile Include="Maintenance\Temp1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Maintenance\Temp1.Designer.cs">
+      <DependentUpon>Temp1.cs</DependentUpon>
+    </Compile>
     <Compile Include="Maintenance\TestBuildForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -420,6 +426,9 @@
     </Compile>
     <Compile Include="StudentManager\StudentSearch.Designer.cs">
       <DependentUpon>StudentSearch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\BaseForm.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
@@ -456,6 +465,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance\MaintenanceWindow.resx">
       <DependentUpon>MaintenanceWindow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Maintenance\Temp1.resx">
+      <DependentUpon>Temp1.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance\TestBuildForm.resx">
       <DependentUpon>TestBuildForm.cs</DependentUpon>

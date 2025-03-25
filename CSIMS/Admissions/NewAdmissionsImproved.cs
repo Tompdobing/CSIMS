@@ -16,7 +16,7 @@ using System.Windows.Forms;
 
 namespace CSIMS.Admissions
 {
-    public partial class NewAdmissionsImproved : KryptonForm
+    public partial class NewAdmissionsImproved : BaseForm
     {
         #region Declarations
 
@@ -29,11 +29,13 @@ namespace CSIMS.Admissions
 
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
-        private System.Windows.Forms.Button toggleButton;
+
         #endregion
         public NewAdmissionsImproved()
         {
             InitializeComponent();
+            this.Palette = PaletteManager.Instance.GlobalPalette;
+            this.PaletteMode = PaletteMode.Custom;
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
@@ -45,7 +47,7 @@ namespace CSIMS.Admissions
         {
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
-                       localFormSetup.SetFormIcon(this);
+            localFormSetup.SetFormIcon(this);
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
 

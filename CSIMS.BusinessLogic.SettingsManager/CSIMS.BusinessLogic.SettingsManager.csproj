@@ -107,6 +107,7 @@
     <Compile Include="ControlSetup.cs" />
     <Compile Include="GlobalFormSetup.cs" />
     <Compile Include="GlobalSettings.cs" />
+    <Compile Include="PaletteManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

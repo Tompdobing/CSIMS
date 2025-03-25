@@ -143,7 +143,7 @@ namespace CSIMS
 
         private void viewAllAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
+            ApplicationUtilities.UnderConstruction();
         }
 
         private void admissionRecordToolStripMenuItem_Click(object sender, EventArgs e)
@@ -153,17 +153,17 @@ namespace CSIMS
 
         private void updateAdmissionToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
+            ApplicationUtilities.UnderConstruction();
         }
 
         private void viewAdmissionsByYearToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
+            ApplicationUtilities.UnderConstruction();
         }
 
         private void viewOpenAdmissionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
+            ApplicationUtilities.UnderConstruction();
         }
 
         private void newadmissionsImToolStripMenuItem_Click(object sender, EventArgs e)
@@ -174,25 +174,58 @@ namespace CSIMS
 
         private void reportingToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            AdmissionSearch admissionsOverview = new AdmissionSearch();
-            admissionsOverview.ShowDialog();
+            ApplicationUtilities.UnderConstruction();
+            //AdmissionSearch admissionsOverview = new AdmissionSearch();
+            //admissionsOverview.ShowDialog();
         }
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-      TestBuildForm testBuildForm = new TestBuildForm();
-            testBuildForm.ShowDialog();
+  
         }
 
         private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string message = "This action will reset the Admissions Scheme. It will delete all admissions data and reseed all tables within. This action is destructive are you sure you wish to continue?";
-            string caption = "Confirm Reset";
-            DialogResult result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button2);
+            ApplicationUtilities.UnderConstruction();
+            //string message = "This action will reset the Admissions Scheme. It will delete all admissions data and reseed all tables within. This action is destructive are you sure you wish to continue?";
+            //string caption = "Confirm Reset";
+            //DialogResult result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button2);
+
+            //if (result == DialogResult.Yes)
+            //{
+                //HQDatabaseAdministration.ResetAdmissionsTables();
+            //}
+        }
+
+        private void testBuildFormToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            TestBuildForm testBuildForm = new TestBuildForm();
+            testBuildForm.ShowDialog();
+        }
+
+        private void testFormToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Temp1 temp1 = new Temp1();
+            temp1.ShowDialog();
+        }
+
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // Confirm logout
+            string message = "Are you sure you want to logout?";
+            string caption = "Confirm Logout";
+            DialogResult result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
-                HQDatabaseAdministration.ResetAdmissionsTables();
+            
+
+                // Open the login form
+                CSIMSLogin loginForm = new CSIMSLogin();
+                loginForm.Show();
+
+                // Close the current form
+                this.Close();
             }
         }
     }
