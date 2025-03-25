@@ -117,49 +117,4 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="kryptonAboutBoxManager1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="kryptonAboutBoxManager1.ApplicationIcon" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-</value>
-  </data>
-  <data name="kryptonAboutBoxManager1.Assembly" mimetype="application/x-microsoft.net.object.binary.base64">
-    <value>
-        AAEAAAD/////AQAAAAAAAAAEAQAAAB9TeXN0ZW0uVW5pdHlTZXJpYWxpemF0aW9uSG9sZGVyAwAAAARE
-        YXRhCVVuaXR5VHlwZQxBc3NlbWJseU5hbWUBAAEIBgIAAABtS3J5cHRvbi5Ub29sa2l0LlN1aXRlLkV4
-        dGVuZGVkLkRpYWxvZ3MsIFZlcnNpb249ODUuMjQuOC4yMzksIEN1bHR1cmU9bmV1dHJhbCwgUHVibGlj
-        S2V5VG9rZW49YTg3ZTY3M2U5ZWNiNmU4ZQYAAAAJAgAAAAs=
-</value>
-  </data>
-  <metadata name="kryptonCustomPaletteBase1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>218, 17</value>
-  </metadata>
 </root>

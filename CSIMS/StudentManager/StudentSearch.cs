@@ -34,7 +34,7 @@ namespace CSIMS.StudentManager
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Student Centre : Classification: Restricted");
             localFormSetup.SetFormIcon(this);
-            GlobalFormSetup.SetTextBoxBackColor(this);
+            //GlobalFormSetup.SetTextBoxBackColor(this);
 
             controlSetup.PopulateFormNames(searchFormcmb);
         }

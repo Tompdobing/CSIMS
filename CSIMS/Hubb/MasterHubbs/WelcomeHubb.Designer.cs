@@ -61,11 +61,13 @@
             this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.databaseActionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.resetAdmissionsStructureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
-            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.configurationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.schoolConfigToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.yearGroupManagementToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.testBuildFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.testFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -101,8 +103,9 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
+            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
@@ -311,6 +314,9 @@
             // 
             // testToolStripMenuItem
             // 
+            this.testToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.testBuildFormToolStripMenuItem,
+            this.testFormToolStripMenuItem});
             this.testToolStripMenuItem.Name = "testToolStripMenuItem";
             this.testToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
             this.testToolStripMenuItem.Text = "Test";
@@ -331,6 +337,28 @@
             this.resetAdmissionsStructureToolStripMenuItem.Text = "Reset Admissions Structure";
             this.resetAdmissionsStructureToolStripMenuItem.Click += new System.EventHandler(this.resetAdmissionsStructureToolStripMenuItem_Click);
             // 
+            // configurationToolStripMenuItem
+            // 
+            this.configurationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.schoolConfigToolStripMenuItem});
+            this.configurationToolStripMenuItem.Name = "configurationToolStripMenuItem";
+            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.configurationToolStripMenuItem.Text = "Configuration";
+            // 
+            // schoolConfigToolStripMenuItem
+            // 
+            this.schoolConfigToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.yearGroupManagementToolStripMenuItem});
+            this.schoolConfigToolStripMenuItem.Name = "schoolConfigToolStripMenuItem";
+            this.schoolConfigToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
+            this.schoolConfigToolStripMenuItem.Text = "School Config";
+            // 
+            // yearGroupManagementToolStripMenuItem
+            // 
+            this.yearGroupManagementToolStripMenuItem.Name = "yearGroupManagementToolStripMenuItem";
+            this.yearGroupManagementToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.yearGroupManagementToolStripMenuItem.Text = "Year Group Management";
+            // 
             // statusStrip1
             // 
             this.statusStrip1.AutoSize = false;
@@ -349,27 +377,19 @@
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
-            // configurationToolStripMenuItem
+            // testBuildFormToolStripMenuItem
             // 
-            this.configurationToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.schoolConfigToolStripMenuItem});
-            this.configurationToolStripMenuItem.Name = "configurationToolStripMenuItem";
-            this.configurationToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
-            this.configurationToolStripMenuItem.Text = "Configuration";
+            this.testBuildFormToolStripMenuItem.Name = "testBuildFormToolStripMenuItem";
+            this.testBuildFormToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.testBuildFormToolStripMenuItem.Text = "TestBuildForm";
+            this.testBuildFormToolStripMenuItem.Click += new System.EventHandler(this.testBuildFormToolStripMenuItem_Click);
             // 
-            // schoolConfigToolStripMenuItem
+            // testFormToolStripMenuItem
             // 
-            this.schoolConfigToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.yearGroupManagementToolStripMenuItem});
-            this.schoolConfigToolStripMenuItem.Name = "schoolConfigToolStripMenuItem";
-            this.schoolConfigToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.schoolConfigToolStripMenuItem.Text = "School Config";
-            // 
-            // yearGroupManagementToolStripMenuItem
-            // 
-            this.yearGroupManagementToolStripMenuItem.Name = "yearGroupManagementToolStripMenuItem";
-            this.yearGroupManagementToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
-            this.yearGroupManagementToolStripMenuItem.Text = "Year Group Management";
+            this.testFormToolStripMenuItem.Name = "testFormToolStripMenuItem";
+            this.testFormToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.testFormToolStripMenuItem.Text = "TestForm";
+            this.testFormToolStripMenuItem.Click += new System.EventHandler(this.testFormToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
@@ -433,6 +453,8 @@
         private System.Windows.Forms.ToolStripMenuItem configurationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem schoolConfigToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem yearGroupManagementToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem testBuildFormToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem testFormToolStripMenuItem;
     }
 }
 

@@ -28,13 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TestBuildForm));
             this.kryptonSplitButton1 = new Krypton.Toolkit.Suite.Extended.Dialogs.KryptonSplitButton();
-            this.kryptonAboutBoxManager1 = new Krypton.Toolkit.Suite.Extended.Dialogs.KryptonAboutBoxManager();
             this.kryptonTextBox1 = new Krypton.Toolkit.KryptonTextBox();
-            this.kryptonCustomPaletteBase1 = new Krypton.Toolkit.KryptonCustomPaletteBase(this.components);
             this.kryptonTextBox2 = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonButton1 = new Krypton.Toolkit.KryptonButton();
             this.SuspendLayout();
             // 
             // kryptonSplitButton1
@@ -46,52 +43,40 @@
             this.kryptonSplitButton1.TabIndex = 0;
             this.kryptonSplitButton1.Values.Text = "kryptonSplitButton1";
             // 
-            // kryptonAboutBoxManager1
-            // 
-            this.kryptonAboutBoxManager1.AboutText = "About";
-            this.kryptonAboutBoxManager1.Application = null;
-            this.kryptonAboutBoxManager1.ApplicationDescription = "Krypton.Toolkit.Suite.Extended.Dialogs";
-            this.kryptonAboutBoxManager1.ApplicationIcon = ((System.Drawing.Image)(resources.GetObject("kryptonAboutBoxManager1.ApplicationIcon")));
-            this.kryptonAboutBoxManager1.ApplicationText = "Application";
-            this.kryptonAboutBoxManager1.Assembly = ((System.Reflection.Assembly)(resources.GetObject("kryptonAboutBoxManager1.Assembly")));
-            this.kryptonAboutBoxManager1.CopyrightText = "Copyright (c)";
-            this.kryptonAboutBoxManager1.FrameworkVersionText = "Framework Version";
-            this.kryptonAboutBoxManager1.ShowDescription = true;
-            this.kryptonAboutBoxManager1.ShowFrameworkVersion = true;
-            this.kryptonAboutBoxManager1.ShowSystemInformation = false;
-            this.kryptonAboutBoxManager1.ShowSystemInformationText = "&Show System Information";
-            this.kryptonAboutBoxManager1.VersionText = "Version";
-            // 
             // kryptonTextBox1
             // 
-            this.kryptonTextBox1.Location = new System.Drawing.Point(603, 145);
+            this.kryptonTextBox1.Location = new System.Drawing.Point(737, 151);
             this.kryptonTextBox1.Name = "kryptonTextBox1";
             this.kryptonTextBox1.Size = new System.Drawing.Size(289, 23);
             this.kryptonTextBox1.TabIndex = 1;
             this.kryptonTextBox1.Text = "kryptonTextBox1";
-            // 
-            // kryptonCustomPaletteBase1
-            // 
-            this.kryptonCustomPaletteBase1.BaseFont = new System.Drawing.Font("Segoe UI", 9F);
-            this.kryptonCustomPaletteBase1.BaseFontSize = 9F;
-            this.kryptonCustomPaletteBase1.BasePaletteType = Krypton.Toolkit.BasePaletteType.Custom;
-            this.kryptonCustomPaletteBase1.InputControlStyles.InputControlCommon.StateCommon.Back.Color1 = System.Drawing.Color.Red;
-            this.kryptonCustomPaletteBase1.InputControlStyles.InputControlCommon.StateNormal.Back.Color1 = System.Drawing.Color.Red;
-            this.kryptonCustomPaletteBase1.ThemeName = "";
-            this.kryptonCustomPaletteBase1.UseKryptonFileDialogs = true;
             // 
             // kryptonTextBox2
             // 
             this.kryptonTextBox2.Location = new System.Drawing.Point(647, 252);
             this.kryptonTextBox2.Name = "kryptonTextBox2";
             this.kryptonTextBox2.Size = new System.Drawing.Size(256, 23);
+            this.kryptonTextBox2.StateCommon.Back.Color1 = System.Drawing.Color.Red;
             this.kryptonTextBox2.TabIndex = 2;
+            // 
+            // kryptonButton1
+            // 
+            this.kryptonButton1.Location = new System.Drawing.Point(484, 241);
+            this.kryptonButton1.Name = "kryptonButton1";
+            this.kryptonButton1.Size = new System.Drawing.Size(90, 25);
+            this.kryptonButton1.StateCommon.Border.Color1 = System.Drawing.Color.Red;
+            this.kryptonButton1.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
+            | Krypton.Toolkit.PaletteDrawBorders.Left) 
+            | Krypton.Toolkit.PaletteDrawBorders.Right)));
+            this.kryptonButton1.TabIndex = 3;
+            this.kryptonButton1.Values.Text = "kryptonButton1";
             // 
             // TestBuildForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1267, 562);
+            this.Controls.Add(this.kryptonButton1);
             this.Controls.Add(this.kryptonTextBox2);
             this.Controls.Add(this.kryptonTextBox1);
             this.Controls.Add(this.kryptonSplitButton1);
@@ -106,9 +91,8 @@
         #endregion
 
         private Krypton.Toolkit.Suite.Extended.Dialogs.KryptonSplitButton kryptonSplitButton1;
-        private Krypton.Toolkit.Suite.Extended.Dialogs.KryptonAboutBoxManager kryptonAboutBoxManager1;
         private Krypton.Toolkit.KryptonTextBox kryptonTextBox1;
-        private Krypton.Toolkit.KryptonCustomPaletteBase kryptonCustomPaletteBase1;
         private Krypton.Toolkit.KryptonTextBox kryptonTextBox2;
+        private Krypton.Toolkit.KryptonButton kryptonButton1;
     }
 }

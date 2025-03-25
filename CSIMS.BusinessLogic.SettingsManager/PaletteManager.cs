@@ -15,15 +15,18 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private static readonly PaletteManager _instance = new PaletteManager();
         public KryptonCustomPaletteBase GlobalPalette { get; private set; }
 
-        private PaletteManager() 
+        private PaletteManager()
         {
-            //Set Base Palette Mode
             GlobalPalette = new KryptonCustomPaletteBase();
-            
-            // Form Background
+
+            // Base Palette Mode
             GlobalPalette.BasePaletteMode = PaletteMode.SparkleBlue;
 
-            //Common Button Style
+            // ---------------- Form Styling ----------------
+            GlobalPalette.FormStyles.FormMain.StateCommon.Back.Color1 = Color.White;
+            GlobalPalette.FormStyles.FormMain.StateCommon.Back.Color2 = Color.White;
+
+            // ---------------- Button Styling ----------------
             GlobalPalette.ButtonStyles.ButtonCommon.OverrideDefault.Back.Color1 = Color.SteelBlue;
             GlobalPalette.ButtonStyles.ButtonCommon.OverrideDefault.Back.Color2 = Color.LightSteelBlue;
             GlobalPalette.ButtonStyles.ButtonCommon.OverrideDefault.Border.Color1 = Color.DarkBlue;
@@ -33,26 +36,56 @@ namespace CSIMS.BusinessLogic.SettingsManager
             GlobalPalette.ButtonStyles.ButtonCommon.StateNormal.Border.Color1 = Color.DarkBlue;
             GlobalPalette.ButtonStyles.ButtonCommon.StateNormal.Border.Color2 = Color.DarkBlue;
             GlobalPalette.ButtonStyles.ButtonCommon.StateNormal.Content.ShortText.Color1 = Color.White;
+            GlobalPalette.ButtonStyles.ButtonCommon.StateTracking.Back.Color1 = Color.RoyalBlue;
+            GlobalPalette.ButtonStyles.ButtonCommon.StateTracking.Back.Color2 = Color.LightSteelBlue;
+            GlobalPalette.ButtonStyles.ButtonCommon.StateTracking.Border.Color1 = Color.Navy;
+            GlobalPalette.ButtonStyles.ButtonCommon.StateTracking.Content.ShortText.Color1 = Color.White;
 
-            // Common Textbox Style56
-            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color1 = Color.Red;
-            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color2 = Color.Red;
-            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color1 = Color.Red;
-            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color2 = Color.Red;
-            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Back.Color1 = Color.Red;
-            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Back.Color2 = Color.Red;
-            //GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Content.ShortText.Color1 = Color.Green;
+            // ---------------- TextBox Styling ----------------
+            // Common State
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color2 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Border.Color1 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Border.Color2 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Border.Rounding = 5;
+           
 
-            //GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color1 = Color.Black;
+            // Normal State
+            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color2 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Border.Color1 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Border.Color2 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Content.ShortText.Color1 = Color.Black;
 
+            // Active State
+            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Back.Color2 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Border.Color1 = Color.DarkBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Border.Color2 = Color.DarkBlue;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateActive.Content.ShortText.Color1 = Color.Black;
+
+            // Disabled State
+            GlobalPalette.InputControlStyles.InputControlCommon.StateDisabled.Back.Color1 = Color.LightGray;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateDisabled.Border.Color1 = Color.Gray;
+            GlobalPalette.InputControlStyles.InputControlCommon.StateDisabled.Content.ShortText.Color1 = Color.DarkGray;
+
+            // ---------------- Label Styling ----------------
+            GlobalPalette.LabelStyles.LabelNormalControl.StateCommon.ShortText.Color1 = Color.DarkSlateGray;
+
+            // ---------------- Header Styling ----------------
+            GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Back.Color1 = Color.SteelBlue;
+            GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Back.Color2 = Color.LightSteelBlue;
+            GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Content.ShortText.Color1 = Color.White;
+
+            // ---------------- General Border Rounding ----------------
+            GlobalPalette.Common.StateCommon.Border.Rounding = 10;
         }
 
         public static PaletteManager Instance
         {
-            get
-            {
-                return _instance;
-            }
+            get { return _instance; }
         }
+
     }
 }

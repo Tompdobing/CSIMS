@@ -8,24 +8,20 @@ namespace CSIMS.BusinessLogic.SettingsManager
     public class GlobalFormSetup
     {
         
-        private KryptonCustomPaletteBase customPalette;
+
         public void StaticFormSettings(KryptonForm myForm)
         {
             myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
             myForm.BackColor = SystemColors.AppWorkspace;
-            //myForm.BackColor = Color.FromArgb(255, 220, 217, 211);
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.None;
-
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
-            myForm.PaletteMode = PaletteMode.SparkleBlue;
-            myForm.Palette = customPalette;
+            myForm.Palette = PaletteManager.Instance.GlobalPalette;
+            myForm.PaletteMode = PaletteMode.Custom;
             myForm.AutoScroll = true;
             SetFormPosition(myForm);
-            //myForm.ShowScrollbars = true;
-            //SetTextBoxBackColor(myForm);
 
         }
 
