@@ -14,11 +14,13 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
         private static readonly PaletteManager _instance = new PaletteManager();
         public KryptonCustomPaletteBase GlobalPalette { get; private set; }
-
+        public KryptonManager GlobalManager { get; private set; }
         private PaletteManager()
         {
             GlobalPalette = new KryptonCustomPaletteBase();
-
+            GlobalManager = new KryptonManager();
+            GlobalManager.GlobalPalette = GlobalPalette;
+            
             // Base Palette Mode
             GlobalPalette.BasePaletteMode = PaletteMode.SparkleBlue;
 
@@ -50,6 +52,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Border.Rounding = 5;
            
+            
 
             // Normal State
             GlobalPalette.InputControlStyles.InputControlCommon.StateNormal.Back.Color1 = Color.White;
@@ -77,6 +80,31 @@ namespace CSIMS.BusinessLogic.SettingsManager
             GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Back.Color1 = Color.SteelBlue;
             GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Back.Color2 = Color.LightSteelBlue;
             GlobalPalette.HeaderStyles.HeaderPrimary.StateCommon.Content.ShortText.Color1 = Color.White;
+
+            // ---------------- ComboBox Styling ----------------
+            // Common State
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateCommon.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateCommon.Border.Color1 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateCommon.Border.Color2 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateCommon.Border.Rounding = 5;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateCommon.Content.ShortText.Color1 = Color.Black;
+
+            // Normal State
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateNormal.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateNormal.Border.Color1 = Color.SteelBlue;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateNormal.Content.ShortText.Color1 = Color.Black;
+
+            // Active (Focused) State
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateActive.Back.Color1 = Color.White;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateActive.Border.Color1 = Color.DarkBlue;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateActive.Content.ShortText.Color1 = Color.Black;
+
+            // Disabled State
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateDisabled.Back.Color1 = Color.LightGray;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateDisabled.Border.Color1 = Color.Gray;
+            GlobalPalette.InputControlStyles.InputControlStandalone.StateDisabled.Content.ShortText.Color1 = Color.DarkGray;
+
+
 
             // ---------------- General Border Rounding ----------------
             GlobalPalette.Common.StateCommon.Border.Rounding = 10;
