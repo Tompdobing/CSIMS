@@ -46,6 +46,9 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Drawing, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Drawing.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Drawing.dll</HintPath>
     </Reference>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Palette.Selectors, Version=70.22.11.312, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Palette.Selectors.70.22.11.312\lib\net481\Krypton.Toolkit.Suite.Extended.Palette.Selectors.dll</HintPath>
+    </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Tools, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Tools.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Tools.dll</HintPath>
     </Reference>

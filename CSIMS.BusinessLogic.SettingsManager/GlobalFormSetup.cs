@@ -18,8 +18,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.None;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
-            myForm.Palette = PaletteManager.Instance.GlobalPalette;
-            myForm.PaletteMode = PaletteMode.Custom;
+            //myForm.Palette = PaletteManager.Instance.GlobalPalette;
+            //myForm.PaletteMode = PaletteMode.Custom;
             myForm.AutoScroll = true;
             SetFormPosition(myForm);
 

@@ -24,18 +24,20 @@ namespace CSIMS.Admissions
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionData = new AdmissionsData();
+        #pragma warning disable S1144 // Disables warning 1591
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
-
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
+        #pragma warning restore S1144 // Disables warning 1591
 
         #endregion
         public NewAdmissionsImproved()
         {
             InitializeComponent();
-            this.Palette = PaletteManager.Instance.GlobalPalette;
-            this.PaletteMode = PaletteMode.Custom;
+            
+            //this.Palette = PaletteManager.Instance.GlobalPalette;
+            //this.PaletteMode = PaletteMode.Custom;
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
