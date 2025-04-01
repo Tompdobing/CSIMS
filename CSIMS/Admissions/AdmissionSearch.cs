@@ -71,7 +71,7 @@ namespace CSIMS.Admissions
             }
         }
 
-        public void DisableComboBoxIfEmpty(KryptonComboBox comboBox1, KryptonComboBox comboBox2)
+        public static void DisableComboBoxIfEmpty(KryptonComboBox comboBox1, KryptonComboBox comboBox2)
         {
             bool comboBox1HasValidItems = false;
             bool comboBox2HasValidItems = false;

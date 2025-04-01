@@ -20,7 +20,7 @@ steps:
   - task: UseDotNet@2
     inputs: 
           packageType: 'sdk'
-          version: '4.8.1'
+          version: '2.1.x'
 
   - task: NuGetToolInstaller@1
   
@@ -37,3 +37,5 @@ steps:
     inputs:
       testSelector: 'testAssemblies'
       testAssemblyVer2: '**\*test*.dll'
+
+
