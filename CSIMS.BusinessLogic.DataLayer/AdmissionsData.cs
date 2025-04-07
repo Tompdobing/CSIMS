@@ -206,7 +206,7 @@ namespace CSIMS.BusinessLogic.DataLayer
                                 new SqlParameter("@EmployerName", SqlDbType.NVarChar) { Value = parameters.EmployerName },
                                 new SqlParameter("@EmployerAddress", SqlDbType.NVarChar) { Value = parameters.EmployerAddress },
                                 new SqlParameter("@ParentalResponsibility", SqlDbType.Int) { Value = parameters.ParentalResponsibility != 0 ? 1 : 0 },
-                                new SqlParameter("@ParentsSeperated", SqlDbType.Int) { Value = parameters.ParentsSeperated != 0 ? 1 : 0 },
+                                new SqlParameter("@ParentsSeparated", SqlDbType.Int) { Value = parameters.ParentsSeperated != 0 ? 1 : 0 },
                                 new SqlParameter("@SchoolName", SqlDbType.NVarChar) { Value = parameters.SchoolName },
                                 new SqlParameter("@SchoolAddress", SqlDbType.NVarChar) { Value = parameters.SchoolAddress },
                                 new SqlParameter("@LastKeyStageCompleted", SqlDbType.NVarChar) { Value = parameters.LastKeyStageCompleted },
