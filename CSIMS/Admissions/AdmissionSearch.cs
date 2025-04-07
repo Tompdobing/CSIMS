@@ -19,11 +19,11 @@ namespace CSIMS.Admissions
         #region Declarations
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
-        private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
+        //private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionsDataAccess = new AdmissionsData();
         private static readonly StudentIDManager studentIDManager = new StudentIDManager();
-        private KryptonCheckBox selectAllCheckBox;
+        //private KryptonCheckBox selectAllCheckBox;
         #endregion
 
         public AdmissionSearch()
