@@ -14,7 +14,7 @@ namespace CSIMS.BusinessLogic.Validator
         public static bool IsValidUKPostcode(string postcode)
         {
             string ukPostcodeRegex = @"^([Gg][Ii][Rr] ?0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([A-Za-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z])))) ?[0-9][A-Za-z]{2})$";
-            return Regex.IsMatch(postcode, ukPostcodeRegex, (RegexOptions)1024);
+            return Regex.IsMatch(postcode, ukPostcodeRegex, RegexOptions.None, TimeSpan.FromMilliseconds(100));
         }
 
         public static void HandleExceptionWithDialog(Exception ex, string title, bool showDetails, bool showCopyButton)
