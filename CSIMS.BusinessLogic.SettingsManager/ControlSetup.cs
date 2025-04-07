@@ -200,67 +200,33 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 };
                 SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
 
-                Gender.Items.Add("");
-                while (sqlDataReader.Read())
-                {
-                    Gender.Items.Add(sqlDataReader[0].ToString());
-                }
-                Gender.Sorted = true;
+                PopulateComboBox(Gender, sqlDataReader);
 
-                // Move to the next result set for Nationality
                 if (sqlDataReader.NextResult())
                 {
-                    Nationality.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Nationality.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Nationality.Sorted = true;
-                }
-                // Move to the next result set for ResidencyStatus
-                if (sqlDataReader.NextResult())
-                {
-                    ResidencyStatus.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        ResidencyStatus.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    ResidencyStatus.Sorted = true;
-                }
-                // Move to the next result set for CountyName
-                if (sqlDataReader.NextResult())
-                {
-                    CountyName.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        CountyName.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    CountyName.Sorted = true;
+                    PopulateComboBox(Nationality, sqlDataReader);
                 }
 
-                // Move to the next result set for Country
                 if (sqlDataReader.NextResult())
                 {
-                    Country.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Country.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Country.Sorted = true;
-                }
-                // Move to the next result set for Relationship
-                if (sqlDataReader.NextResult())
-                {
-                    Relationship.Items.Add("");
-                    ECRelationship.Items.Add("");
-                    while (sqlDataReader.Read())
-                    {
-                        Relationship.Items.Add(sqlDataReader[0].ToString());
-                        ECRelationship.Items.Add(sqlDataReader[0].ToString());
-                    }
-                    Relationship.Sorted = true;
+                    PopulateComboBox(ResidencyStatus, sqlDataReader);
                 }
 
+                if (sqlDataReader.NextResult())
+                {
+                    PopulateComboBox(CountyName, sqlDataReader);
+                }
+
+                if (sqlDataReader.NextResult())
+                {
+                    PopulateComboBox(Country, sqlDataReader);
+                }
+
+                if (sqlDataReader.NextResult())
+                {
+                    PopulateComboBox(Relationship, sqlDataReader);
+                    PopulateComboBox(ECRelationship, sqlDataReader);
+                }
             }
             catch (Exception EX)
             {
@@ -271,6 +237,17 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 scon.Close();
             }
         }
+
+        private void PopulateComboBox(KryptonComboBox comboBox, SqlDataReader sqlDataReader)
+        {
+            comboBox.Items.Add("");
+            while (sqlDataReader.Read())
+            {
+                comboBox.Items.Add(sqlDataReader[0].ToString());
+            }
+            comboBox.Sorted = true;
+        }
+
 
         /// <summary>
         /// Populates the given combo boxes with control values for admissions search from the database.
