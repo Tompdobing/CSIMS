@@ -4,7 +4,9 @@
 # https://docs.microsoft.com/azure/devops/pipelines/apps/windows/dot-net
 
 trigger:
-- development
+  branches:
+    include:
+      - development
 
 pool:
   vmImage: 'windows-latest'
@@ -16,31 +18,57 @@ variables:
 
 steps:
 - task: NuGetToolInstaller@1
+  displayName: 'Install NuGet'
 
 - task: NuGetCommand@2
+  displayName: 'Restore NuGet packages'
   inputs:
     restoreSolution: '$(solution)'
+
 - task: SonarCloudPrepare@3
+  displayName: 'Prepare SonarCloud Analysis'
   inputs:
     SonarQube: 'SonarServiceHook'
     organization: 'tompdobingcsims'
     scannerMode: 'dotnet'
     projectKey: 'tompdobing_CSIMS'
     projectName: 'CSIMS'
+
 - task: VSBuild@1
+  displayName: 'Build solution'
   inputs:
     solution: '$(solution)'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
 
 - task: SonarQubeAnalyze@7
+  displayName: 'Run SonarQube Analysis'
   inputs:
     jdkversion: 'JAVA_HOME_17_X64'
 
 - task: VSTest@2
+  displayName: 'Run Unit Tests'
   inputs:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
+    testRunTitle: 'CSIMS Automated Tests'
+
 - task: SonarCloudPublish@3
+  displayName: 'Publish SonarCloud Quality Gate Results'
   inputs:
     pollingTimeoutSec: '300'
+
+# --- Artifact Publishing Steps ---
+
+- task: CopyFiles@2
+  displayName: 'Copy Output Files'
+  inputs:
+    contents: '**\bin\$(buildConfiguration)\**'
+    targetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Build Artifacts'
+  inputs:
+    pathToPublish: '$(Build.ArtifactStagingDirectory)'
+    artifactName: 'CSIMS_Build'
+    publishLocation: 'Container'
