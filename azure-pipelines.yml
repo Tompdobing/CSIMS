@@ -20,6 +20,9 @@ steps:
 - task: NuGetToolInstaller@1
   displayName: 'Install NuGet'
 
+- script: nuget locals all -clear
+  displayName: 'Clear NuGet Cache'
+
 - task: NuGetCommand@2
   displayName: 'Restore NuGet packages'
   inputs:
