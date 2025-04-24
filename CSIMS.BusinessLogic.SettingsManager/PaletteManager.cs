@@ -137,6 +137,11 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
             // ---------------- General Border Rounding ----------------
             GlobalPalette.Common.StateCommon.Border.Rounding = 10;
+
+            // ---------------- KryptonTableLayout Styling ----------------
+            GlobalPalette.PanelStyles.PanelCommon.StateCommon.Color1 = SystemColors.Control;
+            GlobalPalette.PanelStyles.PanelCommon.StateCommon.Color2 = SystemColors.Control;
+
         }
 
         /// <summary>
@@ -175,6 +180,12 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     CMB.StateTracking.Item.Border.Color1 = Color.Red;
                     CMB.StateCommon.DropBack.Color1 = Color.Red;
                     CMB.AlwaysActive = true;
+                }
+
+                if (control is KryptonTableLayoutPanel ktlp)
+                {
+                    ktlp.PaletteMode = PaletteMode.Custom;
+                    ktlp.Palette = GlobalPalette;
                 }
             }
         }
