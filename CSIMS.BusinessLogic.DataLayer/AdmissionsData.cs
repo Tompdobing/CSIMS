@@ -16,7 +16,8 @@ namespace CSIMS.BusinessLogic.DataLayer
     public class AdmissionsData
     {
         private readonly string connectionString = GlobalSettings.ConnectionString;
-        private readonly EntryValidator entryValidator = new EntryValidator();
+        private const string SQLExceptionMessage = "SQL Exception";
+        private const string GeneralExceptionMessage = "General Exception";
 
         /// <summary>
         ///  Retrieves all student admissions from the database and displays them in the provided DataGridView.
@@ -53,13 +54,13 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException SQLException)
             {
-                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
-                return;
+                EntryValidator.HandleExceptionWithDialog(SQLException, SQLExceptionMessage, true, true);
+               
             }
             catch (Exception ex)
             {
-                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
-                return;
+                EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
+               
             }
             finally
             {
@@ -94,11 +95,11 @@ namespace CSIMS.BusinessLogic.DataLayer
                 }
                 catch (SqlException SQLException)
                 {
-                    EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
+                    EntryValidator.HandleExceptionWithDialog(SQLException, SQLExceptionMessage, true, true);
                 }
                 catch (Exception ex)
                 {
-                    EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+                    EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
                 }
                 finally
                 {
@@ -142,11 +143,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException SQLException)
             {
-                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(SQLException, SQLExceptionMessage, true, true);
             }
             catch (Exception ex)
             {
-                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
             }
             finally
             {
@@ -227,11 +228,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException sqlEx)
             {
-                EntryValidator.HandleExceptionWithDialog(sqlEx, "SQL Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(sqlEx, SQLExceptionMessage, true, true);
             }
             catch (Exception ex)
             {
-                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
             }
         }
 
@@ -310,11 +311,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException SQLException)
             {
-                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(SQLException, SQLExceptionMessage, true, true);
             }
             catch (Exception ex)
             {
-                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
             }
             finally
             {
@@ -355,11 +356,11 @@ namespace CSIMS.BusinessLogic.DataLayer
             }
             catch (SqlException SQLException)
             {
-                EntryValidator.HandleExceptionWithDialog(SQLException, "SQL Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(SQLException, SQLExceptionMessage, true, true);
             }
             catch (Exception ex)
             {
-                EntryValidator.HandleExceptionWithDialog(ex, "General Exception", true, true);
+                EntryValidator.HandleExceptionWithDialog(ex, GeneralExceptionMessage, true, true);
             }
             finally
             {
