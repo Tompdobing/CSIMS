@@ -1,6 +1,7 @@
 ﻿using CSIMS.BusinessLogic.DataLayer;
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
+using CSIMS.Utilities;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.AdvancedDataGridView;
 using Krypton.Toolkit.Suite.Extended.Core;
@@ -36,8 +37,7 @@ namespace CSIMS.Admissions
         {
             InitializeComponent();
             
-            //this.Palette = PaletteManager.Instance.GlobalPalette;
-            //this.PaletteMode = PaletteMode.Custom;
+
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
@@ -206,7 +206,7 @@ namespace CSIMS.Admissions
                     string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
                     string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
                 {
-                    throw new Exception("111You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode");
+                    throw new ApplicationException("111You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode");
                 }
                 if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
                 {
@@ -264,26 +264,29 @@ namespace CSIMS.Admissions
             }
         }
 
+        
 
-        /// <summary>
-        /// Calculates the age based on the date of birth and sets the age text.
-        /// </summary>
-        private void CalculateAndSetAge()
-        {
-            DateTime dob = AdmiDetDobdtp.Value;
-            DateTime now = DateTime.Now;
 
-            int years = now.Year - dob.Year;
-            int months = now.Month - dob.Month;
 
-            if (months < 0)
-            {
-                years--;
-                months += 12;
-            }
+        ///// <summary>
+        ///// Calculates the age based on the date of birth and sets the age text.
+        ///// </summary>
+        //private void CalculateAndSetAge()
+        //{
+        //    DateTime dob = AdmiDetDobdtp.Value;
+        //    DateTime now = DateTime.Now;
 
-            AdmiDetAgetxt.Text = $"{years} Years {months} Months";
-        }
+        //    int years = now.Year - dob.Year;
+        //    int months = now.Month - dob.Month;
+
+        //    if (months < 0)
+        //    {
+        //        years--;
+        //        months += 12;
+        //    }
+
+        //    AdmiDetAgetxt.Text = $"{years} Years {months} Months";
+        //}
 
 
         //### METHOD DEFUNCT ###
@@ -412,7 +415,7 @@ namespace CSIMS.Admissions
 
         private void AdmiDetDobdtp_Leave_1(object sender, EventArgs e)
         {
-            CalculateAndSetAge();
+           
         }
 
         private void toolStripButton4_Click(object sender, EventArgs e)
@@ -452,6 +455,21 @@ namespace CSIMS.Admissions
             AdmiBasNotesDGV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
             AdmiBasNotesDGV.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         }
+
+        private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
+        {
+            // Call the base class method, passing the specific controls
+            CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
+
+        }
+        // Fix for CS0111: Renamed one of the duplicate methods to resolve the conflict.
+        // Fix for SPELL: Renamed "Dobdtp" to "DateOfBirthPicker" for better readability and to address the spelling issue.
+
+        //private void AdmiDetDateOfBirthPicker_ValueChanged(object sender, EventArgs e)
+        //{
+        //    // Call the base class method, passing the specific controls
+        //    CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
+        //}
 
 
 

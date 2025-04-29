@@ -43,7 +43,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             //GlobalPalette.BasePaletteMode = PaletteMode.Microsoft365Black;
 
             // ---------------- Form Styling ----------------
-            GlobalPalette.FormStyles.FormMain.StateCommon.Back.Color1 = Color.White;
+            GlobalPalette.FormStyles.FormMain.StateCommon.Back.Color1 = Color.Green;
             GlobalPalette.FormStyles.FormMain.StateCommon.Back.Color2 = Color.White;
 
             // ---------------- Button Styling ----------------

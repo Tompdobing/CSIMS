@@ -1,6 +1,7 @@
 ﻿using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using CSIMS.Properties;
+using CSIMS.Utilities;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Dialogs;
 using Krypton.Toolkit.Suite.Extended.Settings.Classes;
@@ -26,30 +27,16 @@ namespace CSIMS.Maintenance
             
         }
         /// <summary>
-        /// This method is called when the form is loaded   
+        /// This method is called when the form is loaded.
+        /// Currently, no specific actions are required during the load event.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The event data.</param>
         private void TestBuildForm_Load(object sender, EventArgs e)
         {
-            ExecuteFormLoad();
-            
-
-                        
-            
-            
-
-
-            
+            // Intentionally left empty as no initialization logic is required at this time.
         }
-        /// <summary>
-        /// This method is called when the form is loaded
-        /// </summary>
-        private void ExecuteFormLoad()
-        {
-           
-           
-        }
+
 
     }
 }
