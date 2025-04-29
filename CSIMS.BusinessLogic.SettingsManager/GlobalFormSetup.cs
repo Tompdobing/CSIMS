@@ -13,7 +13,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
-            myForm.BackColor = SystemColors.AppWorkspace;
+            //myForm.BackColor = SystemColors.ActiveCaption;
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.None;
@@ -65,15 +65,15 @@ namespace CSIMS.BusinessLogic.SettingsManager
         }
 
        
-        public void SetTextBoxPadding(KryptonForm form)
-        {
+            public void SetTextBoxPadding(KryptonForm form)
+            {
             foreach (KryptonTextBox textBox in form.Controls.OfType<KryptonTextBox>())
             {
                 textBox.StateCommon.Content.Padding = new Padding(7);
-            }
-        }
+    }
+}
 
-        private string GetVersionProduct()
+private string GetVersionProduct()
         {
             return "Winter";
         }

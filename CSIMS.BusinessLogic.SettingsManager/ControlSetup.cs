@@ -11,7 +11,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
     {
 
         private readonly string connectionString = GlobalSettings.ConnectionString;
-
+        private const string  CSIMSExceptionMessage = "CSIMSHQ - Exception";
         /// <summary>
         /// Populates the given combo box with form names from the database.
         /// </summary>
@@ -40,7 +40,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception EX)
             {
-                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -77,7 +77,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception EX)
             {
-                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -126,7 +126,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception EX)
             {
-                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
                 foreach (Control item in Form.Controls)
                 {
                     item.Enabled = false;
@@ -167,7 +167,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception EX)
             {
-                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -230,7 +230,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception EX)
             {
-                KryptonMessageBox.Show(EX.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -298,7 +298,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show(ex.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(ex.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -346,7 +346,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show(ex.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(ex.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
@@ -360,7 +360,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             try
             {
                 scon.Open();
-                SqlCommand sqlCommand = new SqlCommand("config.SElECT_ADMISSION_STATUS_SP", scon)
+                SqlCommand sqlCommand = new SqlCommand("config.SELECT_ADMISSION_STATUS_SP", scon)
                 {
                     CommandType = System.Data.CommandType.StoredProcedure
                 };
@@ -386,7 +386,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
             catch (Exception ex)
             {
-                KryptonMessageBox.Show(ex.Message, "CSIMSHQ - Exception", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
+                KryptonMessageBox.Show(ex.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
             }
             finally
             {
