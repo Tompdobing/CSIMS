@@ -460,7 +460,7 @@ namespace CSIMS.Admissions
         {
             // Call the base class method, passing the specific controls
             CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
-
+                                                                                                       
         }
         // Fix for CS0111: Renamed one of the duplicate methods to resolve the conflict.
         // Fix for SPELL: Renamed "Dobdtp" to "DateOfBirthPicker" for better readability and to address the spelling issue.
@@ -472,7 +472,7 @@ namespace CSIMS.Admissions
         //}
 
 
-
     }
 }
 
+ 
