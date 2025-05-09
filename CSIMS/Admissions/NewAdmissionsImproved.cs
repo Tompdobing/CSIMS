@@ -462,6 +462,11 @@ namespace CSIMS.Admissions
             CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
                                                                                                        
         }
+
+        private void kryptonLabel9_Click_1(object sender, EventArgs e)
+        {
+
+        }
         // Fix for CS0111: Renamed one of the duplicate methods to resolve the conflict.
         // Fix for SPELL: Renamed "Dobdtp" to "DateOfBirthPicker" for better readability and to address the spelling issue.
 
