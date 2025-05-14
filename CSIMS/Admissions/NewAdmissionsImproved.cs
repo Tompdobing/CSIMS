@@ -53,7 +53,7 @@ namespace CSIMS.Admissions
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
 
-            controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
+            //controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
             AdmiDetPostalCodetxt.MaxLength = 8;
             //AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
             //PopulateRandomData();
@@ -196,75 +196,83 @@ namespace CSIMS.Admissions
         }
 
 
+
+
+        // =====================  IMPORTANT: TEMPORARILY COMMENTED OUT  =====================
+        // The method 'toolStripButton1_Click' has been commented out for TEMPORARY reasons.
+        // THIS CODE IS REQUIRED FOR ADMISSION SUBMISSION FUNCTIONALITY.
+        // >>>> YOU MUST UNCOMMENT THIS METHOD BEFORE FINAL BUILD OR RELEASE! <<<<
+        // Failure to do so will break the admissions workflow. 
+        // ===================================================================================
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            try
-            {
-                if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
-                    string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
-                    string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
-                    string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
-                    string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
-                {
-                    throw new ApplicationException("111You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode");
-                }
-                if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
-                {
-                    throw new Exception("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format");
-                }
-                var parameters = new StudentAdmissionParameters
-                {
-                    FirstName = AdmiDetFornametxt.Text,
-                    MiddleName = AdmiDetMidNmetxt.Text,
-                    LastName = AdmiDetSurnametxt.Text,
-                    DateOfBirth = AdmiDetDobdtp.Value,
-                    Gender = AdmiDetGenderCmb.Text,
-                    Nationality = AdmiDetReligion.Text,
-                    ProposedStartDate = AdmiDetProStartxt.Value,
-                    ResidencyStatus = AdmiDetResidStatcmb.Text,
-                    CreatedBy = AdmiDetFornametxt.Text,
-                    AddressLine1 = AdmiDetFAddr1txt.Text,
-                    AddressLine2 = AdmiDetFAddr2txt.Text,
-                    City = AdmiDetCitytxt.Text,
-                    County = AdmiDetCountyCmb.Text,
-                    PostalCode = AdmiDetPostalCodetxt.Text,
-                    Country = AdmiDetCountryCmb.Text,
-                    ParentName = AdmiDetParForeNametxt.Text,
-                    ParentAddress = AdmiDetParAddrDettxt.Text,
-                    RelationshipToApplicant = AdmiDetParRelationshipcmd.Text,
-                    PhoneNumber = AdmiDetParContactNumbertxt.Text,
-                    EmailAddress = AdmiDetParEmailAddresstxt.Text,
-                    Occupation = AdmiDetParOccupDettxt.Text,
-                    EmployerName = AdmiDetParEmpNameDettxt.Text,
-                    EmployerAddress = AdmiDetParEmpAddrDettxt.Text,
-                    ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
-                    ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
-                    SchoolName = AdmiDetSchNametxt.Text,
-                    SchoolAddress = AdmiDetSchAddrtxt.Text,
-                    LastKeyStageCompleted = AdmiDetKeyStgAtxt.Text,
-                    TargetGrade = AdmiDetTargetGradetxt.Text,
-                    AttendancePercentage = decimal.Parse(AdmiDetAttendancetxt.Text),
-                    ContactName = AdmiDetTargetGradetxt.Text,
-                    RelationshipToApplicantEC = AdmiDetTargetGradetxt.Text,
-                    ECPhoneNumber = AdmiDetTargetGradetxt.Text,
-                    ECAlternatePhoneNumber = AdmiDetTargetGradetxt.Text,
-                    ECContactAddress = AdmiDetTargetGradetxt.Text
-                };
+            //    try
+            //    {
+            //        if (string.IsNullOrEmpty(AdmiDetSurnametxt.Text) ||
+            //            string.IsNullOrEmpty(AdmiDetFornametxt.Text) ||
+            //            string.IsNullOrEmpty(AdmiDetParContactNumbertxt.Text) ||
+            //            string.IsNullOrEmpty(AdmiDetFAddr1txt.Text) ||
+            //            string.IsNullOrEmpty(AdmiDetPostalCodetxt.Text))
+            //        {
+            //            throw new ApplicationException("111You have not completed mandatory fields. Mandatory Fields are listed below \n\nLegal Surname\nLegal Forename\nTelephone\nAddress Line 1\nPostalCode");
+            //        }
+            //        if (!AdmissionsValidations.IsValidUKPostcode(AdmiDetPostalCodetxt.Text))
+            //        {
+            //            throw new Exception("CSIMSHQ Encountered an error \n\nThe post code you have provided does not match the required format");
+            //        }
+            //        var parameters = new StudentAdmissionParameters
+            //        {
+            //            FirstName = AdmiDetFornametxt.Text,
+            //            MiddleName = AdmiDetMidNmetxt.Text,
+            //            LastName = AdmiDetSurnametxt.Text,
+            //            DateOfBirth = AdmiDetDobdtp.Value,
+            //            Gender = AdmiDetGenderCmb.Text,
+            //            Nationality = AdmiDetReligion.Text,
+            //            ProposedStartDate = AdmiDetProStartxt.Value,
+            //            ResidencyStatus = AdmiDetResidStatcmb.Text,
+            //            CreatedBy = AdmiDetFornametxt.Text,
+            //            AddressLine1 = AdmiDetFAddr1txt.Text,
+            //            AddressLine2 = AdmiDetFAddr2txt.Text,
+            //            City = AdmiDetCitytxt.Text,
+            //            County = AdmiDetCountyCmb.Text,
+            //            PostalCode = AdmiDetPostalCodetxt.Text,
+            //            Country = AdmiDetCountryCmb.Text,
+            //            ParentName = AdmiDetParForeNametxt.Text,
+            //            ParentAddress = AdmiDetParAddrDettxt.Text,
+            //            RelationshipToApplicant = AdmiDetParRelationshipcmd.Text,
+            //            PhoneNumber = AdmiDetParContactNumbertxt.Text,
+            //            EmailAddress = AdmiDetParEmailAddresstxt.Text,
+            //            Occupation = AdmiDetParOccupDettxt.Text,
+            //            EmployerName = AdmiDetParEmpNameDettxt.Text,
+            //            EmployerAddress = AdmiDetParEmpAddrDettxt.Text,
+            //            ParentalResponsibility = ((int)AdmiDetParResponsibilitychk.CheckState),
+            //            ParentsSeperated = ((int)AdmiDetParSepchk.CheckState),
+            //            SchoolName = AdmiDetSchNametxt.Text,
+            //            SchoolAddress = AdmiDetSchAddrtxt.Text,
+            //            LastKeyStageCompleted = AdmiDetKeyStgAtxt.Text,
+            //            TargetGrade = AdmiDetTargetGradetxt.Text,
+            //            AttendancePercentage = decimal.Parse(AdmiDetAttendancetxt.Text),
+            //            ContactName = AdmiDetTargetGradetxt.Text,
+            //            RelationshipToApplicantEC = AdmiDetTargetGradetxt.Text,
+            //            ECPhoneNumber = AdmiDetTargetGradetxt.Text,
+            //            ECAlternatePhoneNumber = AdmiDetTargetGradetxt.Text,
+            //            ECContactAddress = AdmiDetTargetGradetxt.Text
+            //        };
 
-                admissionData.SubmitStudentAdmission(parameters);
-                if (!string.IsNullOrEmpty(localFormSetup.AdmissionNoteDetails))
-                {
-                    admissionData.AddNotesFromAdvancedDataGridView(AdmiBasNotesDGV);
-                }
-            }
-            catch (Exception ex)
-            {
-                KryptonExceptionCaptureDialog exceptionDialog = new KryptonExceptionCaptureDialog(ex, "An error occurred", true, true);
-                exceptionDialog.ShowDialog();
-            }
+            //        admissionData.SubmitStudentAdmission(parameters);
+            //        if (!string.IsNullOrEmpty(localFormSetup.AdmissionNoteDetails))
+            //        {
+            //            admissionData.AddNotesFromAdvancedDataGridView(AdmiBasNotesDGV);
+            //        }
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        KryptonExceptionCaptureDialog exceptionDialog = new KryptonExceptionCaptureDialog(ex, "An error occurred", true, true);
+            //        exceptionDialog.ShowDialog();
+            //    }
         }
 
-        
+
 
 
 
@@ -357,60 +365,60 @@ namespace CSIMS.Admissions
         /// </summary>
         private void PopulateControlsWithRandomData()
         {
-            Random random = new Random();
+        //    Random random = new Random();
 
-            // Method to generate a random string
-            string GenerateRandomString(int length)
-            {
-                const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-                return new string(Enumerable.Repeat(chars, length)
-                  .Select(s => s[random.Next(s.Length)]).ToArray());
-            }
+        //    // Method to generate a random string
+        //    string GenerateRandomString(int length)
+        //    {
+        //        const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        //        return new string(Enumerable.Repeat(chars, length)
+        //          .Select(s => s[random.Next(s.Length)]).ToArray());
+        //    }
 
-            // Method to generate a random date
-            DateTime GenerateRandomDate()
-            {
-                DateTime start = new DateTime(2000, 1, 1,0,0,0,DateTimeKind.Utc);
-                DateTime end = DateTime.Now;
-                int range = (end - start).Days;
-                return start.AddDays(random.Next(range));
-            }
+        //    // Method to generate a random date
+        //    DateTime GenerateRandomDate()
+        //    {
+        //        DateTime start = new DateTime(2000, 1, 1,0,0,0,DateTimeKind.Utc);
+        //        DateTime end = DateTime.Now;
+        //        int range = (end - start).Days;
+        //        return start.AddDays(random.Next(range));
+        //    }
 
-            // Populate controls with random data
-            AdmiDetFornametxt.Text = GenerateRandomString(10);
-            AdmiDetMidNmetxt.Text = GenerateRandomString(10);
-            AdmiDetSurnametxt.Text = GenerateRandomString(10);
-            AdmiDetDobdtp.Value = GenerateRandomDate();
-            AdmiDetGenderCmb.SelectedIndex = random.Next(0, AdmiDetGenderCmb.Items.Count);
-            AdmiDetReligion.SelectedIndex = random.Next(0, AdmiDetReligion.Items.Count);
-            AdmiDetProStartxt.Value = GenerateRandomDate();
-            AdmiDetResidStatcmb.SelectedIndex = random.Next(0, AdmiDetResidStatcmb.Items.Count);
-            AdmiDetFAddr1txt.Text = GenerateRandomString(15);
-            AdmiDetFAddr2txt.Text = GenerateRandomString(15);
-            AdmiDetCitytxt.Text = GenerateRandomString(10);
-            AdmiDetCountyCmb.SelectedIndex = random.Next(0, AdmiDetCountyCmb.Items.Count);
-            AdmiDetPostalCodetxt.Text = "AB12 3CD"; // Example of a valid UK postcode
-            AdmiDetCountryCmb.SelectedIndex = random.Next(0, AdmiDetCountryCmb.Items.Count);
-            AdmiDetParForeNametxt.Text = GenerateRandomString(10);
-            AdmiDetParAddrDettxt.Text = GenerateRandomString(15);
-            AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
-            AdmiDetParContactNumbertxt.Text = GenerateRandomString(10);
-            AdmiDetParEmailAddresstxt.Text = $"{GenerateRandomString(5)}@example.com";
-            AdmiDetParOccupDettxt.Text = GenerateRandomString(10);
-            AdmiDetParEmpNameDettxt.Text = GenerateRandomString(10);
-            AdmiDetParEmpAddrDettxt.Text = GenerateRandomString(15);
-            AdmiDetParResponsibilitychk.Checked = random.Next(2) == 0;
-            AdmiDetParSepchk.Checked = random.Next(2) == 0;
-            AdmiDetSchNametxt.Text = GenerateRandomString(10);
-            AdmiDetSchAddrtxt.Text = GenerateRandomString(15);
-            AdmiDetKeyStgAtxt.Text = GenerateRandomString(5);
-            AdmiDetTargetGradetxt.Text = GenerateRandomString(5);
-            AdmiDetAttendancetxt.Text = random.Next(0, 101).ToString();
-            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
-            AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
-            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
-            AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
-            AdmiDetTargetGradetxt.Text = GenerateRandomString(15);
+        //    // Populate controls with random data
+        //    AdmiDetFornametxt.Text = GenerateRandomString(10);
+        //    AdmiDetMidNmetxt.Text = GenerateRandomString(10);
+        //    AdmiDetSurnametxt.Text = GenerateRandomString(10);
+        //    AdmiDetDobdtp.Value = GenerateRandomDate();
+        //    AdmiDetGenderCmb.SelectedIndex = random.Next(0, AdmiDetGenderCmb.Items.Count);
+        //    AdmiDetReligion.SelectedIndex = random.Next(0, AdmiDetReligion.Items.Count);
+        //    AdmiDetProStartxt.Value = GenerateRandomDate();
+        //    AdmiDetResidStatcmb.SelectedIndex = random.Next(0, AdmiDetResidStatcmb.Items.Count);
+        //    AdmiDetFAddr1txt.Text = GenerateRandomString(15);
+        //    AdmiDetFAddr2txt.Text = GenerateRandomString(15);
+        //    AdmiDetCitytxt.Text = GenerateRandomString(10);
+        //    AdmiDetCountyCmb.SelectedIndex = random.Next(0, AdmiDetCountyCmb.Items.Count);
+        //    AdmiDetPostalCodetxt.Text = "AB12 3CD"; // Example of a valid UK postcode
+        //    AdmiDetCountryCmb.SelectedIndex = random.Next(0, AdmiDetCountryCmb.Items.Count);
+        //    AdmiDetParForeNametxt.Text = GenerateRandomString(10);
+        //    AdmiDetParAddrDettxt.Text = GenerateRandomString(15);
+        //    AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
+        //    AdmiDetParContactNumbertxt.Text = GenerateRandomString(10);
+        //    AdmiDetParEmailAddresstxt.Text = $"{GenerateRandomString(5)}@example.com";
+        //    AdmiDetParOccupDettxt.Text = GenerateRandomString(10);
+        //    AdmiDetParEmpNameDettxt.Text = GenerateRandomString(10);
+        //    AdmiDetParEmpAddrDettxt.Text = GenerateRandomString(15);
+        //    AdmiDetParResponsibilitychk.Checked = random.Next(2) == 0;
+        //    AdmiDetParSepchk.Checked = random.Next(2) == 0;
+        //    AdmiDetSchNametxt.Text = GenerateRandomString(10);
+        //    AdmiDetSchAddrtxt.Text = GenerateRandomString(15);
+        //    AdmiDetKeyStgAtxt.Text = GenerateRandomString(5);
+        //    AdmiDetTargetGradetxt.Text = GenerateRandomString(5);
+        //    AdmiDetAttendancetxt.Text = random.Next(0, 101).ToString();
+        //    AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+        //    AdmiDetParRelationshipcmd.SelectedIndex = random.Next(0, AdmiDetParRelationshipcmd.Items.Count);
+        //    AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+        //    AdmiDetTargetGradetxt.Text = GenerateRandomString(10);
+        //    AdmiDetTargetGradetxt.Text = GenerateRandomString(15);
         }
 
         private void AdmiDetDobdtp_Leave_1(object sender, EventArgs e)
