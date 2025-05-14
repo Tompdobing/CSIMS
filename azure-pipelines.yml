@@ -1,71 +1,93 @@
-# .NET Desktop
-# Build and run tests for .NET Desktop or Windows classic desktop solutions.
+# Development Pipeline for .NET Desktop Applications
+# Optimized for Development Branch with SonarCloud, Caching, and Parallelization
 
 trigger:
   branches:
     include:
-      - development
-      - main
+      - Development  # Only trigger pipeline on Development branch
+      - feature/*    # Allow feature branches to run the pipeline for testing
 
 pool:
-  vmImage: 'windows-latest'
+  vmImage: 'windows-latest' # Use the latest Windows agent for builds
 
 variables:
-  solution: '**/*.sln'
+  solution: '**/*.sln'  # Define solution path to build
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-steps:
-- task: NuGetToolInstaller@1
-  displayName: 'Install NuGet'
+stages:
+- stage: Build  # First stage: Compile and prepare the application
+  jobs:
+  - job: Build
+    steps:
+    - task: NuGetToolInstaller@1
+      displayName: 'Install NuGet'  # Ensure NuGet is installed
 
-- script: nuget locals all -clear
-  displayName: 'Clear NuGet Cache'
+    - script: nuget locals all -clear
+      displayName: 'Clear NuGet Cache'  # Clears NuGet local cache to avoid stale dependencies
 
-- task: Cache@2
-  displayName: 'Cache NuGet Packages'
-  inputs:
-    key: 'nuget | "$(Agent.OS)" | **/packages.config'
-    path: '$(Build.SourcesDirectory)/packages'
+    - task: Cache@2
+      displayName: 'Cache NuGet Packages'  # Cache dependencies for faster builds
+      inputs:
+        key: 'nuget | "$(Agent.OS)" | **/packages.config'
+        path: '$(Build.SourcesDirectory)/packages'
 
-- task: NuGetCommand@2
-  displayName: 'Restore NuGet Packages'
-  inputs:
-    restoreSolution: '$(solution)'
+    - task: Cache@2
+      displayName: 'Cache Dotnet Tools'  # Cache dotnet tools for efficiency
+      inputs:
+        key: 'dotnet | "$(Agent.OS)" | **/global.json'
+        path: '$(HOME)/.dotnet/tools'
 
-- task: SonarCloudPrepare@3
-  displayName: 'Prepare SonarCloud Analysis'
-  inputs:
-    SonarQube: 'SonarServiceHook'
-    organization: 'tompdobingcsims'
-    scannerMode: 'dotnet'
-    projectKey: 'tompdobing_CSIMS'
-    projectName: 'CSIMS'
+    - task: NuGetCommand@2
+      displayName: 'Restore NuGet Packages'  # Restore dependencies before build
+      inputs:
+        restoreSolution: '$(solution)'
 
-- task: VSBuild@1
-  displayName: 'Build Solution'
-  inputs:
-    solution: '$(solution)'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    - task: SonarCloudPrepare@3
+      displayName: 'Prepare SonarCloud Analysis'  # Initialize SonarCloud scanning
+      inputs:
+        SonarQube: 'SonarServiceHook'
+        organization: 'tompdobingcsims'
+        scannerMode: 'dotnet'
+        projectKey: 'tompdobing_CSIMS'
+        projectName: 'CSIMS'
 
-- task: SonarQubeAnalyze@7
-  displayName: 'Run SonarQube Analysis'
-  inputs:
-    jdkversion: 'JAVA_HOME_17_X64'
+    - task: VSBuild@1
+      displayName: 'Build Solution'  # Compile the application
+      inputs:
+        solution: '$(solution)'
+        platform: '$(buildPlatform)'
+        configuration: '$(buildConfiguration)'
 
-- task: VSTest@2
-  displayName: 'Run Unit Tests'
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-    testRunTitle: 'CSIMS Automated Tests'
+- stage: Test  # Second stage: Run unit tests for validation
+  jobs:
+  - job: UnitTest
+    steps:
+    - task: VSTest@2
+      displayName: 'Run Unit Tests'  # Execute automated tests
+      inputs:
+        platform: '$(buildPlatform)'
+        configuration: '$(buildConfiguration)'
+        testRunTitle: 'CSIMS Automated Tests'
 
-- task: SonarCloudPublish@3
-  displayName: 'Publish SonarCloud Quality Gate Results'
-  inputs:
-    pollingTimeoutSec: '300'
+- stage: Analyze  # Third stage: Run SonarCloud analysis
+  condition: eq(variables['Build.SourceBranchName'], 'Development')  # Only execute on Development branch
+  jobs:
+  - job: SonarAnalysis
+    steps:
+    - task: SonarQubeAnalyze@7
+      displayName: 'Run SonarQube Analysis'  # Perform static code analysis
+      inputs:
+        jdkversion: 'JAVA_HOME_17_X64'
 
-- script: exit 1
-  displayName: 'Fail Build on SonarCloud Quality Gate Failure'
-  condition: eq(variables['SonarCloud.QualityGateStatus'], 'FAILED')
+    - task: SonarCloudPublish@3
+      displayName: 'Publish SonarCloud Quality Gate Results'  # Show quality gate results
+      inputs:
+        pollingTimeoutSec: '300'
+
+    - script: |
+        if [ "$(SonarCloud.QualityGateStatus)" == "FAILED" ]; then
+          echo "SonarCloud Quality Gate failed!"
+          exit 1
+        fi
+      displayName: 'Fail Build on SonarCloud Quality Gate Failure'  # Fail build if quality gate fails
