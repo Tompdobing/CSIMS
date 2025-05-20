@@ -179,6 +179,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                     CMB.StateTracking.Item.Back.Color1 = Color.Red;
                     CMB.StateTracking.Item.Border.Color1 = Color.Red;
                     CMB.StateCommon.DropBack.Color1 = Color.Red;
+
                     CMB.AlwaysActive = true;
                 }
 

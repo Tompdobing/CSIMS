@@ -14,6 +14,8 @@ namespace CSIMS.Utilities
             // Do not call InitializeComponent here
             this.PaletteMode = PaletteMode.Custom;
             this.Palette = PaletteManager.Instance.GlobalPalette;
+
+            
         }
 
         protected override void OnLoad(EventArgs e)
