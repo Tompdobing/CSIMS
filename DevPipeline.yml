@@ -35,7 +35,7 @@ stages:
     - task: Cache@2
       displayName: 'Cache Dotnet Tools'  # Cache dotnet tools for efficiency
       inputs:
-        key: 'dotnet | "$(Agent.OS)" | **/global.json'
+        key: 'dotnet | "$(Agent.OS)" | **/packages.config'
         path: '$(HOME)/.dotnet/tools'
 
     - task: NuGetCommand@2
