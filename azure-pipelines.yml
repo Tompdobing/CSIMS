@@ -4,7 +4,7 @@
 trigger:
   branches:
     include:
-      - Development  # Only trigger pipeline on Development branch
+      - development  # Only trigger pipeline on Development branch
       - feature/*    # Allow feature branches to run the pipeline for testing
 
 pool:
