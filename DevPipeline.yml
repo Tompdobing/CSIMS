@@ -25,7 +25,7 @@ steps:
 - task: Cache@2
   displayName: 'Cache NuGet Packages'
   inputs:
-    key: 'nuget | "$(Agent.OS)" | **/packages.lock.json'
+    key: 'nuget | "$(Agent.OS)" | **/packages.config'
     path: '$(Build.SourcesDirectory)/packages'
 
 - task: NuGetCommand@2
