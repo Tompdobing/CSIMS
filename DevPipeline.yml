@@ -29,12 +29,6 @@ stages:
         key: 'nuget | "$(Agent.OS)" | **/packages.config'
         path: '$(Build.SourcesDirectory)/packages'
 
-    - task: Cache@2
-      displayName: 'Cache Dotnet Tools'
-      inputs:
-        key: 'dotnet | "$(Agent.OS)" | **/packages.config'
-        path: '$(HOME)/.dotnet/tools'
-
     - task: NuGetCommand@2
       displayName: 'Restore NuGet Packages'
       inputs:
