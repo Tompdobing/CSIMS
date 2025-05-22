@@ -1,84 +1,71 @@
-# Development Pipeline for .NET Desktop Applications
-# Optimized for Development Branch with SonarCloud, Caching, and Parallelization
+# .NET Desktop
+# Build and run tests for .NET Desktop or Windows classic desktop solutions.
 
 trigger:
   branches:
     include:
-      - development  # Only trigger pipeline on Development branch
-      - feature/*    # Allow feature branches to run the pipeline for testing
+      - development
+      - feature/*
 
 pool:
-  vmImage: 'windows-latest' # Use the latest Windows agent for builds
+  vmImage: 'windows-latest'
 
 variables:
-  solution: '**/*.sln'  # Define solution path to build
+  solution: '**/*.sln'
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-stages:
-- stage: Build  # First stage: Compile and prepare the application
-  jobs:
-  - job: Build
-    steps:
-    - task: NuGetToolInstaller@1
-      displayName: 'Install NuGet'
+steps:
+- task: NuGetToolInstaller@1
+  displayName: 'Install NuGet'
 
-    - task: Cache@2
-      displayName: 'Cache NuGet Packages'
-      inputs:
-        key: 'nuget | "$(Agent.OS)" | **/packages.config'
-        path: '$(Build.SourcesDirectory)/packages'
+- script: nuget locals all -clear
+  displayName: 'Clear NuGet Cache'
 
-    - task: NuGetCommand@2
-      displayName: 'Restore NuGet Packages'
-      inputs:
-        restoreSolution: '$(solution)'
+- task: Cache@2
+  displayName: 'Cache NuGet Packages'
+  inputs:
+    key: 'nuget | "$(Agent.OS)" | **/packages.lock.json'
+    path: '$(Build.SourcesDirectory)/packages'
 
-    - task: VSBuild@1
-      displayName: 'Build Solution'
-      inputs:
-        solution: '$(solution)'
-        platform: '$(buildPlatform)'
-        configuration: '$(buildConfiguration)'
+- task: NuGetCommand@2
+  displayName: 'Restore NuGet Packages'
+  inputs:
+    restoreSolution: '$(solution)'
 
-- stage: Test  # Second stage: Run unit tests for validation
-  jobs:
-  - job: UnitTest
-    steps:
-    - task: VSTest@2
-      displayName: 'Run Unit Tests'
-      inputs:
-        platform: '$(buildPlatform)'
-        configuration: '$(build Configuration)'
-        testRunTitle: 'CSIMS Automated Tests'
+- task: SonarCloudPrepare@3
+  displayName: 'Prepare SonarCloud Analysis'
+  inputs:
+    SonarQube: 'SonarServiceHook'
+    organization: 'tompdobingcsims'
+    scannerMode: 'dotnet'
+    projectKey: 'tompdobing_CSIMS'
+    projectName: 'CSIMS'
 
-- stage: Analyze  # Third stage: Run SonarCloud analysis
-  condition: eq(variables['Build.SourceBranchName'], 'Development')  # Only execute on Development branch
-  jobs:
-  - job: SonarAnalysis
-    steps:
-    - task: SonarCloudPrepare@3
-      displayName: 'Prepare SonarCloud Analysis'
-      inputs:
-        SonarQube: 'SonarServiceHook'
-        organization: 'tompdobingcsims'
-        scannerMode: 'dotnet'
-        projectKey: 'tompdobing_CSIMS'
-        projectName: 'CSIMS'
+- task: VSBuild@1
+  displayName: 'Build Solution'
+  inputs:
+    solution: '$(solution)'
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
 
-    - task: SonarQubeAnalyze@7
-      displayName: 'Run SonarQube Analysis'
-      inputs:
-        jdkversion: 'JAVA_HOME_17_X64'
+- task: SonarQubeAnalyze@7
+  displayName: 'Run SonarQube Analysis'
+  inputs:
+    jdkversion: 'JAVA_HOME_17_X64'
 
-    - task: SonarCloudPublish@3
-      displayName: 'Publish SonarCloud Quality Gate Results'
-      inputs:
-        pollingTimeoutSec: '300'
+- task: VSTest@2
+  displayName: 'Run Unit Tests'
+  inputs:
+    platform: '$(buildPlatform)'
+    configuration: '$(buildConfiguration)'
+    testRunTitle: 'CSIMS Automated Tests'
 
-    - script: |
-        if [ "$(SonarCloud.QualityGateStatus)" == "FAILED" ]; then
-          echo "SonarCloud Quality Gate failed!"
-          exit 1
-        fi
-      displayName: 'Fail Build on SonarCloud Quality Gate Failure'
+- task: SonarCloudPublish@3
+  displayName: 'Publish SonarCloud Quality Gate Results'
+  inputs:
+    pollingTimeoutSec: '300'
+
+- script: exit 1
+  displayName: 'Fail Build on SonarCloud Quality Gate Failure'
+  condition: eq(variables['SonarCloud.QualityGateStatus'], 'FAILED')
