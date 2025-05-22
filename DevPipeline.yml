@@ -29,25 +29,16 @@ stages:
         key: 'nuget | "$(Agent.OS)" | **/packages.config'
         path: '$(Build.SourcesDirectory)/packages'
 
-#    - task: Cache@2
-#      displayName: 'Cache Dotnet Tools'
-#      inputs:
-#        key: 'dotnet | "$(Agent.OS)" | **/packages.config'
-#        path: '$(HOME)/.dotnet/tools'
+    - task: Cache@2
+      displayName: 'Cache Dotnet Tools'
+      inputs:
+        key: 'dotnet | "$(Agent.OS)" | **/packages.config'
+        path: '$(HOME)/.dotnet/tools'
 
     - task: NuGetCommand@2
       displayName: 'Restore NuGet Packages'
       inputs:
         restoreSolution: '$(solution)'
-
-    - task: SonarCloudPrepare@3
-      displayName: 'Prepare SonarCloud Analysis'
-      inputs:
-        SonarQube: 'SonarServiceHook'
-        organization: 'tompdobingcsims'
-        scannerMode: 'dotnet'
-        projectKey: 'tompdobing_CSIMS'
-        projectName: 'CSIMS'
 
     - task: VSBuild@1
       displayName: 'Build Solution'
@@ -64,7 +55,7 @@ stages:
       displayName: 'Run Unit Tests'
       inputs:
         platform: '$(buildPlatform)'
-        configuration: '$(buildConfiguration)'
+        configuration: '$(build Configuration)'
         testRunTitle: 'CSIMS Automated Tests'
 
 - stage: Analyze  # Third stage: Run SonarCloud analysis
@@ -72,6 +63,15 @@ stages:
   jobs:
   - job: SonarAnalysis
     steps:
+    - task: SonarCloudPrepare@3
+      displayName: 'Prepare SonarCloud Analysis'
+      inputs:
+        SonarQube: 'SonarServiceHook'
+        organization: 'tompdobingcsims'
+        scannerMode: 'dotnet'
+        projectKey: 'tompdobing_CSIMS'
+        projectName: 'CSIMS'
+
     - task: SonarQubeAnalyze@7
       displayName: 'Run SonarQube Analysis'
       inputs:
