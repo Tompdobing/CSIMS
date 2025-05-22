@@ -21,30 +21,27 @@ stages:
   - job: Build
     steps:
     - task: NuGetToolInstaller@1
-      displayName: 'Install NuGet'  # Ensure NuGet is installed
-
-    - script: nuget locals all -clear
-      displayName: 'Clear NuGet Cache'  # Clears NuGet local cache to avoid stale dependencies
+      displayName: 'Install NuGet'
 
     - task: Cache@2
-      displayName: 'Cache NuGet Packages'  # Cache dependencies for faster builds
+      displayName: 'Cache NuGet Packages'
       inputs:
         key: 'nuget | "$(Agent.OS)" | **/packages.config'
         path: '$(Build.SourcesDirectory)/packages'
 
     - task: Cache@2
-      displayName: 'Cache Dotnet Tools'  # Cache dotnet tools for efficiency
+      displayName: 'Cache Dotnet Tools'
       inputs:
         key: 'dotnet | "$(Agent.OS)" | **/packages.config'
         path: '$(HOME)/.dotnet/tools'
 
     - task: NuGetCommand@2
-      displayName: 'Restore NuGet Packages'  # Restore dependencies before build
+      displayName: 'Restore NuGet Packages'
       inputs:
         restoreSolution: '$(solution)'
 
     - task: SonarCloudPrepare@3
-      displayName: 'Prepare SonarCloud Analysis'  # Initialize SonarCloud scanning
+      displayName: 'Prepare SonarCloud Analysis'
       inputs:
         SonarQube: 'SonarServiceHook'
         organization: 'tompdobingcsims'
@@ -53,7 +50,7 @@ stages:
         projectName: 'CSIMS'
 
     - task: VSBuild@1
-      displayName: 'Build Solution'  # Compile the application
+      displayName: 'Build Solution'
       inputs:
         solution: '$(solution)'
         platform: '$(buildPlatform)'
@@ -64,7 +61,7 @@ stages:
   - job: UnitTest
     steps:
     - task: VSTest@2
-      displayName: 'Run Unit Tests'  # Execute automated tests
+      displayName: 'Run Unit Tests'
       inputs:
         platform: '$(buildPlatform)'
         configuration: '$(buildConfiguration)'
@@ -76,12 +73,12 @@ stages:
   - job: SonarAnalysis
     steps:
     - task: SonarQubeAnalyze@7
-      displayName: 'Run SonarQube Analysis'  # Perform static code analysis
+      displayName: 'Run SonarQube Analysis'
       inputs:
         jdkversion: 'JAVA_HOME_17_X64'
 
     - task: SonarCloudPublish@3
-      displayName: 'Publish SonarCloud Quality Gate Results'  # Show quality gate results
+      displayName: 'Publish SonarCloud Quality Gate Results'
       inputs:
         pollingTimeoutSec: '300'
 
@@ -90,4 +87,4 @@ stages:
           echo "SonarCloud Quality Gate failed!"
           exit 1
         fi
-      displayName: 'Fail Build on SonarCloud Quality Gate Failure'  # Fail build if quality gate fails
+      displayName: 'Fail Build on SonarCloud Quality Gate Failure'
