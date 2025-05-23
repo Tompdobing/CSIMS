@@ -46,6 +46,7 @@
             this.AdmiPersonDetTab = new System.Windows.Forms.TabPage();
             this.AdmiBasNotesDGV = new Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView();
             this.kryptonTableLayoutPanel2 = new Krypton.Toolkit.KryptonTableLayoutPanel();
+            this.kryptonLabel1 = new Krypton.Toolkit.KryptonLabel();
             this.AdmiDetMidNmetxt = new Krypton.Toolkit.KryptonTextBox();
             this.AdmiDetFornametxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel21 = new Krypton.Toolkit.KryptonLabel();
@@ -55,7 +56,6 @@
             this.AdmiDetSurnametxt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel46 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel44 = new Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel3 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel6 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
@@ -63,6 +63,7 @@
             this.AdmiDetReligion = new Krypton.Toolkit.KryptonComboBox();
             this.AdmiDetGenderCmb = new Krypton.Toolkit.KryptonComboBox();
             this.AdmiDetAgetxt = new Krypton.Toolkit.KryptonTextBox();
+            this.kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             this.imageBoxExtended1 = new Krypton.Toolkit.Suite.Extended.Drawing.Utilities.ImageBoxExtended();
             this.AdmiAddressDetTab = new System.Windows.Forms.TabPage();
             this.i = new Krypton.Toolkit.KryptonTableLayoutPanel();
@@ -166,7 +167,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panel1.Location = new System.Drawing.Point(0, 55);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1967, 934);
+            this.panel1.Size = new System.Drawing.Size(2026, 934);
             this.panel1.TabIndex = 2;
             this.panel1.Click += new System.EventHandler(this.panel1_Click);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
@@ -390,6 +391,7 @@
             this.kryptonTableLayoutPanel2.ColumnCount = 2;
             this.kryptonTableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.kryptonTableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel1, 0, 6);
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetMidNmetxt, 1, 1);
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetFornametxt, 1, 0);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel21, 0, 0);
@@ -399,7 +401,6 @@
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetSurnametxt, 1, 2);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel46, 0, 9);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel44, 0, 8);
-            this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel5, 0, 7);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel3, 0, 2);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel6, 0, 4);
             this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel4, 0, 5);
@@ -407,6 +408,7 @@
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetReligion, 1, 8);
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetGenderCmb, 1, 7);
             this.kryptonTableLayoutPanel2.Controls.Add(this.AdmiDetAgetxt, 1, 6);
+            this.kryptonTableLayoutPanel2.Controls.Add(this.kryptonLabel5, 0, 7);
             this.kryptonTableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Left;
             this.kryptonTableLayoutPanel2.Location = new System.Drawing.Point(3, 3);
             this.kryptonTableLayoutPanel2.Name = "kryptonTableLayoutPanel2";
@@ -424,6 +426,17 @@
             this.kryptonTableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.kryptonTableLayoutPanel2.Size = new System.Drawing.Size(615, 486);
             this.kryptonTableLayoutPanel2.TabIndex = 41;
+            // 
+            // kryptonLabel1
+            // 
+            this.kryptonLabel1.Location = new System.Drawing.Point(9, 187);
+            this.kryptonLabel1.Name = "kryptonLabel1";
+            this.kryptonLabel1.Size = new System.Drawing.Size(120, 23);
+            this.kryptonLabel1.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel1.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel1.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel1.TabIndex = 69;
+            this.kryptonLabel1.Values.Text = "Applicant Age:";
             // 
             // AdmiDetMidNmetxt
             // 
@@ -556,17 +569,6 @@
             this.kryptonLabel44.TabIndex = 50;
             this.kryptonLabel44.Values.Text = "Religion:";
             // 
-            // kryptonLabel5
-            // 
-            this.kryptonLabel5.Location = new System.Drawing.Point(9, 223);
-            this.kryptonLabel5.Name = "kryptonLabel5";
-            this.kryptonLabel5.Size = new System.Drawing.Size(72, 23);
-            this.kryptonLabel5.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel5.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel5.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel5.TabIndex = 49;
-            this.kryptonLabel5.Values.Text = "&Gender:";
-            // 
             // kryptonLabel3
             // 
             this.kryptonLabel3.Location = new System.Drawing.Point(9, 78);
@@ -676,6 +678,17 @@
             this.AdmiDetAgetxt.StateCommon.Content.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AdmiDetAgetxt.StateCommon.Content.Padding = new System.Windows.Forms.Padding(3);
             this.AdmiDetAgetxt.TabIndex = 56;
+            // 
+            // kryptonLabel5
+            // 
+            this.kryptonLabel5.Location = new System.Drawing.Point(9, 223);
+            this.kryptonLabel5.Name = "kryptonLabel5";
+            this.kryptonLabel5.Size = new System.Drawing.Size(72, 23);
+            this.kryptonLabel5.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel5.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel5.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel5.TabIndex = 49;
+            this.kryptonLabel5.Values.Text = "&Gender:";
             // 
             // imageBoxExtended1
             // 
@@ -1456,7 +1469,7 @@
             this.charlbl});
             this.statusStrip1.Location = new System.Drawing.Point(0, 912);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1967, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(2026, 22);
             this.statusStrip1.TabIndex = 20;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -1493,7 +1506,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1967, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(2026, 31);
             this.kryptonToolStrip1.TabIndex = 19;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -1541,7 +1554,7 @@
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1967, 55);
+            this.panel2.Size = new System.Drawing.Size(2026, 55);
             this.panel2.TabIndex = 3;
             this.panel2.Paint += new System.Windows.Forms.PaintEventHandler(this.panel2_Paint);
             // 
@@ -1550,7 +1563,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.ClientSize = new System.Drawing.Size(1984, 897);
+            this.ClientSize = new System.Drawing.Size(2043, 897);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
             this.Name = "NewAdmissionsImproved";
@@ -1687,5 +1700,6 @@
         private Krypton.Toolkit.KryptonTextBox kryptonTextBox3;
         private Krypton.Toolkit.KryptonLabel kryptonLabel23;
         private Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView AdmiBasNotesDGV;
+        private Krypton.Toolkit.KryptonLabel kryptonLabel1;
     }
 }
