@@ -31,20 +31,20 @@ namespace CSIMS.BusinessLogic.SettingsManager
         }
 
         // write a method will set the back color of all textboxes on a form to light gray
-        public void SetTextBoxBackColor(KryptonForm form)
-        {
-            foreach (Control c in form.Controls.OfType<KryptonTextBox>())
-            {
-                c.BackColor = Color.LightGray;
+        //public void SetTextBoxBackColor(KryptonForm form)
+        //{
+        //    foreach (Control c in form.Controls.OfType<KryptonTextBox>())
+        //    {
+        //        c.BackColor = Color.LightGray;
 
-            }
-            foreach (KryptonLabel label in form.Controls.OfType<KryptonLabel>())
-            {
+        //    }
+        //    foreach (KryptonLabel label in form.Controls.OfType<KryptonLabel>())
+        //    {
 
-                label.StateCommon.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Bold);
-            }
+        //        label.StateCommon.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Bold);
+        //    }
 
-        }
+        //}
 
         /// <summary>
         /// Sets the position of the form to the center of the primary screen.
@@ -65,13 +65,13 @@ namespace CSIMS.BusinessLogic.SettingsManager
         }
 
        
-            public void SetTextBoxPadding(KryptonForm form)
-            {
-            foreach (KryptonTextBox textBox in form.Controls.OfType<KryptonTextBox>())
-            {
-                textBox.StateCommon.Content.Padding = new Padding(7);
-    }
-}
+            //public void SetTextBoxPadding(KryptonForm form)
+            //{
+            //foreach (KryptonTextBox textBox in form.Controls.OfType<KryptonTextBox>())
+            //{
+                //textBox.StateCommon.Content.Padding = new Padding(7);
+            //}
+            //}
 
 private string GetVersionProduct()
         {

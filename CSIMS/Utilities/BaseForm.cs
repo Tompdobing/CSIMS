@@ -21,6 +21,7 @@ namespace CSIMS.Utilities
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
+            //InitializeComponent();
             //PaletteManager.Instance.ApplyPaletteToControls(this);
         }
 

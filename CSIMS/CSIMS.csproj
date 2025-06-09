@@ -338,6 +338,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admissions\AddNewAddress.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\AddNewAddress.Designer.cs">
+      <DependentUpon>AddNewAddress.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admissions\AdmissionSearch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -428,6 +434,9 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Admissions\AddNewAddress.resx">
+      <DependentUpon>AddNewAddress.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admissions\AdmissionSearch.resx">
       <DependentUpon>AdmissionSearch.cs</DependentUpon>
     </EmbeddedResource>
