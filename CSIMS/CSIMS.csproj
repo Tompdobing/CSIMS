@@ -368,12 +368,6 @@
     <Compile Include="Admissions\NewAdmissionsImproved.Designer.cs">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
     </Compile>
-    <Compile Include="Admissions\NewAdmission.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Admissions\NewAdmission.Designer.cs">
-      <DependentUpon>NewAdmission.cs</DependentUpon>
-    </Compile>
     <Compile Include="Admissions\UpdateAdmissions.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -434,6 +428,7 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\TransparentGroupBox.cs" />
     <EmbeddedResource Include="Admissions\AddNewAddress.resx">
       <DependentUpon>AddNewAddress.cs</DependentUpon>
     </EmbeddedResource>
@@ -448,9 +443,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmissionsImproved.resx">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Admissions\NewAdmission.resx">
-      <DependentUpon>NewAdmission.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\UpdateAdmissions.resx">
       <DependentUpon>UpdateAdmissions.cs</DependentUpon>

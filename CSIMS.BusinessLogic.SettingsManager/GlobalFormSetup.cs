@@ -11,16 +11,16 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
         public void StaticFormSettings(KryptonForm myForm)
         {
-            myForm.MaximizeBox = false;
+            myForm.MaximizeBox = true;
             myForm.MinimizeBox = false;
             //myForm.BackColor = SystemColors.ActiveCaption;
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
-            myForm.AutoScaleMode = AutoScaleMode.None;
+            myForm.AutoScaleMode = AutoScaleMode.Dpi;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
             //myForm.Palette = PaletteManager.Instance.GlobalPalette;
             //myForm.PaletteMode = PaletteMode.Custom;
-            myForm.AutoScroll = true;
+            //myForm.AutoScroll = true;
             SetFormPosition(myForm);
 
         }

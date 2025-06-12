@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Krypton.Toolkit;
+using System.Drawing.Drawing2D;
 
 namespace CSIMS.Admissions
 {
@@ -22,6 +23,9 @@ namespace CSIMS.Admissions
         public AddNewAddress()
         {
             InitializeComponent();
+
+            // DoubleBuffered and Paint event now handled by BaseForm.
+            // Remove any Paint event subscription here.
             FormLoad();
         }
 
@@ -120,7 +124,4 @@ namespace CSIMS.Admissions
 
         }
     }
-    
-
-
 }

@@ -37,6 +37,9 @@ namespace CSIMS.Maintenance
             // Intentionally left empty as no initialization logic is required at this time.
         }
 
+        private void AdmiAddrdgv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
 
+        }
     }
 }

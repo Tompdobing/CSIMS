@@ -1,14 +1,20 @@
 ﻿using CSIMS.BusinessLogic.DataLayer;
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
-using Krypton.Toolkit;
+using CSIMS.Utilities;
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
 using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
 {
-    public partial class CreateNewAdmission : KryptonForm
+    public partial class CreateNewAdmission : BaseForm
     {
         #region Declarations
 
@@ -16,81 +22,44 @@ namespace CSIMS.Admissions
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionData = new AdmissionsData();
+        #pragma warning disable S1144 // Disables warning 1591
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
-
+        private bool isFormLocked = false;
+        private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
+        #pragma warning restore S1144 // Disables warning 1591
 
         #endregion
         public CreateNewAdmission()
         {
             InitializeComponent();
-            FormLoad();
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
         {
-            // Method intentionally left empty.
-            //naviGroup1.Show();
-            
+
         }
+
         private void FormLoad()
         {
             GlobalFormSetup.StaticFormSettings(this);
-            GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff@/Admin");
+            GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
-            SetControlAppearance(this);
+            Size = new System.Drawing.Size(1215, 936);
+            //SetControlFormat();
+            PaletteManager.Instance.ApplyPaletteToControls(this);
+            //controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
+            //AdmiDetPostalCodetxt.MaxLength = 8;
+            //AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
+            //PopulateRandomData();
+            //LockdownAdmiBasNotesDGV();
+
 
         }
-        public void SetControlAppearance(Control parent)
+
+        private void SetControlFormat()
         {
-            foreach (Control control in parent.Controls)
-            {
-                if (control is KryptonTextBox textBox)
-                {
-                    // Set the background color to light gray
-                    textBox.StateCommon.Back.Color1 = Color.LightGray;
-
-                    // Configure the border to look sunken (pushed-in effect)
-                    textBox.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
-                    textBox.StateCommon.Border.Rounding = 0;
-                    textBox.StateCommon.Border.Width = 1;
-                    textBox.StateCommon.Border.Color1 = Color.DarkGray;
-                    textBox.StateCommon.Border.Color2 = Color.DarkGray;
-                    textBox.StateCommon.Border.GraphicsHint = PaletteGraphicsHint.AntiAlias;
-
-                    // Set the content (text) color
-                    textBox.StateCommon.Content.Color1 = Color.Black;
-                    textBox.StateCommon.Content.Font = new Font(SystemFonts.DefaultFont.FontFamily, 12);
-                    textBox.StateCommon.Content.Padding = new Padding(7);
-                }
-                else if (control is KryptonLabel label)
-                {
-                    // Set the label text color and font
-                    label.StateCommon.ShortText.Color1 = Color.Black;
-                    label.StateCommon.ShortText.Font = new Font(SystemFonts.DefaultFont.FontFamily, 12);
-                }
-                else if (control is KryptonButton button)
-                {
-                    // Set the button background color and text color
-                    button.StateCommon.Back.Color1 = Color.Gray;
-                    button.StateCommon.Back.Color2 = Color.DarkGray;
-                    button.StateCommon.Content.ShortText.Color1 = Color.White;
-                    button.StateCommon.Content.ShortText.Font = new Font(SystemFonts.DefaultFont.FontFamily, 12);
-                }
-                else
-                {
-                    // Recursively apply to child controls
-                    SetControlAppearance(control);
-                }
-            } 
-        }
-
-        private void kryptonTextBox1_TextChanged(object sender, EventArgs e)
-        {
-            // Method intentionally left empty.
+            //AdmiDetAgetxt.ReadOnly = true;
         }
     }
-
-
-    }
-
+}

@@ -131,13 +131,6 @@ namespace CSIMS.Admissions
 
 
 
-        private void panel1_Click(object sender, EventArgs e)
-        {
-            if (panel1.Enabled == false)
-            {
-                MessageBox.Show("locked");
-            }
-        }
 
         private void NewAdmissionsImproved_Click(object sender, EventArgs e)
         {
@@ -467,7 +460,7 @@ namespace CSIMS.Admissions
         private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
         {
             // Call the base class method, passing the specific controls
-            CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
+            //CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
                                                                                                        
         }
 
@@ -480,6 +473,11 @@ namespace CSIMS.Admissions
         {
             AddNewAddress addNewAddress = new AddNewAddress();
             addNewAddress.ShowDialog();
+        }
+
+        private void panel1_Click(object sender, EventArgs e)
+        {
+
         }
         // Fix for CS0111: Renamed one of the duplicate methods to resolve the conflict.
         // Fix for SPELL: Renamed "Dobdtp" to "DateOfBirthPicker" for better readability and to address the spelling issue.

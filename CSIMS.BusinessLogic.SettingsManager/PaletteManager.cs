@@ -3,6 +3,7 @@ using Krypton.Toolkit.Suite.Extended.Drawing;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 
 namespace CSIMS.BusinessLogic.SettingsManager
@@ -25,6 +26,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private static readonly Color LabelTextColor = Color.Green;
         private static readonly Color HeaderBackColor = Color.SteelBlue;
         private static readonly Color HeaderBackColor2 = Color.LightSteelBlue;
+        private static readonly Color BackColour = Color.LightSteelBlue;
+        private static readonly Color FBortom = Color.SteelBlue;
         private static readonly Color GridHeaderBorderColor = Color.DarkBlue;
         private static readonly Color GridHeaderBackColor = Color.SteelBlue;
         private static readonly Color GridHeaderBackColor2 = Color.LightSteelBlue;
@@ -141,7 +144,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             var labelNormal = GlobalPalette.LabelStyles.LabelNormalControl;
             labelNormal.StateCommon.ShortText.Color1 = LabelTextColor;
-            labelNormal.StateCommon.ShortText.Font = new Font("Segoe UI", 16F, FontStyle.Regular);
+            labelNormal.StateCommon.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
         }
 
         /// <summary>
@@ -323,6 +326,23 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             GlobalPalette.BasePaletteMode = mode;
             // Optionally, re-apply color settings here if needed
+        }
+
+        /// <summary>
+        /// Draws a gradient background for a form using palette colors.
+        /// </summary>
+        /// <param name="graphics">The graphics object to draw on.</param>
+        /// <param name="rect">The rectangle area to fill.</param>
+        public void DrawFormBackground(Graphics graphics, Rectangle rect)
+        {
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                rect,
+                BackColour,
+                FBortom,
+                90F))
+            {
+                graphics.FillRectangle(brush, rect);
+            }
         }
     }
 }
