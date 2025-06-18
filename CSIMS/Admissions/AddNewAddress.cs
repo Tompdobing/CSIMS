@@ -36,10 +36,10 @@ namespace CSIMS.Admissions
             localFormSetup.SetFormIcon(this);
 
             // Wire up TextChanged for each required textbox
-            AdmiDetFAddr1txt.TextChanged += RequiredTextBox_TextChanged;
-            AdmiDetFAddr2txt.TextChanged += RequiredTextBox_TextChanged;
-            AdmiDetCitytxt.TextChanged += RequiredTextBox_TextChanged;
-            AdmiDetPostalCodetxt.TextChanged += RequiredTextBox_TextChanged;
+            Adm_stu_apprtmnt_txt.TextChanged += RequiredTextBox_TextChanged;
+            Adm_stu_housenmb_txt.TextChanged += RequiredTextBox_TextChanged;
+            Adm_stu_addaddrCity_txt.TextChanged += RequiredTextBox_TextChanged;
+            Adm_stu_addaddrPostCode_txt.TextChanged += RequiredTextBox_TextChanged;
           
         }
 
@@ -70,10 +70,10 @@ namespace CSIMS.Admissions
             // List of required KryptonTextBox controls (add or remove as needed)
             KryptonTextBox[] requiredTextBoxes = new KryptonTextBox[]
             {
-            AdmiDetFAddr1txt,
-            AdmiDetFAddr2txt,
-            AdmiDetCitytxt,
-            AdmiDetPostalCodetxt
+            Adm_stu_apprtmnt_txt,
+            Adm_stu_housenmb_txt,
+            Adm_stu_addaddrCity_txt,
+            Adm_stu_addaddrPostCode_txt
                 // Add more if needed, but do NOT include the "Bib Required" control
             };
 
@@ -106,7 +106,7 @@ namespace CSIMS.Admissions
             // Proceed with save logic
         }
 
-        private void resetCpmtrols()
+        private void ResetControl()
         {
 
             Controls.Clear();
@@ -116,10 +116,15 @@ namespace CSIMS.Admissions
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            resetCpmtrols();
+            ResetControl();
         }
 
         private void AdmiDetCitytxt_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void kryptonPanel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

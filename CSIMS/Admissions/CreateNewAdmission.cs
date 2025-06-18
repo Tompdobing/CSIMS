@@ -2,14 +2,8 @@
 using CSIMS.BusinessLogic.SettingsManager;
 using CSIMS.BusinessLogic.Validator;
 using CSIMS.Utilities;
+using Krypton.Toolkit;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
@@ -17,22 +11,23 @@ namespace CSIMS.Admissions
     public partial class CreateNewAdmission : BaseForm
     {
         #region Declarations
-
+#pragma warning disable S1144 // Disables warning 1591
         private static readonly GlobalFormSetup GlobalFormSetup = new GlobalFormSetup();
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly ControlSetup controlSetup = new ControlSetup();
         private static readonly AdmissionsData admissionData = new AdmissionsData();
-        #pragma warning disable S1144 // Disables warning 1591
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
-        #pragma warning restore S1144 // Disables warning 1591
+#pragma warning restore S1144 // Disables warning 1591
 
         #endregion
         public CreateNewAdmission()
         {
             InitializeComponent();
+            FormLoad();
+            // tabControl1.Hide();
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
@@ -45,21 +40,57 @@ namespace CSIMS.Admissions
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
-            Size = new System.Drawing.Size(1215, 936);
-            //SetControlFormat();
+            SetControlFormat();
             PaletteManager.Instance.ApplyPaletteToControls(this);
             //controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
-            //AdmiDetPostalCodetxt.MaxLength = 8;
-            //AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
-            //PopulateRandomData();
-            //LockdownAdmiBasNotesDGV();
-
-
+            adm_stu_details_tbc.Enabled = false;
+            adm_stu_dob_dtp.CalendarTodayDate = DateTime.Now;
+            adm_stu_RO_age_txt.ReadOnly = true;
+            adm_stu_continue_btn.Enabled = false; // Initially disable the continue button
+            WireValidationEvents();
         }
 
         private void SetControlFormat()
         {
-            //AdmiDetAgetxt.ReadOnly = true;
+            adm_stu_dob_dtp.CalendarTodayDate = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Local);
+            adm_stu_dob_dtp.MinDate = DateTime.SpecifyKind(new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc), DateTimeKind.Utc); // Fixed S6562 by specifying DateTimeKind
         }
+
+        private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
+        {
+            var result = KryptonMessageBox.Show(
+                "Do you want to continue?",
+                "Continue",
+                KryptonMessageBoxButtons.YesNo,
+                KryptonMessageBoxIcon.Question
+            );
+
+            adm_stu_details_tbc.Enabled = (result == DialogResult.Yes);
+        }
+
+        private void adm_stu_dob_dtp_Leave(object sender, EventArgs e)
+        {
+            CalculateAndSetAge(adm_stu_dob_dtp.Value, adm_stu_RO_age_txt);
+        }
+
+        // Call this in FormLoad() after InitializeComponent()
+        private void WireValidationEvents()
+        {
+            adm_stu_forname_txt.TextChanged += ValidateRequiredFields;
+            adm_stu_surname_txt.TextChanged += ValidateRequiredFields;
+            adm_stu_gender_cmb.SelectedIndexChanged += ValidateRequiredFields;
+            adm_stu_dob_dtp.ValueChanged += ValidateRequiredFields;
+        }
+        private void ValidateRequiredFields(object sender, EventArgs e)
+        {
+            bool forenameFilled = !string.IsNullOrWhiteSpace(adm_stu_forname_txt.Text);
+            bool surnameFilled = !string.IsNullOrWhiteSpace(adm_stu_surname_txt.Text);
+            bool genderSelected = adm_stu_gender_cmb.SelectedIndex > 0 ||
+                                  (!string.IsNullOrWhiteSpace(adm_stu_gender_cmb.Text) && adm_stu_gender_cmb.SelectedIndex >= 0);
+            bool dobSelected = adm_stu_dob_dtp.Value.Date != DateTime.MinValue.Date; // Fixed condition to avoid always evaluating to 'True'
+
+            adm_stu_continue_btn.Enabled = forenameFilled && surnameFilled && genderSelected && dobSelected;
+        }
+
     }
 }

@@ -32,6 +32,10 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private static readonly Color GridHeaderBackColor = Color.SteelBlue;
         private static readonly Color GridHeaderBackColor2 = Color.LightSteelBlue;
 
+        // Centralized font definitions
+        private static readonly Font LabelFont = new Font("Segoe UI", 10F, FontStyle.Regular);
+        private static readonly Font TextBoxFont = new Font("Segoe UI", 10F, FontStyle.Regular);
+
         private static readonly PaletteManager _instance = new PaletteManager();
 
         /// <summary>
@@ -114,7 +118,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             inputCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             inputCommon.StateCommon.Content.Padding = new Padding(3);
             inputCommon.StateCommon.Border.Rounding = 3;
-            inputCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            inputCommon.StateCommon.Content.ShortText.Font = TextBoxFont;
             inputCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
             inputCommon.StateCommon.Border.Width= 1;
             // Normal State
@@ -124,7 +128,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
             inputCommon.StateNormal.Border.Color2 = TextBoxBorderColor;
             inputCommon.StateNormal.Content.ShortText.Color1 = Color.Black;
             // Active State
-         
             inputCommon.StateActive.Back.Color1 = TextBoxBackColor;
             inputCommon.StateActive.Back.Color2 = TextBoxBackColor;
             inputCommon.StateActive.Border.Color1 = ButtonBorderColor;
@@ -134,7 +137,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
             inputCommon.StateDisabled.Back.Color1 = TextBoxDisabledBackColor;
             inputCommon.StateDisabled.Border.Color1 = Color.Gray;
             inputCommon.StateDisabled.Content.ShortText.Color1 = Color.DarkGray;
-
         }
 
         /// <summary>
@@ -144,7 +146,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             var labelNormal = GlobalPalette.LabelStyles.LabelNormalControl;
             labelNormal.StateCommon.ShortText.Color1 = LabelTextColor;
-            labelNormal.StateCommon.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
+            labelNormal.StateCommon.ShortText.Font = LabelFont;
         }
 
         /// <summary>
@@ -204,9 +206,10 @@ namespace CSIMS.BusinessLogic.SettingsManager
             comboCommon.StateCommon.Border.Color2 = TextBoxBorderColor;
             comboCommon.StateCommon.Border.Rounding = 3;
             comboCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
-            comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
+            comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             comboCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
             comboCommon.StateCommon.Border.Width = 1;
+            
 
             // Normal State
             comboCommon.StateNormal.Back.Color1 = TextBoxBackColor;
