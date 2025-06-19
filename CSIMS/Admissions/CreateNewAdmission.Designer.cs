@@ -80,7 +80,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1199, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1207, 31);
             this.kryptonToolStrip1.TabIndex = 94;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -195,6 +195,7 @@
             this.Adm_stu_addaddr_btn.Name = "Adm_stu_addaddr_btn";
             this.Adm_stu_addaddr_btn.Size = new System.Drawing.Size(109, 25);
             this.Adm_stu_addaddr_btn.TabIndex = 71;
+            this.Adm_stu_addaddr_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.Adm_stu_addaddr_btn.Values.Text = "Add Address";
             this.Adm_stu_addaddr_btn.Click += new System.EventHandler(this.Adm_stu_addaddr_btn_Click);
             // 
@@ -245,9 +246,9 @@
             this.adm_stu_details_grp.Controls.Add(this.kryptonLabel45);
             this.adm_stu_details_grp.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.adm_stu_details_grp.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 502);
+            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 478);
             this.adm_stu_details_grp.Name = "adm_stu_details_grp";
-            this.adm_stu_details_grp.Size = new System.Drawing.Size(1199, 240);
+            this.adm_stu_details_grp.Size = new System.Drawing.Size(1207, 240);
             this.adm_stu_details_grp.TabIndex = 114;
             this.adm_stu_details_grp.TabStop = false;
             this.adm_stu_details_grp.Text = "Office Use Only";
@@ -314,7 +315,7 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(0, 31);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1199, 172);
+            this.groupBox2.Size = new System.Drawing.Size(1207, 172);
             this.groupBox2.TabIndex = 118;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Basic Details";
@@ -332,6 +333,7 @@
             this.adm_stu_continue_btn.Name = "adm_stu_continue_btn";
             this.adm_stu_continue_btn.Size = new System.Drawing.Size(118, 25);
             this.adm_stu_continue_btn.TabIndex = 119;
+            this.adm_stu_continue_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.adm_stu_continue_btn.Values.Text = "Continue";
             this.adm_stu_continue_btn.Click += new System.EventHandler(this.Adm_stu_continue_btn_Click);
             // 
@@ -347,7 +349,6 @@
             this.adm_stu_gender_cmb.Location = new System.Drawing.Point(195, 80);
             this.adm_stu_gender_cmb.Name = "adm_stu_gender_cmb";
             this.adm_stu_gender_cmb.Size = new System.Drawing.Size(169, 24);
-            this.adm_stu_gender_cmb.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.adm_stu_gender_cmb.TabIndex = 118;
             // 
             // kryptonButton2
@@ -356,6 +357,7 @@
             this.kryptonButton2.Name = "kryptonButton2";
             this.kryptonButton2.Size = new System.Drawing.Size(90, 25);
             this.kryptonButton2.TabIndex = 0;
+            this.kryptonButton2.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.kryptonButton2.Values.Text = "kryptonButton2";
             // 
             // kryptonButton3
@@ -364,6 +366,7 @@
             this.kryptonButton3.Name = "kryptonButton3";
             this.kryptonButton3.Size = new System.Drawing.Size(90, 25);
             this.kryptonButton3.TabIndex = 0;
+            this.kryptonButton3.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.kryptonButton3.Values.Text = "kryptonButton3";
             // 
             // kryptonButton4
@@ -372,6 +375,7 @@
             this.kryptonButton4.Name = "kryptonButton4";
             this.kryptonButton4.Size = new System.Drawing.Size(90, 25);
             this.kryptonButton4.TabIndex = 0;
+            this.kryptonButton4.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.kryptonButton4.Values.Text = "kryptonButton4";
             // 
             // kryptonButton5
@@ -380,13 +384,14 @@
             this.kryptonButton5.Name = "kryptonButton5";
             this.kryptonButton5.Size = new System.Drawing.Size(90, 25);
             this.kryptonButton5.TabIndex = 0;
+            this.kryptonButton5.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.kryptonButton5.Values.Text = "kryptonButton5";
             // 
             // CreateNewAdmission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1199, 742);
+            this.ClientSize = new System.Drawing.Size(1207, 718);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.adm_stu_details_grp);
             this.Controls.Add(this.adm_stu_details_tbc);

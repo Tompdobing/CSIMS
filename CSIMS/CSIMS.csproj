@@ -65,17 +65,17 @@
     <Reference Include="Handlebars, Version=2.1.6.0, Culture=neutral, PublicKeyToken=22225d0bf33cd661, processorArchitecture=MSIL">
       <HintPath>..\packages\Handlebars.Net.2.1.6\lib\net451\Handlebars.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Docking, Version=90.25.2.55, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Docking.90.25.2.55\lib\net481\Krypton.Docking.dll</HintPath>
+    <Reference Include="Krypton.Docking, Version=95.25.4.111, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Docking.95.25.4.111\lib\net481\Krypton.Docking.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Navigator, Version=90.25.2.55, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Navigator.90.25.2.55\lib\net481\Krypton.Navigator.dll</HintPath>
+    <Reference Include="Krypton.Navigator, Version=95.25.4.111, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Navigator.95.25.4.111\lib\net481\Krypton.Navigator.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Ribbon, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Ribbon.dll</HintPath>
+    <Reference Include="Krypton.Ribbon, Version=95.25.4.111, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Ribbon.95.25.4.111\lib\net481\Krypton.Ribbon.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit, Version=85.24.10.288, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.85.24.10.288\lib\net481\Krypton.Toolkit.dll</HintPath>
+    <Reference Include="Krypton.Toolkit, Version=95.25.4.111, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.95.25.4.111\lib\net481\Krypton.Toolkit.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.AdvancedDataGridView, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.dll</HintPath>

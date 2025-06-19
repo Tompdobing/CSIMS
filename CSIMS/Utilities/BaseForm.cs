@@ -12,8 +12,8 @@ namespace CSIMS.Utilities
         public BaseForm()
         {
             // Do not call InitializeComponent here
-            this.PaletteMode = PaletteMode.Custom;
-            this.Palette = PaletteManager.Instance.GlobalPalette;
+            this.PaletteMode = PaletteMode.Global;
+            //this.Palette = PaletteManager.Instance.GlobalPalette;
             this.DoubleBuffered = true;
             this.Paint += BaseForm_Paint; // Subscribe to Paint event
         }
