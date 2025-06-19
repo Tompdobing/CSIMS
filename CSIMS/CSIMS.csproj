@@ -338,6 +338,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admissions\AddNewAddress.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admissions\AddNewAddress.Designer.cs">
+      <DependentUpon>AddNewAddress.cs</DependentUpon>
+    </Compile>
     <Compile Include="Admissions\AdmissionSearch.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -361,12 +367,6 @@
     </Compile>
     <Compile Include="Admissions\NewAdmissionsImproved.Designer.cs">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Admissions\NewAdmission.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Admissions\NewAdmission.Designer.cs">
-      <DependentUpon>NewAdmission.cs</DependentUpon>
     </Compile>
     <Compile Include="Admissions\UpdateAdmissions.cs">
       <SubType>Form</SubType>
@@ -428,6 +428,10 @@
     <Compile Include="Utilities\localFormSetup.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\TransparentGroupBox.cs" />
+    <EmbeddedResource Include="Admissions\AddNewAddress.resx">
+      <DependentUpon>AddNewAddress.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Admissions\AdmissionSearch.resx">
       <DependentUpon>AdmissionSearch.cs</DependentUpon>
     </EmbeddedResource>
@@ -439,9 +443,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\NewAdmissionsImproved.resx">
       <DependentUpon>NewAdmissionsImproved.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Admissions\NewAdmission.resx">
-      <DependentUpon>NewAdmission.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\UpdateAdmissions.resx">
       <DependentUpon>UpdateAdmissions.cs</DependentUpon>
@@ -528,6 +529,10 @@
       <Project>{3a790e1b-9837-4fbe-9588-fb21ecfc8bea}</Project>
       <Name>CSIMS.Maintenance.Manager</Name>
     </ProjectReference>
+    <ProjectReference Include="..\CSIMS.UnitTests\CSIMS.UnitTests.csproj">
+      <Project>{cca125dd-f5ae-448d-bd25-87d9d26414c3}</Project>
+      <Name>CSIMS.UnitTests</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\school.ico">
@@ -572,6 +577,12 @@
     <None Include="Resources\cogwheel.png" />
     <None Include="Resources\production.png" />
     <None Include="Resources\cogs-settings.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\green-arrow-icon-20.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\arrow.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />

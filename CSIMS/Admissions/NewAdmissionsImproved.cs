@@ -36,12 +36,12 @@ namespace CSIMS.Admissions
         public NewAdmissionsImproved()
         {
             InitializeComponent();
-            
 
         }
 
         private void NewAdmissionsImproved_Load(object sender, EventArgs e)
         {
+            
             FormLoad();
         }
 
@@ -52,9 +52,9 @@ namespace CSIMS.Admissions
             localFormSetup.SetFormIcon(this);
             Size = new System.Drawing.Size(1215, 936);
             SetControlFormat();
-
+            PaletteManager.Instance.ApplyPaletteToControls(this);
             //controlSetup.PopulateAdmissionsComboboxes(AdmiDetGenderCmb, AdmiDetReligion, AdmiDetResidStatcmb,AdmiDetCountyCmb, AdmiDetCountryCmb,AdmiDetParRelationshipcmd, AdmiDetParRelationshipcmd);
-            AdmiDetPostalCodetxt.MaxLength = 8;
+            //AdmiDetPostalCodetxt.MaxLength = 8;
             //AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
             //PopulateRandomData();
             LockdownAdmiBasNotesDGV();
@@ -131,13 +131,6 @@ namespace CSIMS.Admissions
 
 
 
-        private void panel1_Click(object sender, EventArgs e)
-        {
-            if (panel1.Enabled == false)
-            {
-                MessageBox.Show("locked");
-            }
-        }
 
         private void NewAdmissionsImproved_Click(object sender, EventArgs e)
         {
@@ -317,19 +310,19 @@ namespace CSIMS.Admissions
         }
         private void PopulateRandomData()
         {
-            AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
-   
-        
-            var random = new Random();
-            var names = new List<string> { "John Doe", "Jane Smith", "Alice Johnson", "Bob Brown" };
-
-            for (int i = 0; i < 10; i++)
-            {
-                var rowIndex = AdmiBasNotesDGV.Rows.Add();
-                var row = AdmiBasNotesDGV.Rows[rowIndex];
-                row.Cells["NoteText"].Value = names[random.Next(names.Count)];
-
-            }
+           // AdmiBasNotesDGV.Columns.Add("NoteText", "NoteText");
+           //
+           //
+           // var random = new Random();
+           // var names = new List<string> { "John Doe", "Jane Smith", "Alice Johnson", "Bob Brown" };
+           //
+           // for (int i = 0; i < 10; i++)
+           // {
+           //     var rowIndex = AdmiBasNotesDGV.Rows.Add();
+           //     var row = AdmiBasNotesDGV.Rows[rowIndex];
+           //     row.Cells["NoteText"].Value = names[random.Next(names.Count)];
+           //
+           // }
         }
         private void panel2_Paint(object sender, PaintEventArgs e)
         {
@@ -440,38 +433,49 @@ namespace CSIMS.Admissions
         public void AddAdmissionNoteRow(string noteDetails)
         {
 
-            if (AdmiBasNotesDGV.Columns.Count == 0)
-            {
-                AdmiBasNotesDGV.Columns.Add("NoteDetails", "Note Details");
-                AdmiBasNotesDGV.Columns.Add("CreatedBy", "Created By");
-                AdmiBasNotesDGV.Columns.Add("CreatedDate", "Created Date");
-            }
+            //if (AdmiBasNotesDGV.Columns.Count == 0)
+            //{
+                //AdmiBasNotesDGV.Columns.Add("NoteDetails", "Note Details");
+                //AdmiBasNotesDGV.Columns.Add("CreatedBy", "Created By");
+                //AdmiBasNotesDGV.Columns.Add("CreatedDate", "Created Date");
+            //}
 
-            if (!string.IsNullOrEmpty(noteDetails))
-            {
-                AdmiBasNotesDGV.Rows.Add(noteDetails, "CSIMS.HQ", DateTime.Now.ToString("dd/MM/yy HH:mm:ss"));
+            //if (!string.IsNullOrEmpty(noteDetails))
+            //{
+                //AdmiBasNotesDGV.Rows.Add(noteDetails, "CSIMS.HQ", DateTime.Now.ToString("dd/MM/yy HH:mm:ss"));
                 
-            }
-            localFormSetup.AdmissionNoteDetails = null;
+            //}
+            //localFormSetup.AdmissionNoteDetails = null;
         }
         private void LockdownAdmiBasNotesDGV()
         {
-            AdmiBasNotesDGV.AllowUserToAddRows = false;
-            AdmiBasNotesDGV.AllowUserToDeleteRows = false;
-            AdmiBasNotesDGV.AllowUserToOrderColumns = false;
-            AdmiBasNotesDGV.ReadOnly = true;
-            AdmiBasNotesDGV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
-            AdmiBasNotesDGV.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+            //AdmiBasNotesDGV.AllowUserToAddRows = false;
+            //AdmiBasNotesDGV.AllowUserToDeleteRows = false;
+            //AdmiBasNotesDGV.AllowUserToOrderColumns = false;
+            //AdmiBasNotesDGV.ReadOnly = true;
+            //AdmiBasNotesDGV.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            //AdmiBasNotesDGV.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         }
 
         private void AdmiDetDobdtp_Leave(object sender, EventArgs e)
         {
             // Call the base class method, passing the specific controls
-            CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
+            //CalculateAndSetAge(AdmiDetDobdtp.Value, AdmiDetAgetxt);
                                                                                                        
         }
 
         private void kryptonLabel9_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void kryptonButton1_Click_2(object sender, EventArgs e)
+        {
+            AddNewAddress addNewAddress = new AddNewAddress();
+            addNewAddress.ShowDialog();
+        }
+
+        private void panel1_Click(object sender, EventArgs e)
         {
 
         }

@@ -14,13 +14,14 @@ namespace CSIMS.Utilities
             // Do not call InitializeComponent here
             this.PaletteMode = PaletteMode.Custom;
             this.Palette = PaletteManager.Instance.GlobalPalette;
-
-            
+            this.DoubleBuffered = true;
+            this.Paint += BaseForm_Paint; // Subscribe to Paint event
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
+            //InitializeComponent();
             //PaletteManager.Instance.ApplyPaletteToControls(this);
         }
 
@@ -67,6 +68,15 @@ namespace CSIMS.Utilities
         private void BaseForm_Load(object sender, EventArgs e)
         {
 
+        }
+
+        /// <summary>
+        /// Draws the palette background for all derived forms.
+        /// Derived forms should not override the Paint event unless custom drawing is required.
+        /// </summary>
+        protected virtual void BaseForm_Paint(object sender, PaintEventArgs e)
+        {
+           PaletteManager.Instance.DrawFormBackground(e.Graphics, this.ClientRectangle);
         }
     }
 }
