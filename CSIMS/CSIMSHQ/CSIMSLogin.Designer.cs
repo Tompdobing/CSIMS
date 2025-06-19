@@ -58,7 +58,7 @@
             this.SecLoginBtn.Name = "SecLoginBtn";
             this.SecLoginBtn.Size = new System.Drawing.Size(110, 25);
             this.SecLoginBtn.TabIndex = 1;
-            this.SecLoginBtn.UseAsUACElevationButton = true;
+            //this.SecLoginBtn.UseAsUACElevationButton = true;
             this.SecLoginBtn.Values.Image = ((System.Drawing.Image)(resources.GetObject("SecLoginBtn.Values.Image")));
             this.SecLoginBtn.Values.Text = "&Login";
             this.SecLoginBtn.Click += new System.EventHandler(this.SecLoginBtn_Click_1);

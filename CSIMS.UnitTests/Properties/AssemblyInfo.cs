@@ -19,4 +19,4 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyVersion("1.0.0.19924")]
 [assembly: AssemblyFileVersion("1.0.0.19924")]
 
-[assembly: AssemblyInformationalVersion("1.0.78")]
+[assembly: AssemblyInformationalVersion("1.0.86")]

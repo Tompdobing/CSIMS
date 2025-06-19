@@ -19,7 +19,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private static readonly Color ButtonHoverColor = Color.RoyalBlue;
         private static readonly Color ButtonDefaultColor = Color.SteelBlue;
         private static readonly Color ButtonDefaultColor2 = Color.LightSteelBlue;
-        private static readonly Color PrimaryFormBorderColor = Color.Green;
+        private static readonly Color PrimaryFormBorderColor = Color.AliceBlue;
         private static readonly Color TextBoxBorderColor = Color.LightGray;
         private static readonly Color TextBoxBackColor = Color.White;
         private static readonly Color TextBoxDisabledBackColor = Color.LightGray;
@@ -55,9 +55,10 @@ namespace CSIMS.BusinessLogic.SettingsManager
         {
             GlobalPalette = new KryptonCustomPaletteBase();
             GlobalManager = new KryptonManager();
-            GlobalManager.GlobalPalette = GlobalPalette;
 
-            GlobalPalette.BasePaletteMode = PaletteMode.Custom;
+            GlobalManager.GlobalCustomPalette = GlobalPalette;
+
+
 
             InitializeFormStyles();
             InitializeButtonStyles();
@@ -202,12 +203,13 @@ namespace CSIMS.BusinessLogic.SettingsManager
             // Common State
             comboCommon.StateCommon.Back.Color1 = TextBoxBackColor;
             
-            comboCommon.StateCommon.Border.Color1 = TextBoxBorderColor;
-            comboCommon.StateCommon.Border.Color2 = TextBoxBorderColor;
+            comboCommon.StateCommon.Border.Color1 = Color.Black;
+            comboCommon.StateCommon.Border.Color2 = Color.Black;
             comboCommon.StateCommon.Border.Rounding = 3;
             comboCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             comboCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
+            //omboCommon.StateCommon.DropBack.Color1 = Color.SteelBlue;
             comboCommon.StateCommon.Border.Width = 1;
             
 
@@ -285,20 +287,20 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
                 if (control is KryptonTextBox textBox)
                 {
-                    if (textBox.Palette != GlobalPalette)
+                    if (textBox.PaletteMode == PaletteMode.Global)
                     {
                         textBox.InputControlStyle = InputControlStyle.Standalone;
                         textBox.PaletteMode = PaletteMode.Custom;
-                        textBox.Palette = GlobalPalette;
+                        textBox.PaletteMode = PaletteMode.Global;
                     }
                 }
                 else if (control is KryptonComboBox cmb)
                 {
-                    if (cmb.Palette != GlobalPalette)
+                    if (cmb.PaletteMode == PaletteMode.Global)
                     {
                         cmb.InputControlStyle = InputControlStyle.Custom1;
-                        cmb.PaletteMode = PaletteMode.Custom;
-                        cmb.Palette = GlobalPalette;
+                        //cmb.PaletteMode = PaletteMode.Custom;
+                        cmb.PaletteMode = PaletteMode.Global;
                         cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
            
                         cmb.AlwaysActive = true;
@@ -306,7 +308,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 }
                 else if (control is KryptonTableLayoutPanel ktlp)
                 {
-                    if (ktlp.Palette != GlobalPalette)
+                    if (ktlp.Palette == GlobalPalette)
                     {
                         ktlp.PaletteMode = PaletteMode.Custom;
                         ktlp.Palette = GlobalPalette;
@@ -327,7 +329,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// <param name="mode">The new palette mode.</param>
         public void ApplyTheme(PaletteMode mode)
         {
-            GlobalPalette.BasePaletteMode = mode;
+            GlobalPalette.BaseRenderMode = RendererMode.Custom;
             // Optionally, re-apply color settings here if needed
         }
 
