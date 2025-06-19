@@ -22,7 +22,7 @@ namespace CSIMS.Utilities
         {
             base.OnLoad(e);
             //InitializeComponent();
-            //PaletteManager.Instance.ApplyPaletteToControls(this);
+            PaletteManager.Instance.ApplyPaletteToControls(this);
         }
 
         private void InitializeComponent()

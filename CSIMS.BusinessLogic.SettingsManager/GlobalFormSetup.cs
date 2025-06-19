@@ -11,7 +11,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
         public void StaticFormSettings(KryptonForm myForm)
         {
-            myForm.MaximizeBox = true;
+            myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
             //myForm.BackColor = SystemColors.ActiveCaption;
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;

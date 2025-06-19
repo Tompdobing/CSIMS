@@ -92,5 +92,10 @@ namespace CSIMS.Admissions
             adm_stu_continue_btn.Enabled = forenameFilled && surnameFilled && genderSelected && dobSelected;
         }
 
+        private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
+        {
+            AddNewAddress addNewAddress = new AddNewAddress();
+            addNewAddress.ShowDialog();
+        }
     }
 }

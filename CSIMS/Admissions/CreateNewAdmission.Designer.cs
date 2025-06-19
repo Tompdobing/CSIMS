@@ -196,6 +196,7 @@
             this.Adm_stu_addaddr_btn.Size = new System.Drawing.Size(109, 25);
             this.Adm_stu_addaddr_btn.TabIndex = 71;
             this.Adm_stu_addaddr_btn.Values.Text = "Add Address";
+            this.Adm_stu_addaddr_btn.Click += new System.EventHandler(this.Adm_stu_addaddr_btn_Click);
             // 
             // AdmiAddrdgv
             // 
