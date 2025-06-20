@@ -4,6 +4,7 @@ using CSIMS.BusinessLogic.Validator;
 using CSIMS.Utilities;
 using Krypton.Toolkit;
 using System;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
@@ -28,6 +29,7 @@ namespace CSIMS.Admissions
             InitializeComponent();
             FormLoad();
             // tabControl1.Hide();
+            kryptonCommand1.Execute += kryptonCommand1_Execute;
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
@@ -48,12 +50,14 @@ namespace CSIMS.Admissions
             adm_stu_RO_age_txt.ReadOnly = true;
             adm_stu_continue_btn.Enabled = false; // Initially disable the continue button
             WireValidationEvents();
+            controlSetup.PopulateAdmissionsComboboxes(adm_stu_gender_cmb);
         }
 
         private void SetControlFormat()
         {
             adm_stu_dob_dtp.CalendarTodayDate = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Local);
             adm_stu_dob_dtp.MinDate = DateTime.SpecifyKind(new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc), DateTimeKind.Utc); // Fixed S6562 by specifying DateTimeKind
+           
         }
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
@@ -94,8 +98,41 @@ namespace CSIMS.Admissions
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
         {
-            AddNewAddress addNewAddress = new AddNewAddress();
-            addNewAddress.ShowDialog();
+            //AddNewAddress addNewAddress = new AddNewAddress();
+            //addNewAddress.ShowDialog();
+             Adm_stu_addaddr_btn.KryptonCommand = kryptonCommand1;
+     
+        }
+
+        private void toolStripButton2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void kryptonCommand1_Execute(object sender, EventArgs e)
+        {
+            adm_stu_AddressDet_dgv.Columns.Add("Forename", "Forename");
+            adm_stu_AddressDet_dgv.Columns.Add("Surname", "Surname");
+            adm_stu_AddressDet_dgv.Columns.Add("DateOfBirth", "Date of Birth");
+            adm_stu_AddressDet_dgv.Columns.Add("Gender", "Gender");
+            adm_stu_AddressDet_dgv.Columns.Add("AdmissionId", "Admission ID");
+            Thread.Sleep(1000); // Simulate a delay for demonstration purposes
+            // Add 3 rows of random data to adm_stu_AddressDet_dgv
+            var random = new Random();
+            string[] forenames = { "Alice", "Bob", "Charlie", "Diana", "Edward" };
+            string[] surnames = { "Smith", "Johnson", "Williams", "Brown", "Jones" };
+            string[] genders = { "Male", "Female", "Other" };
+
+            for (int i = 0; i < 3; i++)
+            {
+                string forename = forenames[random.Next(forenames.Length)];
+                string surname = surnames[random.Next(surnames.Length)];
+                DateTime dob = DateTime.Now.AddYears(-random.Next(10, 20)).AddDays(random.Next(1, 365));
+                string gender = genders[random.Next(genders.Length)];
+                int admissionId = random.Next(10000, 99999);
+
+                adm_stu_AddressDet_dgv.Rows.Add(forename, surname, dob.ToShortDateString(), gender, admissionId);
+            }
         }
     }
 }

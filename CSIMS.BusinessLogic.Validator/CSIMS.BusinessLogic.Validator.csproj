@@ -73,14 +73,14 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.ComboBox, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.ComboBox.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Common, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Common.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Common, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Common.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Common.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Compression, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Compression.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Controls, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Controls.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Controls, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Controls.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Controls.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Core, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Core.dll</HintPath>
@@ -91,8 +91,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.DataGridView, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.DataGridView.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Developer.Utilities, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Developer.Utilities.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Developer.Utilities, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Developer.Utilities.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Developer.Utilities.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Dialogs, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Dialogs.dll</HintPath>
@@ -100,14 +100,14 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Dock.Extender, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Dock.Extender.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Drawing, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Drawing.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Drawing, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Drawing.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Drawing.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Drawing.Utilities, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Drawing.Utilities.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Effects, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Effects.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Effects, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Effects.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Effects.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Error.Reporting, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Error.Reporting.dll</HintPath>
@@ -121,8 +121,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Forms, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Forms.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Global.Utilities, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Global.Utilities.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Global.Utilities, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Global.Utilities.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Global.Utilities.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.InputBox, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.InputBox.dll</HintPath>
@@ -160,8 +160,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Ribbon, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Ribbon.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Settings, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Settings.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Settings, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Settings.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Settings.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.Shared, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Shared.dll</HintPath>
@@ -187,8 +187,8 @@
     <Reference Include="Krypton.Toolkit.Suite.Extended.Tool.Strip.Items, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.Tool.Strip.Items.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit.Suite.Extended.Tools, Version=70.22.11.312, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Tools.70.22.11.312\lib\net481\Krypton.Toolkit.Suite.Extended.Tools.dll</HintPath>
+    <Reference Include="Krypton.Toolkit.Suite.Extended.Tools, Version=70.23.1.5, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Tools.70.23.1.5\lib\net481\Krypton.Toolkit.Suite.Extended.Tools.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.TreeGridView, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.TreeGridView.dll</HintPath>
@@ -232,13 +232,19 @@
     </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.Design" />
+    <Reference Include="System.IO" />
     <Reference Include="System.IO.FileSystem.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\System.IO.FileSystem.AccessControl.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime" />
     <Reference Include="System.Runtime.InteropServices.RuntimeInformation" />
     <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\System.Security.AccessControl.dll</HintPath>
     </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms" />
+    <Reference Include="System.Security.Cryptography.Encoding" />
+    <Reference Include="System.Security.Cryptography.Primitives" />
+    <Reference Include="System.Security.Cryptography.X509Certificates" />
     <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\System.Security.Principal.Windows.dll</HintPath>
     </Reference>

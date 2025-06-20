@@ -7,44 +7,31 @@ namespace CSIMS.BusinessLogic.SettingsManager
 {
     public class GlobalFormSetup
     {
-        
+
 
         public void StaticFormSettings(KryptonForm myForm)
         {
             myForm.MaximizeBox = false;
             myForm.MinimizeBox = false;
-            //myForm.BackColor = SystemColors.ActiveCaption;
             myForm.FormBorderStyle = FormBorderStyle.FixedSingle;
             myForm.StartPosition = FormStartPosition.CenterScreen;
             myForm.AutoScaleMode = AutoScaleMode.Dpi;
             myForm.FormTitleAlign = PaletteRelativeAlign.Center;
-            //myForm.Palette = PaletteManager.Instance.GlobalPalette;
-            //myForm.PaletteMode = PaletteMode.Custom;
-            //myForm.AutoScroll = true;
             SetFormPosition(myForm);
 
         }
 
+        /// <summary>
+        /// Sets the text of the specified <see cref="KryptonForm"/> to include the product name, version, and an optional form-specific text.
+        /// </summary>
+        /// <param name="form">The <see cref="KryptonForm"/> whose text will be set.</param>
+        /// <param name="FormText">Optional. The specific text to append to the form's title. Defaults to an empty string.</param>
+        /// <param name="Version">Optional. The version string to include in the form's title. Defaults to an empty string. (Currently unused.)</param>
         public void DynamicFormSettings(KryptonForm form, string FormText = "", string Version = "")
         {
             form.Text = "Crystal: SIMs : " + GetVersionProduct() + " Version " + FormText;
         }
 
-        // write a method will set the back color of all textboxes on a form to light gray
-        //public void SetTextBoxBackColor(KryptonForm form)
-        //{
-        //    foreach (Control c in form.Controls.OfType<KryptonTextBox>())
-        //    {
-        //        c.BackColor = Color.LightGray;
-
-        //    }
-        //    foreach (KryptonLabel label in form.Controls.OfType<KryptonLabel>())
-        //    {
-
-        //        label.StateCommon.ShortText.Font = new Font("Trebuchet MS", 12, FontStyle.Bold);
-        //    }
-
-        //}
 
         /// <summary>
         /// Sets the position of the form to the center of the primary screen.
@@ -64,16 +51,8 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 primaryScreenBounds.Y + (primaryScreenBounds.Height - KForm.Height) / 2);
         }
 
-       
-            //public void SetTextBoxPadding(KryptonForm form)
-            //{
-            //foreach (KryptonTextBox textBox in form.Controls.OfType<KryptonTextBox>())
-            //{
-                //textBox.StateCommon.Content.Padding = new Padding(7);
-            //}
-            //}
 
-private string GetVersionProduct()
+        private string GetVersionProduct()
         {
             return "Winter";
         }

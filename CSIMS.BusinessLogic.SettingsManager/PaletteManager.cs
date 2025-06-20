@@ -302,7 +302,10 @@ namespace CSIMS.BusinessLogic.SettingsManager
                         //cmb.PaletteMode = PaletteMode.Custom;
                         cmb.PaletteMode = PaletteMode.Global;
                         cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
-           
+                        //cmb.StateCommon.DropBack.Color1 = System.Drawing.Color.AliceBlue;
+                        cmb.StateCommon.DropBack.Color2 = System.Drawing.Color.LightSteelBlue;
+                        cmb.StateCommon.ComboBox.Border.DrawBorders = PaletteDrawBorders.All;
+                        //cmb.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
                         cmb.AlwaysActive = true;
                     }
                 }

@@ -91,7 +91,7 @@ namespace CSIMS.CSIMSHQ
         private void kryptonComboBox1_SelectedValueChanged(object sender, EventArgs e)
         {
             string selectedValue = SecLoginConnectionStringCmb.SelectedItem.ToString();
-            if (selectedValue == "CSIMS : Production")
+            if (selectedValue == "CSIMS : Development")
             {
                 currentConnectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
             }
