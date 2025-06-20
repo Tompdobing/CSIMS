@@ -179,62 +179,50 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// Populates the given combo boxes with admissions-related values from the database.
         /// </summary>
         /// <param name="Gender">The combo box to populate with gender values.</param>
-        /// <param name="Nationality">The combo box to populate with nationality values.</param>
-        /// <param name="ResidencyStatus">The combo box to populate with residency status values.</param>
-        /// <param name="CountyName">The combo box to populate with county values.</param>
-        /// <param name="Country">The combo box to populate with country values.</param>
-        /// <param name="Relationship">The combo box to populate with relationship values.</param>
         /// <exception cref="SqlException">Thrown when a SQL Server error occurs.</exception>
         /// <exception cref="InvalidOperationException">Thrown when there is an issue with the state of the SqlConnection or SqlCommand objects.</exception>
         /// <exception cref="ConfigurationErrorsException">Thrown when there is an issue with the configuration settings.</exception>
         /// <exception cref="Exception">Thrown when a general error occurs.</exception>
-        public void PopulateAdmissionsComboboxes(KryptonComboBox Gender, KryptonComboBox Nationality, KryptonComboBox ResidencyStatus, KryptonComboBox CountyName, KryptonComboBox Country, KryptonComboBox Relationship, KryptonComboBox ECRelationship)
+        public void PopulateAdmissionsComboboxes(KryptonComboBox Gender)
         {
-            SqlConnection scon = new SqlConnection(connectionString);
-            try
+            using (var scon = new SqlConnection(connectionString))
             {
-                scon.Open();
-                SqlCommand sqlCommand = new SqlCommand("[config].SELECT_FORM_CONTROL_VALUES_FOR_ADMISSIONS_SP", scon)
+                try
                 {
-                    CommandType = System.Data.CommandType.StoredProcedure
-                };
-                SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+                    scon.Open();
+                    using (var sqlCommand = new SqlCommand("[config].SELECT_ADMISSIONS_UI_CONFIG_SP", scon)
+                    {
+                        CommandType = System.Data.CommandType.StoredProcedure
+                    })
+                    using (var sqlDataReader = sqlCommand.ExecuteReader())
+                    {
+                        PopulateComboBox(Gender, sqlDataReader);
 
-                PopulateComboBox(Gender, sqlDataReader);
-
-                if (sqlDataReader.NextResult())
-                {
-                    PopulateComboBox(Nationality, sqlDataReader);
+                        // Uncomment and use as needed for additional combo boxes:
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(Nationality, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(ResidencyStatus, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(CountyName, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(Country, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        // {
+                        //     PopulateComboBox(Relationship, sqlDataReader);
+                        //     PopulateComboBox(ECRelationship, sqlDataReader);
+                        // }
+                    }
                 }
-
-                if (sqlDataReader.NextResult())
+                catch (Exception ex)
                 {
-                    PopulateComboBox(ResidencyStatus, sqlDataReader);
+                    KryptonMessageBox.Show(
+                        ex.Message,
+                        CSIMSExceptionMessage,
+                        KryptonMessageBoxButtons.OK,
+                        KryptonMessageBoxIcon.Error,
+                        KryptonMessageBoxDefaultButton.Button3);
                 }
-
-                if (sqlDataReader.NextResult())
-                {
-                    PopulateComboBox(CountyName, sqlDataReader);
-                }
-
-                if (sqlDataReader.NextResult())
-                {
-                    PopulateComboBox(Country, sqlDataReader);
-                }
-
-                if (sqlDataReader.NextResult())
-                {
-                    PopulateComboBox(Relationship, sqlDataReader);
-                    PopulateComboBox(ECRelationship, sqlDataReader);
-                }
-            }
-            catch (Exception EX)
-            {
-                KryptonMessageBox.Show(EX.Message, CSIMSExceptionMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-            }
-            finally
-            {
-                scon.Close();
             }
         }
 
@@ -246,6 +234,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 comboBox.Items.Add(sqlDataReader[0].ToString());
             }
             comboBox.Sorted = true;
+            comboBox.DropDownStyle = ComboBoxStyle.DropDownList; // Set the style to DropDownList for better UX
         }
 
 

@@ -28,6 +28,7 @@ namespace CSIMS.Admissions
             InitializeComponent();
             FormLoad();
             // tabControl1.Hide();
+            kryptonCommand1.Execute += kryptonCommand1_Execute;
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
@@ -48,12 +49,14 @@ namespace CSIMS.Admissions
             adm_stu_RO_age_txt.ReadOnly = true;
             adm_stu_continue_btn.Enabled = false; // Initially disable the continue button
             WireValidationEvents();
+            controlSetup.PopulateAdmissionsComboboxes(adm_stu_gender_cmb);
         }
 
         private void SetControlFormat()
         {
             adm_stu_dob_dtp.CalendarTodayDate = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Local);
             adm_stu_dob_dtp.MinDate = DateTime.SpecifyKind(new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc), DateTimeKind.Utc); // Fixed S6562 by specifying DateTimeKind
+           
         }
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
@@ -96,6 +99,17 @@ namespace CSIMS.Admissions
         {
             AddNewAddress addNewAddress = new AddNewAddress();
             addNewAddress.ShowDialog();
+        }
+
+        private void toolStripButton2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void kryptonCommand1_Execute(object sender, EventArgs e)
+        {
+            InitializeComponent();
+            FormLoad();
         }
     }
 }

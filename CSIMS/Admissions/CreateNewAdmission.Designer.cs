@@ -38,13 +38,6 @@
             this.adm_stu_dob_dtp = new Krypton.Toolkit.KryptonDateTimePicker();
             this.kryptonLabel5 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel4 = new Krypton.Toolkit.KryptonLabel();
-            this.adm_stu_details_tbc = new System.Windows.Forms.TabControl();
-            this.adm_stu_details_addr_tbc = new System.Windows.Forms.TabPage();
-            this.Adm_stu_addaddr_btn = new Krypton.Toolkit.KryptonButton();
-            this.AdmiAddrdgv = new Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView();
-            this.adm_stu_details_parguadet_tbc = new System.Windows.Forms.TabPage();
-            this.AdmiEducHistDetTab = new System.Windows.Forms.TabPage();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
             this.adm_stu_details_grp = new System.Windows.Forms.GroupBox();
             this.AdmiDetProStartxt = new Krypton.Toolkit.KryptonDateTimePicker();
             this.kryptonLabel45 = new Krypton.Toolkit.KryptonLabel();
@@ -59,13 +52,21 @@
             this.kryptonButton3 = new Krypton.Toolkit.KryptonButton();
             this.kryptonButton4 = new Krypton.Toolkit.KryptonButton();
             this.kryptonButton5 = new Krypton.Toolkit.KryptonButton();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.AdmiEducHistDetTab = new System.Windows.Forms.TabPage();
+            this.adm_stu_details_parguadet_tbc = new System.Windows.Forms.TabPage();
+            this.adm_stu_details_addr_tbc = new System.Windows.Forms.TabPage();
+            this.Adm_stu_addaddr_btn = new Krypton.Toolkit.KryptonButton();
+            this.AdmiAddrdgv = new Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView();
+            this.adm_stu_details_tbc = new System.Windows.Forms.TabControl();
+            this.kryptonCommand1 = new Krypton.Toolkit.KryptonCommand();
             this.kryptonToolStrip1.SuspendLayout();
-            this.adm_stu_details_tbc.SuspendLayout();
-            this.adm_stu_details_addr_tbc.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiAddrdgv)).BeginInit();
             this.adm_stu_details_grp.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.adm_stu_gender_cmb)).BeginInit();
+            this.adm_stu_details_addr_tbc.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiAddrdgv)).BeginInit();
+            this.adm_stu_details_tbc.SuspendLayout();
             this.SuspendLayout();
             // 
             // kryptonToolStrip1
@@ -80,7 +81,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1207, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1247, 31);
             this.kryptonToolStrip1.TabIndex = 94;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -100,6 +101,7 @@
             this.toolStripButton2.Name = "toolStripButton2";
             this.toolStripButton2.Size = new System.Drawing.Size(63, 28);
             this.toolStripButton2.Text = "Reset";
+            this.toolStripButton2.Click += new System.EventHandler(this.toolStripButton2_Click);
             // 
             // toolStripButton3
             // 
@@ -163,82 +165,6 @@
             this.kryptonLabel4.TabIndex = 97;
             this.kryptonLabel4.Values.Text = "Date &of Birth:";
             // 
-            // adm_stu_details_tbc
-            // 
-            this.adm_stu_details_tbc.Appearance = System.Windows.Forms.TabAppearance.Buttons;
-            this.adm_stu_details_tbc.Controls.Add(this.adm_stu_details_addr_tbc);
-            this.adm_stu_details_tbc.Controls.Add(this.adm_stu_details_parguadet_tbc);
-            this.adm_stu_details_tbc.Controls.Add(this.AdmiEducHistDetTab);
-            this.adm_stu_details_tbc.Controls.Add(this.tabPage1);
-            this.adm_stu_details_tbc.HotTrack = true;
-            this.adm_stu_details_tbc.Location = new System.Drawing.Point(0, 209);
-            this.adm_stu_details_tbc.Name = "adm_stu_details_tbc";
-            this.adm_stu_details_tbc.SelectedIndex = 0;
-            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1199, 294);
-            this.adm_stu_details_tbc.TabIndex = 113;
-            // 
-            // adm_stu_details_addr_tbc
-            // 
-            this.adm_stu_details_addr_tbc.BackColor = System.Drawing.SystemColors.Control;
-            this.adm_stu_details_addr_tbc.Controls.Add(this.Adm_stu_addaddr_btn);
-            this.adm_stu_details_addr_tbc.Controls.Add(this.AdmiAddrdgv);
-            this.adm_stu_details_addr_tbc.Location = new System.Drawing.Point(4, 25);
-            this.adm_stu_details_addr_tbc.Name = "adm_stu_details_addr_tbc";
-            this.adm_stu_details_addr_tbc.Padding = new System.Windows.Forms.Padding(3);
-            this.adm_stu_details_addr_tbc.Size = new System.Drawing.Size(1191, 265);
-            this.adm_stu_details_addr_tbc.TabIndex = 1;
-            this.adm_stu_details_addr_tbc.Text = "Address Details";
-            // 
-            // Adm_stu_addaddr_btn
-            // 
-            this.Adm_stu_addaddr_btn.Location = new System.Drawing.Point(19, 6);
-            this.Adm_stu_addaddr_btn.Name = "Adm_stu_addaddr_btn";
-            this.Adm_stu_addaddr_btn.Size = new System.Drawing.Size(109, 25);
-            this.Adm_stu_addaddr_btn.TabIndex = 71;
-            this.Adm_stu_addaddr_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.Adm_stu_addaddr_btn.Values.Text = "Add Address";
-            this.Adm_stu_addaddr_btn.Click += new System.EventHandler(this.Adm_stu_addaddr_btn_Click);
-            // 
-            // AdmiAddrdgv
-            // 
-            this.AdmiAddrdgv.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.AdmiAddrdgv.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.AdmiAddrdgv.FilterAndSortEnabled = true;
-            this.AdmiAddrdgv.FilterStringChangedInvokeBeforeDatasourceUpdate = true;
-            this.AdmiAddrdgv.Location = new System.Drawing.Point(3, 39);
-            this.AdmiAddrdgv.Name = "AdmiAddrdgv";
-            this.AdmiAddrdgv.Size = new System.Drawing.Size(1185, 223);
-            this.AdmiAddrdgv.SortStringChangedInvokeBeforeDatasourceUpdate = true;
-            this.AdmiAddrdgv.TabIndex = 70;
-            // 
-            // adm_stu_details_parguadet_tbc
-            // 
-            this.adm_stu_details_parguadet_tbc.BackColor = System.Drawing.SystemColors.Control;
-            this.adm_stu_details_parguadet_tbc.Location = new System.Drawing.Point(4, 25);
-            this.adm_stu_details_parguadet_tbc.Name = "adm_stu_details_parguadet_tbc";
-            this.adm_stu_details_parguadet_tbc.Size = new System.Drawing.Size(1191, 265);
-            this.adm_stu_details_parguadet_tbc.TabIndex = 2;
-            this.adm_stu_details_parguadet_tbc.Text = "Parent / Guardian Details";
-            // 
-            // AdmiEducHistDetTab
-            // 
-            this.AdmiEducHistDetTab.Location = new System.Drawing.Point(4, 25);
-            this.AdmiEducHistDetTab.Name = "AdmiEducHistDetTab";
-            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1191, 265);
-            this.AdmiEducHistDetTab.TabIndex = 5;
-            this.AdmiEducHistDetTab.Text = "Educational History";
-            this.AdmiEducHistDetTab.UseVisualStyleBackColor = true;
-            // 
-            // tabPage1
-            // 
-            this.tabPage1.Location = new System.Drawing.Point(4, 25);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1191, 265);
-            this.tabPage1.TabIndex = 6;
-            this.tabPage1.Text = "tabPage1";
-            this.tabPage1.UseVisualStyleBackColor = true;
-            // 
             // adm_stu_details_grp
             // 
             this.adm_stu_details_grp.BackColor = System.Drawing.SystemColors.ControlDark;
@@ -246,9 +172,9 @@
             this.adm_stu_details_grp.Controls.Add(this.kryptonLabel45);
             this.adm_stu_details_grp.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.adm_stu_details_grp.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 478);
+            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 458);
             this.adm_stu_details_grp.Name = "adm_stu_details_grp";
-            this.adm_stu_details_grp.Size = new System.Drawing.Size(1207, 240);
+            this.adm_stu_details_grp.Size = new System.Drawing.Size(1247, 240);
             this.adm_stu_details_grp.TabIndex = 114;
             this.adm_stu_details_grp.TabStop = false;
             this.adm_stu_details_grp.Text = "Office Use Only";
@@ -315,7 +241,7 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(0, 31);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1207, 172);
+            this.groupBox2.Size = new System.Drawing.Size(1247, 172);
             this.groupBox2.TabIndex = 118;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Basic Details";
@@ -342,10 +268,7 @@
             this.adm_stu_gender_cmb.DropDownWidth = 263;
             this.adm_stu_gender_cmb.IntegralHeight = false;
             this.adm_stu_gender_cmb.Items.AddRange(new object[] {
-            "",
-            "Male",
-            "Female",
-            "Undisclosed"});
+            ""});
             this.adm_stu_gender_cmb.Location = new System.Drawing.Point(195, 80);
             this.adm_stu_gender_cmb.Name = "adm_stu_gender_cmb";
             this.adm_stu_gender_cmb.Size = new System.Drawing.Size(169, 24);
@@ -387,11 +310,93 @@
             this.kryptonButton5.Values.DropDownArrowColor = System.Drawing.Color.Empty;
             this.kryptonButton5.Values.Text = "kryptonButton5";
             // 
+            // tabPage1
+            // 
+            this.tabPage1.Location = new System.Drawing.Point(4, 25);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(1223, 265);
+            this.tabPage1.TabIndex = 6;
+            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // AdmiEducHistDetTab
+            // 
+            this.AdmiEducHistDetTab.Location = new System.Drawing.Point(4, 25);
+            this.AdmiEducHistDetTab.Name = "AdmiEducHistDetTab";
+            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1223, 265);
+            this.AdmiEducHistDetTab.TabIndex = 5;
+            this.AdmiEducHistDetTab.Text = "Educational History";
+            this.AdmiEducHistDetTab.UseVisualStyleBackColor = true;
+            // 
+            // adm_stu_details_parguadet_tbc
+            // 
+            this.adm_stu_details_parguadet_tbc.BackColor = System.Drawing.SystemColors.Control;
+            this.adm_stu_details_parguadet_tbc.Location = new System.Drawing.Point(4, 25);
+            this.adm_stu_details_parguadet_tbc.Name = "adm_stu_details_parguadet_tbc";
+            this.adm_stu_details_parguadet_tbc.Size = new System.Drawing.Size(1223, 265);
+            this.adm_stu_details_parguadet_tbc.TabIndex = 2;
+            this.adm_stu_details_parguadet_tbc.Text = "Parent / Guardian Details";
+            // 
+            // adm_stu_details_addr_tbc
+            // 
+            this.adm_stu_details_addr_tbc.BackColor = System.Drawing.Color.Transparent;
+            this.adm_stu_details_addr_tbc.Controls.Add(this.Adm_stu_addaddr_btn);
+            this.adm_stu_details_addr_tbc.Controls.Add(this.AdmiAddrdgv);
+            this.adm_stu_details_addr_tbc.Location = new System.Drawing.Point(4, 25);
+            this.adm_stu_details_addr_tbc.Name = "adm_stu_details_addr_tbc";
+            this.adm_stu_details_addr_tbc.Padding = new System.Windows.Forms.Padding(3);
+            this.adm_stu_details_addr_tbc.Size = new System.Drawing.Size(1223, 265);
+            this.adm_stu_details_addr_tbc.TabIndex = 1;
+            this.adm_stu_details_addr_tbc.Text = "Address Details";
+            // 
+            // Adm_stu_addaddr_btn
+            // 
+            this.Adm_stu_addaddr_btn.Location = new System.Drawing.Point(19, 6);
+            this.Adm_stu_addaddr_btn.Name = "Adm_stu_addaddr_btn";
+            this.Adm_stu_addaddr_btn.Size = new System.Drawing.Size(109, 25);
+            this.Adm_stu_addaddr_btn.TabIndex = 71;
+            this.Adm_stu_addaddr_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.Adm_stu_addaddr_btn.Values.Text = "Add Address";
+            this.Adm_stu_addaddr_btn.Click += new System.EventHandler(this.Adm_stu_addaddr_btn_Click);
+            // 
+            // AdmiAddrdgv
+            // 
+            this.AdmiAddrdgv.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.AdmiAddrdgv.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.AdmiAddrdgv.FilterAndSortEnabled = true;
+            this.AdmiAddrdgv.FilterStringChangedInvokeBeforeDatasourceUpdate = true;
+            this.AdmiAddrdgv.Location = new System.Drawing.Point(3, 37);
+            this.AdmiAddrdgv.Name = "AdmiAddrdgv";
+            this.AdmiAddrdgv.Size = new System.Drawing.Size(1217, 225);
+            this.AdmiAddrdgv.SortStringChangedInvokeBeforeDatasourceUpdate = true;
+            this.AdmiAddrdgv.TabIndex = 70;
+            // 
+            // adm_stu_details_tbc
+            // 
+            this.adm_stu_details_tbc.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
+            this.adm_stu_details_tbc.Controls.Add(this.adm_stu_details_addr_tbc);
+            this.adm_stu_details_tbc.Controls.Add(this.adm_stu_details_parguadet_tbc);
+            this.adm_stu_details_tbc.Controls.Add(this.AdmiEducHistDetTab);
+            this.adm_stu_details_tbc.Controls.Add(this.tabPage1);
+            this.adm_stu_details_tbc.HotTrack = true;
+            this.adm_stu_details_tbc.Location = new System.Drawing.Point(0, 209);
+            this.adm_stu_details_tbc.Name = "adm_stu_details_tbc";
+            this.adm_stu_details_tbc.SelectedIndex = 0;
+            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1231, 294);
+            this.adm_stu_details_tbc.SizeMode = System.Windows.Forms.TabSizeMode.FillToRight;
+            this.adm_stu_details_tbc.TabIndex = 113;
+            // 
+            // kryptonCommand1
+            // 
+            this.kryptonCommand1.Text = "kryptonCommand1";
+            this.kryptonCommand1.Execute += new System.EventHandler(this.kryptonCommand1_Execute);
+            // 
             // CreateNewAdmission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1207, 718);
+            this.ClientSize = new System.Drawing.Size(1247, 698);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.adm_stu_details_grp);
             this.Controls.Add(this.adm_stu_details_tbc);
@@ -401,14 +406,14 @@
             this.Load += new System.EventHandler(this.CreateNewAdmission_Load);
             this.kryptonToolStrip1.ResumeLayout(false);
             this.kryptonToolStrip1.PerformLayout();
-            this.adm_stu_details_tbc.ResumeLayout(false);
-            this.adm_stu_details_addr_tbc.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.AdmiAddrdgv)).EndInit();
             this.adm_stu_details_grp.ResumeLayout(false);
             this.adm_stu_details_grp.PerformLayout();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.adm_stu_gender_cmb)).EndInit();
+            this.adm_stu_details_addr_tbc.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.AdmiAddrdgv)).EndInit();
+            this.adm_stu_details_tbc.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -425,13 +430,6 @@
         private Krypton.Toolkit.KryptonDateTimePicker adm_stu_dob_dtp;
         private Krypton.Toolkit.KryptonLabel kryptonLabel5;
         private Krypton.Toolkit.KryptonLabel kryptonLabel4;
-        private System.Windows.Forms.TabControl adm_stu_details_tbc;
-        private System.Windows.Forms.TabPage adm_stu_details_addr_tbc;
-        private Krypton.Toolkit.KryptonButton Adm_stu_addaddr_btn;
-        private Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView AdmiAddrdgv;
-        private System.Windows.Forms.TabPage adm_stu_details_parguadet_tbc;
-        private System.Windows.Forms.TabPage AdmiEducHistDetTab;
-        private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.GroupBox adm_stu_details_grp;
         private Krypton.Toolkit.KryptonDateTimePicker AdmiDetProStartxt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel45;
@@ -446,5 +444,13 @@
         private Krypton.Toolkit.KryptonButton kryptonButton4;
         private Krypton.Toolkit.KryptonButton kryptonButton5;
         private Krypton.Toolkit.KryptonTextBox adm_stu_RO_age_txt;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage AdmiEducHistDetTab;
+        private System.Windows.Forms.TabPage adm_stu_details_parguadet_tbc;
+        private System.Windows.Forms.TabPage adm_stu_details_addr_tbc;
+        private Krypton.Toolkit.KryptonButton Adm_stu_addaddr_btn;
+        private Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.KryptonAdvancedDataGridView AdmiAddrdgv;
+        private System.Windows.Forms.TabControl adm_stu_details_tbc;
+        private Krypton.Toolkit.KryptonCommand kryptonCommand1;
     }
 }
