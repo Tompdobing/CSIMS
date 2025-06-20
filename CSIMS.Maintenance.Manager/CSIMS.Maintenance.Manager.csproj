@@ -50,7 +50,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppData.cs" />
-    <Compile Include="GlobalFormSetup.cs" />
     <Compile Include="MaintenanceDataLayer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
