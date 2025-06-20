@@ -55,11 +55,11 @@ namespace CSIMS.Admissions
 
         private void NewAdmissionNote_FormClosed(object sender, FormClosedEventArgs e)
         {
-            NewAdmissionsImproved newAdmissionsImproved = (NewAdmissionsImproved)Application.OpenForms["NewAdmissionsImproved"];
-            if (newAdmissionsImproved != null)
-            {
-                newAdmissionsImproved.AddAdmissionNoteRow(localFormSetup.AdmissionNoteDetails);
-            }
+            //AdmissionTestForm newAdmissionsImproved = (AdmissionTestForm)Application.OpenForms["NewAdmissionsImproved"];
+            //if (newAdmissionsImproved != null)
+            //{
+                //newAdmissionsImproved.AddAdmissionNoteRow(localFormSetup.AdmissionNoteDetails);
+            //}
         }
 
         private void kryptonButton2_Click(object sender, EventArgs e)
