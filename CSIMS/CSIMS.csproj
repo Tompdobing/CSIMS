@@ -344,7 +344,6 @@
     <Compile Include="Admissions\AddNewAddress.Designer.cs">
       <DependentUpon>AddNewAddress.cs</DependentUpon>
     </Compile>
-    <Compile Include="Admissions\AddressDto.cs" />
     <Compile Include="Admissions\AdmissionSearch.cs">
       <SubType>Form</SubType>
     </Compile>

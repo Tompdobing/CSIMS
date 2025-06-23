@@ -59,6 +59,8 @@
             this.cSIMSHQRESTRICTEDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.newadmissionsImToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.testToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.testBuildFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.testFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.databaseActionsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.resetAdmissionsStructureToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.configurationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -66,8 +68,7 @@
             this.yearGroupManagementToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
-            this.testBuildFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.testFormToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.testFuncoinToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -87,7 +88,7 @@
             this.cSIMSHQRESTRICTEDToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1464, 24);
+            this.menuStrip1.Size = new System.Drawing.Size(1468, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -103,7 +104,7 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(112, 22);
             this.logoutToolStripMenuItem.Text = "Logout";
             this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
@@ -300,7 +301,8 @@
             this.newadmissionsImToolStripMenuItem,
             this.testToolStripMenuItem,
             this.databaseActionsToolStripMenuItem,
-            this.configurationToolStripMenuItem});
+            this.configurationToolStripMenuItem,
+            this.testFuncoinToolStripMenuItem});
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Name = "cSIMSHQRESTRICTEDToolStripMenuItem";
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Size = new System.Drawing.Size(148, 20);
             this.cSIMSHQRESTRICTEDToolStripMenuItem.Text = "CSIMS HQ - RESTRICTED";
@@ -321,6 +323,20 @@
             this.testToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
             this.testToolStripMenuItem.Text = "Test";
             this.testToolStripMenuItem.Click += new System.EventHandler(this.testToolStripMenuItem_Click);
+            // 
+            // testBuildFormToolStripMenuItem
+            // 
+            this.testBuildFormToolStripMenuItem.Name = "testBuildFormToolStripMenuItem";
+            this.testBuildFormToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
+            this.testBuildFormToolStripMenuItem.Text = "TestBuildForm";
+            this.testBuildFormToolStripMenuItem.Click += new System.EventHandler(this.testBuildFormToolStripMenuItem_Click);
+            // 
+            // testFormToolStripMenuItem
+            // 
+            this.testFormToolStripMenuItem.Name = "testFormToolStripMenuItem";
+            this.testFormToolStripMenuItem.Size = new System.Drawing.Size(149, 22);
+            this.testFormToolStripMenuItem.Text = "TestForm";
+            this.testFormToolStripMenuItem.Click += new System.EventHandler(this.testFormToolStripMenuItem_Click);
             // 
             // databaseActionsToolStripMenuItem
             // 
@@ -364,39 +380,32 @@
             this.statusStrip1.AutoSize = false;
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel1});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 568);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 556);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(1464, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(1468, 22);
             this.statusStrip1.TabIndex = 1;
             this.statusStrip1.Text = "statusStrip1";
             // 
             // toolStripStatusLabel1
             // 
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
-            this.toolStripStatusLabel1.Size = new System.Drawing.Size(1449, 17);
+            this.toolStripStatusLabel1.Size = new System.Drawing.Size(1453, 17);
             this.toolStripStatusLabel1.Spring = true;
             this.toolStripStatusLabel1.Text = "toolStripStatusLabel1";
             // 
-            // testBuildFormToolStripMenuItem
+            // testFuncoinToolStripMenuItem
             // 
-            this.testBuildFormToolStripMenuItem.Name = "testBuildFormToolStripMenuItem";
-            this.testBuildFormToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.testBuildFormToolStripMenuItem.Text = "TestBuildForm";
-            this.testBuildFormToolStripMenuItem.Click += new System.EventHandler(this.testBuildFormToolStripMenuItem_Click);
-            // 
-            // testFormToolStripMenuItem
-            // 
-            this.testFormToolStripMenuItem.Name = "testFormToolStripMenuItem";
-            this.testFormToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
-            this.testFormToolStripMenuItem.Text = "TestForm";
-            this.testFormToolStripMenuItem.Click += new System.EventHandler(this.testFormToolStripMenuItem_Click);
+            this.testFuncoinToolStripMenuItem.Name = "testFuncoinToolStripMenuItem";
+            this.testFuncoinToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.testFuncoinToolStripMenuItem.Text = "Test Funcoin";
+            this.testFuncoinToolStripMenuItem.Click += new System.EventHandler(this.testFuncoinToolStripMenuItem_Click);
             // 
             // WelcomeHubb
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1464, 590);
+            this.ClientSize = new System.Drawing.Size(1468, 578);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.menuStrip1);
             this.MainMenuStrip = this.menuStrip1;
@@ -455,6 +464,7 @@
         private System.Windows.Forms.ToolStripMenuItem yearGroupManagementToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem testBuildFormToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem testFormToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem testFuncoinToolStripMenuItem;
     }
 }
 
