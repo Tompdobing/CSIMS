@@ -226,6 +226,49 @@ namespace CSIMS.BusinessLogic.SettingsManager
             }
         }
 
+        public void PopulateAdmissionsAddressComboboxes(KryptonComboBox AddressType)
+        {
+            using (var scon = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    scon.Open();
+                    using (var sqlCommand = new SqlCommand("[config].SELECT_ADMMISIONS_NEW_ADDRESS_COMBOXS_T", scon)
+                    {
+                        CommandType = System.Data.CommandType.StoredProcedure
+                    })
+                    using (var sqlDataReader = sqlCommand.ExecuteReader())
+                    {
+                        PopulateComboBox(AddressType, sqlDataReader);
+
+                        // Uncomment and use as needed for additional combo boxes:
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(Nationality, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(ResidencyStatus, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(CountyName, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        //     PopulateComboBox(Country, sqlDataReader);
+                        // if (sqlDataReader.NextResult())
+                        // {
+                        //     PopulateComboBox(Relationship, sqlDataReader);
+                        //     PopulateComboBox(ECRelationship, sqlDataReader);
+                        // }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    KryptonMessageBox.Show(
+                        ex.Message,
+                        CSIMSExceptionMessage,
+                        KryptonMessageBoxButtons.OK,
+                        KryptonMessageBoxIcon.Error,
+                        KryptonMessageBoxDefaultButton.Button3);
+                }
+            }
+        }
+
         private void PopulateComboBox(KryptonComboBox comboBox, SqlDataReader sqlDataReader)
         {
             comboBox.Items.Add("");

@@ -42,6 +42,7 @@ namespace CSIMS.BusinessLogic.DataLayer
         public string ECContactAddress { get; set; }
     }
 
+
 }
 //public string AddressLine1 { get; set; }
 //public string AddressLine2 { get; set; }

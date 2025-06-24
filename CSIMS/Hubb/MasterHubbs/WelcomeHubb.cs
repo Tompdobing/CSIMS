@@ -9,8 +9,14 @@ using CSIMS.Maintenance.Manager;
 using CSIMS.StudentManager;
 using Krypton.Toolkit;
 using Krypton.Toolkit.Suite.Extended.Developer.Utilities;
+using Krypton.Toolkit.Suite.Extended.Messagebox;
 using System;
+using System.Drawing;
 using System.Windows.Forms;
+
+using ExtendedMessageBoxCustomButtonOptions = Krypton.Toolkit.Suite.Extended.Developer.Utilities.ExtendedMessageBoxCustomButtonOptions;
+using ExtendedMessageBoxButtons = Krypton.Toolkit.Suite.Extended.Messagebox.ExtendedMessageBoxButtons; // Update alias to match the correct namespace
+using ExtendedKryptonMessageBoxIcon = Krypton.Toolkit.Suite.Extended.Messagebox.ExtendedKryptonMessageBoxIcon;
 
 namespace CSIMS
 {
@@ -22,7 +28,8 @@ namespace CSIMS
         private static readonly localFormSetup localFormSetup = new localFormSetup();
         private static readonly TeacherIDManager teacherIDManager = new TeacherIDManager();
         private static readonly MaintenanceDataLayer MaintenanceDataLayer = new MaintenanceDataLayer();
-        private static readonly HQDatabaseAdministration hQDatabaseAdministration = new HQDatabaseAdministration();
+        // S1144: Remove the unused private field 'hQDatabaseAdministration'.
+        // private static readonly HQDatabaseAdministration hQDatabaseAdministration = new HQDatabaseAdministration();
 
         #endregion Declarations
 
@@ -175,26 +182,18 @@ namespace CSIMS
         private void reportingToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ApplicationUtilities.UnderConstruction();
-            //AdmissionSearch admissionsOverview = new AdmissionSearch();
-            //admissionsOverview.ShowDialog();
+            // S125: Remove this commented out code.
         }
 
         private void testToolStripMenuItem_Click(object sender, EventArgs e)
         {
-  
+            // S1186: Method intentionally left empty.
         }
 
         private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ApplicationUtilities.UnderConstruction();
-            //string message = "This action will reset the Admissions Scheme. It will delete all admissions data and reseed all tables within. This action is destructive are you sure you wish to continue?";
-            //string caption = "Confirm Reset";
-            //DialogResult result = KryptonMessageBox.Show(message, caption, KryptonMessageBoxButtons.YesNo, KryptonMessageBoxIcon.Warning, KryptonMessageBoxDefaultButton.Button2);
-
-            //if (result == DialogResult.Yes)
-            //{
-                //HQDatabaseAdministration.ResetAdmissionsTables();
-            //}
+            // S125: Remove this commented out code.
         }
 
         private void testBuildFormToolStripMenuItem_Click(object sender, EventArgs e)
@@ -218,8 +217,6 @@ namespace CSIMS
 
             if (result == DialogResult.Yes)
             {
-            
-
                 // Open the login form
                 CSIMSLogin loginForm = new CSIMSLogin();
                 loginForm.Show();
@@ -227,6 +224,59 @@ namespace CSIMS
                 // Close the current form
                 this.Close();
             }
+        }
+
+        private void testFuncoinToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // S1186: Method intentionally left empty.
+            CustomUnderConstruction("Test Message","under Construction Test", new Font("Arial", 12, FontStyle.Bold));
+        }
+
+        // Custom version of UnderConstruction with error fixes for C# 7.3 and correct icon type
+        public static void CustomUnderConstruction(
+    string message = null,
+    string caption = "Custom Under Construction",
+    Font typeface = null)
+        {
+            Image _underConstruction = Properties.Resources.cogwheel;
+
+            if (message == null)
+            {
+                message = "This feature is not available yet. Please check back in a future update.\n(You can customize this message in CustomUnderConstruction.)";
+            }
+
+            if (caption == null)
+            {
+                caption = "Custom Under Construction";
+            }
+
+            // Specify the exact overload by including all required parameters explicitly
+            KryptonMessageBoxExtended.Show(
+                message,
+                caption,
+                ExtendedMessageBoxButtons.OK,
+                ExtendedKryptonMessageBoxIcon.Custom,
+                defaultButton: KryptonMessageBoxDefaultButton.Button1,
+                options: (MessageBoxOptions)0,
+                displayHelpButton: false,
+                showCtrlCopy: null,
+                messageBoxTypeface: typeface,
+                customImageIcon: _underConstruction,
+                applicationPath: null,
+                messageContainerType: ExtendedKryptonMessageBoxMessageContainerType.Normal,
+                linkLabelCommand: null,
+                contentLinkArea: null,
+                linkLaunchArgument: null,
+                openInExplorer: null,
+                messageTextAlignment: ContentAlignment.MiddleLeft,
+                richTextBoxTextAlignment: null,
+                showOptionalCheckBox: null,
+                optionalCheckBoxChecked: null,
+                optionalCheckBoxText: null,
+                useOptionalCheckBoxThreeState: null,
+                useTimeOut: false,
+                timeOut: 60,
+                timerResult: DialogResult.None);
         }
     }
 }

@@ -98,16 +98,38 @@ namespace CSIMS.Admissions
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
         {
-            //AddNewAddress addNewAddress = new AddNewAddress();
-            //addNewAddress.ShowDialog();
-             Adm_stu_addaddr_btn.KryptonCommand = kryptonCommand1;
-     
+            if (adm_stu_AddressDet_dgv.Columns.Count == 0)
+            {
+                adm_stu_AddressDet_dgv.Columns.Add("Street", "Street");
+                adm_stu_AddressDet_dgv.Columns.Add("HouseNo", "House No");
+                adm_stu_AddressDet_dgv.Columns.Add("County", "County");
+                adm_stu_AddressDet_dgv.Columns.Add("City", "City");
+                adm_stu_AddressDet_dgv.Columns.Add("PostCode", "Post Code");
+                adm_stu_AddressDet_dgv.Columns.Add("AddressType", "Address Type");
+            }
+
+            using (var addNewAddress = new AddNewAddress())
+            {
+                if (addNewAddress.ShowDialog() == DialogResult.OK && addNewAddress.AddressResult != null)
+                {
+                    var addr = addNewAddress.AddressResult;
+                    adm_stu_AddressDet_dgv.Rows.Add(
+                        addr.Street,
+                        addr.HouseNo,
+                        addr.County,
+                        addr.City,
+                        addr.PostCode,
+                        addr.AddressType
+                    );
+                }
+            }
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
 
         }
+
 
         private void kryptonCommand1_Execute(object sender, EventArgs e)
         {

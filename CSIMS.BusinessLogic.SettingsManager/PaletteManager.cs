@@ -8,6 +8,10 @@ using System.Windows.Forms;
 
 namespace CSIMS.BusinessLogic.SettingsManager
 {
+    #region PatchNotes
+    ///23/06/2025 Tom Dobing - Refactored ApplyPaletteToControls to use a stack for control traversal
+    /// 
+    #endregion
     /// <summary>
     /// Manages the global palette settings for the application.
     /// </summary>
@@ -58,8 +62,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
             GlobalManager.GlobalCustomPalette = GlobalPalette;
 
-
-
             InitializeFormStyles();
             InitializeButtonStyles();
             InitializeTextBoxStyles();
@@ -70,7 +72,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
             InitializePanelStyles();
             InitializeDateTimePickerStyles(); // <-- Add this line
             InitializeGeneralStyles();
-
         }
 
         /// <summary>
@@ -102,7 +103,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
             buttonCommon.StateTracking.Border.Color1 = Color.Navy;
             buttonCommon.StateTracking.Content.ShortText.Color1 = Color.White;
             buttonCommon.StateCommon.Content.Padding = new Padding(5);
-           // buttonCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 12F, FontStyle.Regular);
         }
 
         /// <summary>
@@ -121,7 +121,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             inputCommon.StateCommon.Border.Rounding = 3;
             inputCommon.StateCommon.Content.ShortText.Font = TextBoxFont;
             inputCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
-            inputCommon.StateCommon.Border.Width= 1;
+            inputCommon.StateCommon.Border.Width = 1;
             // Normal State
             inputCommon.StateNormal.Back.Color1 = TextBoxBackColor;
             inputCommon.StateNormal.Back.Color2 = TextBoxBackColor;
@@ -160,6 +160,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             headerPrimary.StateCommon.Back.Color2 = HeaderBackColor2;
             headerPrimary.StateCommon.Content.ShortText.Color1 = Color.White;
         }
+
         /// <summary>
         /// Initializes the DateTimePicker styles for the global palette.
         /// </summary>
@@ -177,8 +178,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             dtpCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             dtpCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 9F, FontStyle.Regular);
             dtpCommon.StateCommon.Content.Padding = new Padding(3);
-            
-            
+
             // Normal State
             dtpCommon.StateNormal.Back.Color1 = TextBoxBackColor;
             dtpCommon.StateNormal.Border.Color1 = TextBoxBorderColor;
@@ -194,6 +194,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             dtpCommon.StateDisabled.Border.Color1 = Color.Gray;
             dtpCommon.StateDisabled.Content.ShortText.Color1 = Color.DarkGray;
         }
+
         /// <summary>
         /// Initializes the combo box styles for the global palette.
         /// </summary>
@@ -202,16 +203,14 @@ namespace CSIMS.BusinessLogic.SettingsManager
             var comboCommon = GlobalPalette.InputControlStyles.InputControlCommon;
             // Common State
             comboCommon.StateCommon.Back.Color1 = TextBoxBackColor;
-            
+
             comboCommon.StateCommon.Border.Color1 = Color.Black;
             comboCommon.StateCommon.Border.Color2 = Color.Black;
             comboCommon.StateCommon.Border.Rounding = 3;
             comboCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             comboCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
-            //omboCommon.StateCommon.DropBack.Color1 = Color.SteelBlue;
             comboCommon.StateCommon.Border.Width = 1;
-            
 
             // Normal State
             comboCommon.StateNormal.Back.Color1 = TextBoxBackColor;
@@ -254,8 +253,6 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private void InitializePanelStyles()
         {
             var panelCommon = GlobalPalette.PanelStyles.PanelCommon;
-            //panelCommon.StateCommon.Color1 = SystemColors.Control;
-           // panelCommon.StateCommon.Color2 = SystemColors.Control;
         }
 
         /// <summary>
@@ -285,44 +282,47 @@ namespace CSIMS.BusinessLogic.SettingsManager
             {
                 var control = stack.Pop();
 
-                if (control is KryptonTextBox textBox)
-                {
-                    if (textBox.PaletteMode == PaletteMode.Global)
-                    {
-                        textBox.InputControlStyle = InputControlStyle.Standalone;
-                        textBox.PaletteMode = PaletteMode.Custom;
-                        textBox.PaletteMode = PaletteMode.Global;
-                    }
-                }
-                else if (control is KryptonComboBox cmb)
-                {
-                    if (cmb.PaletteMode == PaletteMode.Global)
-                    {
-                        cmb.InputControlStyle = InputControlStyle.Custom1;
-                        //cmb.PaletteMode = PaletteMode.Custom;
-                        cmb.PaletteMode = PaletteMode.Global;
-                        cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
-                        //cmb.StateCommon.DropBack.Color1 = System.Drawing.Color.AliceBlue;
-                        cmb.StateCommon.DropBack.Color2 = System.Drawing.Color.LightSteelBlue;
-                        cmb.StateCommon.ComboBox.Border.DrawBorders = PaletteDrawBorders.All;
-                        //cmb.StateCommon.ComboBox.Content.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular);
-                        cmb.AlwaysActive = true;
-                    }
-                }
-                else if (control is KryptonTableLayoutPanel ktlp)
-                {
-                    if (ktlp.Palette == GlobalPalette)
-                    {
-                        ktlp.PaletteMode = PaletteMode.Custom;
-                        ktlp.Palette = GlobalPalette;
-                    }
-                }
+                ApplyPaletteToTextBox(control as KryptonTextBox);
+                ApplyPaletteToComboBox(control as KryptonComboBox);
+                ApplyPaletteToTableLayoutPanel(control as KryptonTableLayoutPanel);
 
                 // Add child controls to the stack
                 foreach (Control child in control.Controls)
                 {
                     stack.Push(child);
                 }
+            }
+        }
+
+        private void ApplyPaletteToTextBox(KryptonTextBox textBox)
+        {
+            if (textBox != null && textBox.PaletteMode == PaletteMode.Global)
+            {
+                textBox.InputControlStyle = InputControlStyle.Standalone;
+                textBox.PaletteMode = PaletteMode.Custom;
+                textBox.PaletteMode = PaletteMode.Global;
+            }
+        }
+
+        private void ApplyPaletteToComboBox(KryptonComboBox cmb)
+        {
+            if (cmb != null && cmb.PaletteMode == PaletteMode.Global)
+            {
+                cmb.InputControlStyle = InputControlStyle.Custom1;
+                cmb.PaletteMode = PaletteMode.Global;
+                cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
+                cmb.StateCommon.DropBack.Color2 = Color.LightSteelBlue;
+                cmb.StateCommon.ComboBox.Border.DrawBorders = PaletteDrawBorders.All;
+                cmb.AlwaysActive = true;
+            }
+        }
+
+        private void ApplyPaletteToTableLayoutPanel(KryptonTableLayoutPanel ktlp)
+        {
+            if (ktlp != null && ktlp.Palette == GlobalPalette)
+            {
+                ktlp.PaletteMode = PaletteMode.Custom;
+                ktlp.Palette = GlobalPalette;
             }
         }
 
