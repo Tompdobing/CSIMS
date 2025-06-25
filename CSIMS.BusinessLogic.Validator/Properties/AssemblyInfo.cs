@@ -29,7 +29,7 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("0.0.2.25175")]
-[assembly: AssemblyFileVersion("0.0.2.25175")]
+[assembly: AssemblyVersion("0.0.3.25176")]
+[assembly: AssemblyFileVersion("0.0.3.25176")]
 
-[assembly: AssemblyInformationalVersion("0.0.37")]
+[assembly: AssemblyInformationalVersion("0.0.38")]
