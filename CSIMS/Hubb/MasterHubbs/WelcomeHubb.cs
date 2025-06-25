@@ -229,54 +229,9 @@ namespace CSIMS
         private void testFuncoinToolStripMenuItem_Click(object sender, EventArgs e)
         {
             // S1186: Method intentionally left empty.
-            CustomUnderConstruction("Test Message","under Construction Test", new Font("Arial", 12, FontStyle.Bold));
+            //CustomUnderConstruction("Test Message","under Construction Test", new Font("Arial", 12, FontStyle.Bold));
         }
 
-        // Custom version of UnderConstruction with error fixes for C# 7.3 and correct icon type
-        public static void CustomUnderConstruction(
-    string message = null,
-    string caption = "Custom Under Construction",
-    Font typeface = null)
-        {
-            Image _underConstruction = Properties.Resources.cogwheel;
-
-            if (message == null)
-            {
-                message = "This feature is not available yet. Please check back in a future update.\n(You can customize this message in CustomUnderConstruction.)";
-            }
-
-            if (caption == null)
-            {
-                caption = "Custom Under Construction";
-            }
-
-            // Specify the exact overload by including all required parameters explicitly
-            KryptonMessageBoxExtended.Show(
-                message,
-                caption,
-                ExtendedMessageBoxButtons.OK,
-                ExtendedKryptonMessageBoxIcon.Custom,
-                defaultButton: KryptonMessageBoxDefaultButton.Button1,
-                options: (MessageBoxOptions)0,
-                displayHelpButton: false,
-                showCtrlCopy: null,
-                messageBoxTypeface: typeface,
-                customImageIcon: _underConstruction,
-                applicationPath: null,
-                messageContainerType: ExtendedKryptonMessageBoxMessageContainerType.Normal,
-                linkLabelCommand: null,
-                contentLinkArea: null,
-                linkLaunchArgument: null,
-                openInExplorer: null,
-                messageTextAlignment: ContentAlignment.MiddleLeft,
-                richTextBoxTextAlignment: null,
-                showOptionalCheckBox: null,
-                optionalCheckBoxChecked: null,
-                optionalCheckBoxText: null,
-                useOptionalCheckBoxThreeState: null,
-                useTimeOut: false,
-                timeOut: 60,
-                timerResult: DialogResult.None);
-        }
+      
     }
 }
