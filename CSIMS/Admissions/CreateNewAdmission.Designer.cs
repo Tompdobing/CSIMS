@@ -81,7 +81,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1275, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1283, 31);
             this.kryptonToolStrip1.TabIndex = 94;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -172,9 +172,9 @@
             this.adm_stu_details_grp.Controls.Add(this.kryptonLabel45);
             this.adm_stu_details_grp.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.adm_stu_details_grp.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 374);
+            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 507);
             this.adm_stu_details_grp.Name = "adm_stu_details_grp";
-            this.adm_stu_details_grp.Size = new System.Drawing.Size(1275, 240);
+            this.adm_stu_details_grp.Size = new System.Drawing.Size(1283, 240);
             this.adm_stu_details_grp.TabIndex = 114;
             this.adm_stu_details_grp.TabStop = false;
             this.adm_stu_details_grp.Text = "Office Use Only";
@@ -241,7 +241,7 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(0, 31);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1275, 172);
+            this.groupBox2.Size = new System.Drawing.Size(1283, 172);
             this.groupBox2.TabIndex = 118;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Basic Details";
@@ -315,7 +315,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 25);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1223, 265);
+            this.tabPage1.Size = new System.Drawing.Size(1271, 265);
             this.tabPage1.TabIndex = 6;
             this.tabPage1.Text = "tabPage1";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -324,7 +324,7 @@
             // 
             this.AdmiEducHistDetTab.Location = new System.Drawing.Point(4, 25);
             this.AdmiEducHistDetTab.Name = "AdmiEducHistDetTab";
-            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1223, 265);
+            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1271, 265);
             this.AdmiEducHistDetTab.TabIndex = 5;
             this.AdmiEducHistDetTab.Text = "Educational History";
             this.AdmiEducHistDetTab.UseVisualStyleBackColor = true;
@@ -334,7 +334,7 @@
             this.adm_stu_details_parguadet_tbc.BackColor = System.Drawing.SystemColors.Control;
             this.adm_stu_details_parguadet_tbc.Location = new System.Drawing.Point(4, 25);
             this.adm_stu_details_parguadet_tbc.Name = "adm_stu_details_parguadet_tbc";
-            this.adm_stu_details_parguadet_tbc.Size = new System.Drawing.Size(1223, 265);
+            this.adm_stu_details_parguadet_tbc.Size = new System.Drawing.Size(1271, 265);
             this.adm_stu_details_parguadet_tbc.TabIndex = 2;
             this.adm_stu_details_parguadet_tbc.Text = "Parent / Guardian Details";
             // 
@@ -346,7 +346,7 @@
             this.adm_stu_details_addr_tbc.Location = new System.Drawing.Point(4, 25);
             this.adm_stu_details_addr_tbc.Name = "adm_stu_details_addr_tbc";
             this.adm_stu_details_addr_tbc.Padding = new System.Windows.Forms.Padding(3);
-            this.adm_stu_details_addr_tbc.Size = new System.Drawing.Size(1223, 265);
+            this.adm_stu_details_addr_tbc.Size = new System.Drawing.Size(1271, 265);
             this.adm_stu_details_addr_tbc.TabIndex = 1;
             this.adm_stu_details_addr_tbc.Text = "Address Details";
             // 
@@ -368,7 +368,7 @@
             this.adm_stu_AddressDet_dgv.FilterStringChangedInvokeBeforeDatasourceUpdate = true;
             this.adm_stu_AddressDet_dgv.Location = new System.Drawing.Point(3, 37);
             this.adm_stu_AddressDet_dgv.Name = "adm_stu_AddressDet_dgv";
-            this.adm_stu_AddressDet_dgv.Size = new System.Drawing.Size(1217, 225);
+            this.adm_stu_AddressDet_dgv.Size = new System.Drawing.Size(1265, 225);
             this.adm_stu_AddressDet_dgv.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.adm_stu_AddressDet_dgv.TabIndex = 70;
             // 
@@ -383,7 +383,7 @@
             this.adm_stu_details_tbc.Location = new System.Drawing.Point(0, 209);
             this.adm_stu_details_tbc.Name = "adm_stu_details_tbc";
             this.adm_stu_details_tbc.SelectedIndex = 0;
-            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1231, 294);
+            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1279, 294);
             this.adm_stu_details_tbc.SizeMode = System.Windows.Forms.TabSizeMode.FillToRight;
             this.adm_stu_details_tbc.TabIndex = 113;
             // 
@@ -396,7 +396,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1275, 614);
+            this.ClientSize = new System.Drawing.Size(1283, 747);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.adm_stu_details_grp);
             this.Controls.Add(this.adm_stu_details_tbc);
