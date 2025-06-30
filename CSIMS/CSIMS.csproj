@@ -77,8 +77,8 @@
     <Reference Include="Krypton.Ribbon, Version=95.25.6.174, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Ribbon.95.25.6.174\lib\net481\Krypton.Ribbon.dll</HintPath>
     </Reference>
-    <Reference Include="Krypton.Toolkit, Version=100.25.6.174, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
-      <HintPath>..\packages\Krypton.Toolkit.Nightly.100.25.6.174-alpha\lib\net481\Krypton.Toolkit.dll</HintPath>
+    <Reference Include="Krypton.Toolkit, Version=95.25.6.174, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.95.25.6.174\lib\net481\Krypton.Toolkit.dll</HintPath>
     </Reference>
     <Reference Include="Krypton.Toolkit.Suite.Extended.AdvancedDataGridView, Version=85.24.8.239, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
       <HintPath>..\packages\Krypton.Toolkit.Suite.Extended.Ultimate.85.24.8.239\lib\net481\Krypton.Toolkit.Suite.Extended.AdvancedDataGridView.dll</HintPath>
@@ -434,6 +434,7 @@
     <Compile Include="Utilities\TransparentGroupBox.cs" />
     <EmbeddedResource Include="Admissions\AddNewAddress.resx">
       <DependentUpon>AddNewAddress.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Admissions\AdmissionSearch.resx">
       <DependentUpon>AdmissionSearch.cs</DependentUpon>
