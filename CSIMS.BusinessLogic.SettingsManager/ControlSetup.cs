@@ -99,7 +99,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         public void PopulateGenderCombobox(KryptonComboBox GenderCombo, KryptonForm Form, Action onLock)
         {
             SqlConnection scon = new SqlConnection(connectionString);
-            try
+            try 
             {
                 scon.Open();
                 SqlCommand sqlCommand = new SqlCommand("config.SELECT_GENDERS_SP", scon)
