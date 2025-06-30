@@ -19,6 +19,7 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsData admissionData = new AdmissionsData();
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
+        private static readonly Random random = new Random();
         private bool isFormLocked = false;
         private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
 #pragma warning restore S1144 // Disables warning 1591
@@ -140,7 +141,6 @@ namespace CSIMS.Admissions
             adm_stu_AddressDet_dgv.Columns.Add("AdmissionId", "Admission ID");
             Thread.Sleep(1000); // Simulate a delay for demonstration purposes
             // Add 3 rows of random data to adm_stu_AddressDet_dgv
-            var random = new Random();
             string[] forenames = { "Alice", "Bob", "Charlie", "Diana", "Edward" };
             string[] surnames = { "Smith", "Johnson", "Williams", "Brown", "Jones" };
             string[] genders = { "Male", "Female", "Other" };
