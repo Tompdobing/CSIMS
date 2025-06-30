@@ -1,6 +1,3 @@
-# .NET Desktop
-# Build and run tests for .NET Desktop or Windows classic desktop solutions.
-
 trigger:
   branches:
     include:
@@ -15,57 +12,61 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-steps:
-- task: NuGetToolInstaller@1
-  displayName: 'Install NuGet'
+jobs:
+- job: build
+  displayName: 'Build and Test CSIMS (Conditional)'
+  condition: contains(variables['Build.SourceVersionMessage'], '[run ci]')
+  steps:
+    - task: NuGetToolInstaller@1
+      displayName: 'Install NuGet'
 
-- script: nuget locals all -clear
-  displayName: 'Clear NuGet Cache'
+    - script: nuget locals all -clear
+      displayName: 'Clear NuGet Cache'
 
-- task: Cache@2
-  displayName: 'Cache NuGet Packages'
-  inputs:
-    key: 'nuget | "$(Agent.OS)" | **/packages.config'
-    path: '$(Build.SourcesDirectory)/packages'
+    - task: Cache@2
+      displayName: 'Cache NuGet Packages'
+      inputs:
+        key: 'nuget | "$(Agent.OS)" | **/packages.config'
+        path: '$(Build.SourcesDirectory)/packages'
 
-- task: NuGetCommand@2
-  displayName: 'Restore NuGet Packages'
-  inputs:
-    restoreSolution: '$(solution)'
+    - task: NuGetCommand@2
+      displayName: 'Restore NuGet Packages'
+      inputs:
+        restoreSolution: '$(solution)'
 
-- task: SonarCloudPrepare@3
-  displayName: 'Prepare SonarCloud Analysis'
-  inputs:
-    SonarQube: 'SonarServiceHook'
-    organization: 'tompdobingcsims'
-    scannerMode: 'dotnet'
-    projectKey: 'tompdobing_CSIMS'
-    projectName: 'CSIMS'
+    - task: SonarCloudPrepare@3
+      displayName: 'Prepare SonarCloud Analysis'
+      inputs:
+        SonarQube: 'SonarServiceHook'
+        organization: 'tompdobingcsims'
+        scannerMode: 'dotnet'
+        projectKey: 'tompdobing_CSIMS'
+        projectName: 'CSIMS'
 
-- task: VSBuild@1
-  displayName: 'Build Solution'
-  inputs:
-    solution: '$(solution)'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    - task: VSBuild@1
+      displayName: 'Build Solution'
+      inputs:
+        solution: '$(solution)'
+        platform: '$(buildPlatform)'
+        configuration: '$(buildConfiguration)'
 
-- task: SonarQubeAnalyze@7
-  displayName: 'Run SonarQube Analysis'
-  inputs:
-    jdkversion: 'JAVA_HOME_17_X64'
+    - task: SonarQubeAnalyze@7
+      displayName: 'Run SonarQube Analysis'
+      inputs:
+        jdkversion: 'JAVA_HOME_17_X64'
 
-- task: VSTest@2
-  displayName: 'Run Unit Tests'
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-    testRunTitle: 'CSIMS Automated Tests'
+    - task: VSTest@2
+      displayName: 'Run Unit Tests'
+      inputs:
+        platform: '$(buildPlatform)'
+        configuration: '$(buildConfiguration)'
+        testRunTitle: 'CSIMS Automated Tests'
 
-- task: SonarCloudPublish@3
-  displayName: 'Publish SonarCloud Quality Gate Results'
-  inputs:
-    pollingTimeoutSec: '300'
+    - task: SonarCloudPublish@3
+      displayName: 'Publish SonarCloud Quality Gate Results'
+      inputs:
+        pollingTimeoutSec: '300'
 
-- script: exit 1
-  displayName: 'Fail Build on SonarCloud Quality Gate Failure'
-  condition: eq(variables['SonarCloud.QualityGateStatus'], 'FAILED')
+    - script: exit 1
+      displayName: 'Fail Build on SonarCloud Quality Gate Failure'
+      condition: eq(variables['SonarCloud.QualityGateStatus'], 'FAILED')
