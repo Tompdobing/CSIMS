@@ -20,8 +20,6 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
         private static readonly Random random = new Random();
-        private bool isFormLocked = false;
-        private bool isMessageBoxShown = false; // Declare the isMessageBoxShown variable here
 #pragma warning restore S1144 // Disables warning 1591
 
         #endregion
