@@ -25,7 +25,7 @@ namespace CSIMS.Maintenance.Manager
         public void PopulateMaintenanceData(KryptonLabel mainstartlbl, KryptonLabel mainendlbl, string MessageDesc)
         {
             SqlConnection scon = new SqlConnection(connectionString);
-            string startlbl = mainstartlbl.Text;;
+            var startlblBuilder = new StringBuilder(mainstartlbl.Text);
             try
             {
                 scon.Open();
@@ -39,30 +39,24 @@ namespace CSIMS.Maintenance.Manager
                     MessageDesc = MessageDesc + Environment.NewLine + Environment.NewLine + sqlDataReader[0].ToString();
 
                     DateTime Start = DateTime.Parse(sqlDataReader[1].ToString(), new CultureInfo("en-US"));
-                    startlbl = startlbl + ' ' + Start;
+                    startlblBuilder.Append(' ').Append(Start);
 
                     DateTime End = DateTime.Parse(sqlDataReader[2].ToString(), new CultureInfo("en-US"));
-                    startlbl = startlbl + ' ' + End;
-
-
+                    startlblBuilder.Append(' ').Append(End);
                 }
             }
-
             catch (SqlException SQLException)
             {
                 KryptonMessageBox.Show(MaintenanceMessageTitle + SQLException.Message, MaintenanceMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
             }
             catch (Exception ex)
             {
                 KryptonMessageBox.Show(MaintenanceMessageTitle + ex.Message, MaintenanceMessage, KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button3);
-                
             }
             finally
             {
                 scon.Close();
             }
-
         }
 
         public bool CheckIfInMaintenance()
