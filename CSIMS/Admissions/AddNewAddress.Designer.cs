@@ -79,7 +79,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1071, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1075, 31);
             this.kryptonToolStrip1.TabIndex = 75;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -492,7 +492,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1071, 430);
+            this.ClientSize = new System.Drawing.Size(1075, 433);
             this.Controls.Add(this.adm_stu_addrAdd_validate_btn);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.kryptonToolStrip1);
