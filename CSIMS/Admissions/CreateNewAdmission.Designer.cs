@@ -81,7 +81,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1309, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1317, 31);
             this.kryptonToolStrip1.TabIndex = 94;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -172,9 +172,9 @@
             this.adm_stu_details_grp.Controls.Add(this.kryptonLabel45);
             this.adm_stu_details_grp.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.adm_stu_details_grp.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 481);
+            this.adm_stu_details_grp.Location = new System.Drawing.Point(0, 508);
             this.adm_stu_details_grp.Name = "adm_stu_details_grp";
-            this.adm_stu_details_grp.Size = new System.Drawing.Size(1309, 188);
+            this.adm_stu_details_grp.Size = new System.Drawing.Size(1317, 188);
             this.adm_stu_details_grp.TabIndex = 114;
             this.adm_stu_details_grp.TabStop = false;
             this.adm_stu_details_grp.Text = "Office Use Only";
@@ -241,7 +241,7 @@
             this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(0, 31);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1309, 172);
+            this.groupBox2.Size = new System.Drawing.Size(1317, 172);
             this.groupBox2.TabIndex = 118;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Basic Details";
@@ -396,7 +396,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1309, 669);
+            this.ClientSize = new System.Drawing.Size(1317, 696);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.adm_stu_details_grp);
             this.Controls.Add(this.adm_stu_details_tbc);
