@@ -93,11 +93,11 @@ namespace CSIMS.CSIMSHQ
             string selectedValue = SecLoginConnectionStringCmb.SelectedItem.ToString();
             if (selectedValue == "CSIMS : Development")
             {
-                currentConnectionString = ConfigurationManager.ConnectionStrings["Development"].ConnectionString;
+                currentConnectionString = ConfigurationManager.ConnectionStrings["SQLCon"].ConnectionString;
             }
             else
             {
-                currentConnectionString = ConfigurationManager.ConnectionStrings["Production"].ConnectionString;
+                currentConnectionString = ConfigurationManager.ConnectionStrings["Development"].ConnectionString;
             }
 
             // Set the connection string globally for the project
