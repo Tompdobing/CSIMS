@@ -243,7 +243,7 @@ namespace CSIMS.Admissions
 
         /// <summary>
         /// Handles the Paint event for the Krypton panel.
-        /// Currently not implemented.
+        /// Currently not implemented. 
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The paint event data.</param>
