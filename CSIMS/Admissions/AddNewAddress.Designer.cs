@@ -28,10 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddNewAddress));
-            this.kryptonToolStrip1 = new Krypton.Toolkit.KryptonToolStrip();
-            this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            this.toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             this.Adm_stu_addaddrPostCode_txt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel14 = new Krypton.Toolkit.KryptonLabel();
             this.Adm_stu_addaddrcountry_cmb = new Krypton.Toolkit.KryptonComboBox();
@@ -61,45 +57,13 @@
             this.adm_stu_street_txt = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonTextBox1 = new Krypton.Toolkit.KryptonTextBox();
             this.Adm_stu_apprtmnt_txt = new Krypton.Toolkit.KryptonTextBox();
-            this.adm_stu_addrAdd_validate_btn = new Krypton.Toolkit.KryptonButton();
-            this.kryptonToolStrip1.SuspendLayout();
+            this.adm_stu_addrAdd_submit_btn = new Krypton.Toolkit.KryptonButton();
+            this.Adm_stu_addrAdd_clear_btn = new Krypton.Toolkit.KryptonButton();
             ((System.ComponentModel.ISupportInitialize)(this.Adm_stu_addaddrcountry_cmb)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adm_stu_addaddrcountr_cmb)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.adm_stud_new_AddrType_cmd)).BeginInit();
             this.SuspendLayout();
-            // 
-            // kryptonToolStrip1
-            // 
-            this.kryptonToolStrip1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.kryptonToolStrip1.ImageScalingSize = new System.Drawing.Size(24, 24);
-            this.kryptonToolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButton1,
-            this.toolStripButton2});
-            this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
-            this.kryptonToolStrip1.Name = "kryptonToolStrip1";
-            this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1075, 31);
-            this.kryptonToolStrip1.TabIndex = 75;
-            this.kryptonToolStrip1.Text = "kryptonToolStrip1";
-            // 
-            // toolStripButton1
-            // 
-            this.toolStripButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton1.Image")));
-            this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton1.Name = "toolStripButton1";
-            this.toolStripButton1.Size = new System.Drawing.Size(73, 28);
-            this.toolStripButton1.Text = "Submit";
-            this.toolStripButton1.Click += new System.EventHandler(this.toolStripButton1_Click);
-            // 
-            // toolStripButton2
-            // 
-            this.toolStripButton2.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton2.Image")));
-            this.toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton2.Name = "toolStripButton2";
-            this.toolStripButton2.Size = new System.Drawing.Size(63, 28);
-            this.toolStripButton2.Text = "Reset";
-            this.toolStripButton2.Click += new System.EventHandler(this.toolStripButton2_Click);
             // 
             // Adm_stu_addaddrPostCode_txt
             // 
@@ -338,7 +302,7 @@
             this.groupBox1.Controls.Add(this.Adm_stu_addaddrcountry_cmb);
             this.groupBox1.Controls.Add(this.kryptonLabel14);
             this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            this.groupBox1.Location = new System.Drawing.Point(2, 36);
+            this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(912, 391);
             this.groupBox1.TabIndex = 91;
@@ -468,53 +432,67 @@
             this.Adm_stu_apprtmnt_txt.ToolTipValues.EnableToolTips = true;
             this.Adm_stu_apprtmnt_txt.ToolTipValues.Heading = "Mandatory Field";
             // 
-            // adm_stu_addrAdd_validate_btn
+            // adm_stu_addrAdd_submit_btn
             // 
-            this.adm_stu_addrAdd_validate_btn.Location = new System.Drawing.Point(920, 88);
-            this.adm_stu_addrAdd_validate_btn.Name = "adm_stu_addrAdd_validate_btn";
-            this.adm_stu_addrAdd_validate_btn.Size = new System.Drawing.Size(141, 41);
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Back.Color2 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Back.Image = global::CSIMS.Properties.Resources.icons8_workspace_48;
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Back.ImageStyle = Krypton.Toolkit.PaletteImageStyle.CenterLeft;
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Border.Color1 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StateCommon.Border.Color2 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StateNormal.Border.Color1 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StateNormal.Border.Color2 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StatePressed.Border.Color1 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.StatePressed.Border.Color2 = System.Drawing.Color.Transparent;
-            this.adm_stu_addrAdd_validate_btn.TabIndex = 92;
-            this.adm_stu_addrAdd_validate_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
-            this.adm_stu_addrAdd_validate_btn.Values.Text = "Validate";
-            this.adm_stu_addrAdd_validate_btn.Click += new System.EventHandler(this.adm_stu_addrAdd_validate_btn_Click);
+            this.adm_stu_addrAdd_submit_btn.Location = new System.Drawing.Point(930, 91);
+            this.adm_stu_addrAdd_submit_btn.Name = "adm_stu_addrAdd_submit_btn";
+            this.adm_stu_addrAdd_submit_btn.Size = new System.Drawing.Size(141, 41);
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Back.Color2 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Back.Image = global::CSIMS.Properties.Resources.icons8_workspace_48;
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Back.ImageStyle = Krypton.Toolkit.PaletteImageStyle.CenterLeft;
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Border.Color1 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StateCommon.Border.Color2 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StateNormal.Border.Color1 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StateNormal.Border.Color2 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StatePressed.Border.Color1 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.StatePressed.Border.Color2 = System.Drawing.Color.Transparent;
+            this.adm_stu_addrAdd_submit_btn.TabIndex = 92;
+            this.adm_stu_addrAdd_submit_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.adm_stu_addrAdd_submit_btn.Values.Text = "Submit";
+            this.adm_stu_addrAdd_submit_btn.Click += new System.EventHandler(this.adm_stu_addrAdd_validate_btn_Click);
+            // 
+            // Adm_stu_addrAdd_clear_btn
+            // 
+            this.Adm_stu_addrAdd_clear_btn.Location = new System.Drawing.Point(934, 138);
+            this.Adm_stu_addrAdd_clear_btn.Name = "Adm_stu_addrAdd_clear_btn";
+            this.Adm_stu_addrAdd_clear_btn.Size = new System.Drawing.Size(141, 41);
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Back.Color2 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Back.Image = global::CSIMS.Properties.Resources.ResetIcon1;
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Back.ImageStyle = Krypton.Toolkit.PaletteImageStyle.CenterLeft;
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Border.Color1 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StateCommon.Border.Color2 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StateNormal.Border.Color1 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StateNormal.Border.Color2 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StatePressed.Border.Color1 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.StatePressed.Border.Color2 = System.Drawing.Color.Transparent;
+            this.Adm_stu_addrAdd_clear_btn.TabIndex = 93;
+            this.Adm_stu_addrAdd_clear_btn.Values.DropDownArrowColor = System.Drawing.Color.Empty;
+            this.Adm_stu_addrAdd_clear_btn.Values.Text = "Clear";
+            this.Adm_stu_addrAdd_clear_btn.Click += new System.EventHandler(this.Adm_stu_addrAdd_clear_btn_Click);
             // 
             // AddNewAddress
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1075, 433);
-            this.Controls.Add(this.adm_stu_addrAdd_validate_btn);
+            this.ClientSize = new System.Drawing.Size(1087, 417);
+            this.Controls.Add(this.Adm_stu_addrAdd_clear_btn);
+            this.Controls.Add(this.adm_stu_addrAdd_submit_btn);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.kryptonToolStrip1);
             this.Name = "AddNewAddress";
             this.Text = "AddNewAddress";
             this.Load += new System.EventHandler(this.AddNewAddress_Load);
-            this.kryptonToolStrip1.ResumeLayout(false);
-            this.kryptonToolStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Adm_stu_addaddrcountry_cmb)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Adm_stu_addaddrcountr_cmb)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.adm_stud_new_AddrType_cmd)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
-        private Krypton.Toolkit.KryptonToolStrip kryptonToolStrip1;
-        private System.Windows.Forms.ToolStripButton toolStripButton1;
-        private System.Windows.Forms.ToolStripButton toolStripButton2;
         private Krypton.Toolkit.KryptonTextBox Adm_stu_addaddrPostCode_txt;
         private Krypton.Toolkit.KryptonLabel kryptonLabel14;
         private Krypton.Toolkit.KryptonComboBox Adm_stu_addaddrcountry_cmb;
@@ -544,6 +522,7 @@
         private Krypton.Toolkit.KryptonLabel kryptonLabel9;
         private Krypton.Toolkit.KryptonLabel kryptonLabel8;
         private Krypton.Toolkit.KryptonComboBox adm_stud_new_AddrType_cmd;
-        private Krypton.Toolkit.KryptonButton adm_stu_addrAdd_validate_btn;
+        private Krypton.Toolkit.KryptonButton adm_stu_addrAdd_submit_btn;
+        private Krypton.Toolkit.KryptonButton Adm_stu_addrAdd_clear_btn;
     }
 }

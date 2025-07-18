@@ -4,14 +4,7 @@ using CSIMS.BusinessLogic.Validator;
 using CSIMS.Utilities;
 using Krypton.Toolkit;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
@@ -57,11 +50,7 @@ namespace CSIMS.Admissions
         }
         private void Adm_stud_new_AddrType_cmd_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //if (adm_stud_new_AddrType_cmd.SelectedIndex > 0)
-            //{
-            //    adm_stud_new_AddrType_cmd.StateCommon.ComboBox.Back.Color1 =
-            //        PaletteManager.Instance.GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color1;
-            //}
+           
         }
 
         private void RequiredTextBox_TextChanged(object sender, EventArgs e)
@@ -70,7 +59,7 @@ namespace CSIMS.Admissions
             if (tb != null)
             {
                 tb.StateCommon.Back.Color1 = PaletteManager.Instance.GlobalPalette.InputControlStyles.InputControlCommon.StateCommon.Back.Color1;
-                
+
             }
         }
 
@@ -159,8 +148,8 @@ namespace CSIMS.Admissions
                 AddressType = adm_stud_new_AddrType_cmd.Text
             };
 
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+            DialogResult = DialogResult.OK;
+            Close();
         }
 
         private void ResetControl()
@@ -190,16 +179,21 @@ namespace CSIMS.Admissions
         {
             if (!ValidateRequiredFields())
             {
-                MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                toolStripButton1.Enabled = false;
+                MessageBox.Show("Please fill in all required fields.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning); 
                 return;
             }
             if (!EntryValidator.IsValidUKPostcode(Adm_stu_addaddrPostCode_txt.Text))
             {
                 MessageBox.Show("Invalid UK postcode.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                toolStripButton1.Enabled = false;
                 return;
             }
+
+        }
+
+        private void Adm_stu_addrAdd_clear_btn_Click(object sender, EventArgs e)
+        {
+            ResetControl();
+            //KryptonMessageBox.Show("This feature is currently under development.", "Under Development", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
         }
     }
 }

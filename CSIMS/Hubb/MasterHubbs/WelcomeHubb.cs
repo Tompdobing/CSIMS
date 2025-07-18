@@ -193,6 +193,7 @@ namespace CSIMS
         private void resetAdmissionsStructureToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ApplicationUtilities.UnderConstruction();
+
             // S125: Remove this commented out code.
         }
 
@@ -229,9 +230,10 @@ namespace CSIMS
         private void testFuncoinToolStripMenuItem_Click(object sender, EventArgs e)
         {
             // S1186: Method intentionally left empty.
-            //CustomUnderConstruction("Test Message","under Construction Test", new Font("Arial", 12, FontStyle.Bold));
+               //CustomUnderConstruction("Test Message","under Construction Test", new Font("Arial", 12, FontStyle.Bold));
         }
 
-      
+
+
     }
 }
