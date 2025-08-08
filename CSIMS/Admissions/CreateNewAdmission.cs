@@ -60,6 +60,8 @@ namespace CSIMS.Admissions
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
         {
+
+            ///vslidation to b added to check for existing admission
             var result = KryptonMessageBox.Show(
                 "Please review the details you have entered.\n\nAre you sure all information is correct before continuing?",
                 "Confirm Details",
@@ -96,31 +98,7 @@ namespace CSIMS.Admissions
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
         {
-            if (adm_stu_AddressDet_dgv.Columns.Count == 0)
-            {
-                adm_stu_AddressDet_dgv.Columns.Add("Street", "Street");
-                adm_stu_AddressDet_dgv.Columns.Add("HouseNo", "House No");
-                adm_stu_AddressDet_dgv.Columns.Add("County", "County");
-                adm_stu_AddressDet_dgv.Columns.Add("City", "City");
-                adm_stu_AddressDet_dgv.Columns.Add("PostCode", "Post Code");
-                adm_stu_AddressDet_dgv.Columns.Add("AddressType", "Address Type");
-            }
-
-            using (var addNewAddress = new AddNewAddress())
-            {
-                if (addNewAddress.ShowDialog() == DialogResult.OK && addNewAddress.AddressResult != null)
-                {
-                    var addr = addNewAddress.AddressResult;
-                    adm_stu_AddressDet_dgv.Rows.Add(
-                        addr.Street,
-                        addr.HouseNo,
-                        addr.County,
-                        addr.City,
-                        addr.PostCode,
-                        addr.AddressType
-                    );
-                }
-            }
+           
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
@@ -129,30 +107,7 @@ namespace CSIMS.Admissions
 
         private void kryptonCommand1_Execute(object sender, EventArgs e)
         {
-            if (adm_stu_AddressDet_dgv.Columns.Count == 0)
-            {
-                adm_stu_AddressDet_dgv.Columns.Add("Forename", "Forename");
-                adm_stu_AddressDet_dgv.Columns.Add("Surname", "Surname");
-                adm_stu_AddressDet_dgv.Columns.Add("DateOfBirth", "Date of Birth");
-                adm_stu_AddressDet_dgv.Columns.Add("Gender", "Gender");
-                adm_stu_AddressDet_dgv.Columns.Add("AdmissionId", "Admission ID");
-            }
-            Thread.Sleep(1000); // Simulate a delay for demonstration purposes
 
-            string[] forenames = { "Alice", "Bob", "Charlie", "Diana", "Edward" };
-            string[] surnames = { "Smith", "Johnson", "Williams", "Brown", "Jones" };
-            string[] genders = { "Male", "Female", "Other" };
-
-            for (int i = 0; i < 3; i++)
-            {
-                string forename = forenames[random.Next(forenames.Length)];
-                string surname = surnames[random.Next(surnames.Length)];
-                DateTime dob = DateTime.Now.AddYears(-random.Next(10, 20)).AddDays(random.Next(1, 365));
-                string gender = genders[random.Next(genders.Length)];
-                int admissionId = random.Next(10000, 99999);
-
-                adm_stu_AddressDet_dgv.Rows.Add(forename, surname, dob.ToShortDateString(), gender, admissionId);
-            }
         }
-    }
+    } 
 }
