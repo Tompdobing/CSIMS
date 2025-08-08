@@ -67,7 +67,7 @@ namespace CSIMS.Admissions
                 "Confirm Details",
                 KryptonMessageBoxButtons.YesNo,
                 KryptonMessageBoxIcon.Question
-            );
+            ); 
 
             adm_stu_details_tbc.Enabled = (result == DialogResult.Yes);
         }
