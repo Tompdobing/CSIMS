@@ -24,7 +24,25 @@ namespace CSIMS.Maintenance
         public TestBuildForm()
         {
             InitializeComponent();
-            
+
+            TableLayoutPanel layout = new TableLayoutPanel
+            {
+                ColumnCount = 2,
+                RowCount = 12,
+                Dock = DockStyle.Top,
+                AutoSize = true,
+                Padding = new Padding(10)
+            };
+
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30F));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 70F));
+
+            // Add fields
+            layout.Controls.Add(new Label { Text = "Registration Group:", Anchor = AnchorStyles.Right }, 0, 0);
+            layout.Controls.Add(new TextBox { Width = 200 }, 1, 0);
+
+            layout.Show();
+
         }
         /// <summary>
         /// This method is called when the form is loaded.
@@ -41,5 +59,7 @@ namespace CSIMS.Maintenance
         {
 
         }
+
+
     }
 }

@@ -120,9 +120,6 @@
   <metadata name="kryptonToolStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <metadata name="kryptonToolStrip1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="toolStripButton1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -319,30 +316,30 @@
   <data name="toolStripButton2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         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
-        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
+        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
 </value>
   </data>
   <data name="toolStripButton3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -375,169 +372,7 @@
         TgDQASA1MVpwzwAAAABJRU5ErkJggg==
 </value>
   </data>
-  <metadata name="kryptonLabel3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_dob_dtp.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_details_grp.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="AdmiDetProStartxt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel45.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel10.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_surname_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_forname_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="groupBox2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_RO_age_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_continue_btn.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_gender_cmb.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonButton2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonButton3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonButton4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonButton5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="tabPage1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="AdmiEducHistDetTab.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_details_parguadet_tbc.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_details_addr_tbc.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="groupBox1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel9.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrcoresp_chk.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel8.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stud_new_AddrType_cmd.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrNotes_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel7.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrCity_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel6.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrEnd_dtp.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrStart_dtp.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel11.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel12.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stud_new_addrDist_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel13.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_street_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonTextBox1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_apprtmnt_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_housenmb_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel14.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel15.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel16.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrcountr_cmb.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrPostCode_txt.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel17.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddrcountry_cmb.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="kryptonLabel18.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Adm_stu_addaddr_btn.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="adm_stu_details_tbc.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <metadata name="kryptonCommand1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>164, 17</value>
-  </metadata>
-  <metadata name="$this.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
   </metadata>
 </root>
