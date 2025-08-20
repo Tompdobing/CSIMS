@@ -59,7 +59,7 @@ namespace CSIMS.Admissions
         }
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
-        {
+        { 
             // This method is intentionally left empty.
             // Implementation will be added when the continue button functionality is defined.
         }
