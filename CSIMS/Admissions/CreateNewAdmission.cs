@@ -41,14 +41,14 @@ namespace CSIMS.Admissions
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
+            controlSetup.PopulateAdmissionsComboboxes(adm_stu_gender_cmb);
             SetControlFormat();
-            //PaletteManager.Instance.ApplyPaletteToControls(this);
-            adm_stu_details_tbc.Enabled = false;
+            PaletteManager.Instance.ApplyPaletteToControls(this);
             adm_stu_dob_dtp.CalendarTodayDate = DateTime.Now;
             adm_stu_RO_age_txt.ReadOnly = true;
-            adm_stu_continue_btn.Enabled = false;
+            //adm_stu_continue_btn.Enabled = false;
             WireValidationEvents();
-            controlSetup.PopulateAdmissionsComboboxes(adm_stu_gender_cmb);
+            
         }
 
         private void SetControlFormat()
@@ -60,16 +60,8 @@ namespace CSIMS.Admissions
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
         {
-
-            ///vslidation to b added to check for existing admission
-            var result = KryptonMessageBox.Show(
-                "Please review the details you have entered.\n\nAre you sure all information is correct before continuing?",
-                "Confirm Details",
-                KryptonMessageBoxButtons.YesNo,
-                KryptonMessageBoxIcon.Question
-            ); 
-
-            adm_stu_details_tbc.Enabled = (result == DialogResult.Yes);
+            // This method is intentionally left empty.
+            // Implementation will be added when the continue button functionality is defined.
         }
 
         private void adm_stu_dob_dtp_Leave(object sender, EventArgs e)
@@ -93,7 +85,7 @@ namespace CSIMS.Admissions
                                   (!string.IsNullOrWhiteSpace(adm_stu_gender_cmb.Text) && adm_stu_gender_cmb.SelectedIndex >= 0);
             bool dobSelected = adm_stu_dob_dtp.Value.Date != DateTime.MinValue.Date;
 
-            adm_stu_continue_btn.Enabled = forenameFilled && surnameFilled && genderSelected && dobSelected;
+            //adm_stu_continue_btn.Enabled = forenameFilled && surnameFilled && genderSelected && dobSelected;
         }
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
@@ -106,6 +98,21 @@ namespace CSIMS.Admissions
         }
 
         private void kryptonCommand1_Execute(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            bool postcodereg  = EntryValidator.IsValidUKPostcode(Adm_stu_addaddrPostCode_txt.Text);
+            if (!postcodereg)
+            {
+                KryptonMessageBox.Show("The postcode you have entered is not valid. Please check and try again.", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
+                return;
+            }
+        }
+
+        private void Adm_stu_addaddrPostCode_txt_TextChanged(object sender, EventArgs e)
         {
 
         }

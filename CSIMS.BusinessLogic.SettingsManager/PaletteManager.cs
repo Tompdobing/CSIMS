@@ -207,6 +207,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             comboCommon.StateCommon.Border.Color1 = Color.Black;
             comboCommon.StateCommon.Border.Color2 = Color.Black;
             comboCommon.StateCommon.Border.Rounding = 3;
+            comboCommon.StateCommon.Content.Padding = new Padding(3);
             comboCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
             comboCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
@@ -313,7 +314,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
                 cmb.StateCommon.DropBack.Color2 = Color.LightSteelBlue;
                 cmb.StateCommon.ComboBox.Border.DrawBorders = PaletteDrawBorders.All;
-                cmb.AlwaysActive = true;
+                //cmb.AlwaysActive = true;
             }
         }
 
