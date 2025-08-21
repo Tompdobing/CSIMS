@@ -20,8 +20,7 @@ namespace CSIMS.Admissions
         private static readonly AdmissionsValidations admissionValidations = new AdmissionsValidations();
         private static readonly EntryValidator entryValidator = new EntryValidator();
         private static readonly Random random = new Random();
-        private bool isFormLocked = false;
-        private bool isMessageBoxShown = false;
+
 #pragma warning restore S1144 // Disables warning 1591
         #endregion
 
@@ -46,7 +45,6 @@ namespace CSIMS.Admissions
             PaletteManager.Instance.ApplyPaletteToControls(this);
             adm_stu_dob_dtp.CalendarTodayDate = DateTime.Now;
             adm_stu_RO_age_txt.ReadOnly = true;
-            //adm_stu_continue_btn.Enabled = false;
             WireValidationEvents();
             
         }
@@ -85,7 +83,7 @@ namespace CSIMS.Admissions
                                   (!string.IsNullOrWhiteSpace(adm_stu_gender_cmb.Text) && adm_stu_gender_cmb.SelectedIndex >= 0);
             bool dobSelected = adm_stu_dob_dtp.Value.Date != DateTime.MinValue.Date;
 
-            //adm_stu_continue_btn.Enabled = forenameFilled && surnameFilled && genderSelected && dobSelected;
+            
         }
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
@@ -116,5 +114,10 @@ namespace CSIMS.Admissions
         {
 
         }
-    } 
+
+        private void kryptonLabel23_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
 }

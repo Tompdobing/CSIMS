@@ -24,9 +24,12 @@ namespace CSIMS.BusinessLogic.SettingsManager
         private static readonly Color ButtonDefaultColor = Color.SteelBlue;
         private static readonly Color ButtonDefaultColor2 = Color.LightSteelBlue;
         private static readonly Color PrimaryFormBorderColor = Color.AliceBlue;
-        private static readonly Color TextBoxBorderColor = Color.LightGray;
+
+        // Make textbox borders black
+        private static readonly Color TextBoxBorderColor = Color.Black;
         private static readonly Color TextBoxBackColor = Color.White;
         private static readonly Color TextBoxDisabledBackColor = Color.LightGray;
+
         private static readonly Color LabelTextColor = Color.Green;
         private static readonly Color HeaderBackColor = Color.SteelBlue;
         private static readonly Color HeaderBackColor2 = Color.LightSteelBlue;
@@ -118,22 +121,25 @@ namespace CSIMS.BusinessLogic.SettingsManager
             inputCommon.StateCommon.Border.Color2 = TextBoxBorderColor;
             inputCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             inputCommon.StateCommon.Content.Padding = new Padding(3);
-            inputCommon.StateCommon.Border.Rounding = 3;
+            inputCommon.StateCommon.Border.Rounding = 0;
             inputCommon.StateCommon.Content.ShortText.Font = TextBoxFont;
             inputCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
             inputCommon.StateCommon.Border.Width = 1;
+
             // Normal State
             inputCommon.StateNormal.Back.Color1 = TextBoxBackColor;
             inputCommon.StateNormal.Back.Color2 = TextBoxBackColor;
             inputCommon.StateNormal.Border.Color1 = TextBoxBorderColor;
             inputCommon.StateNormal.Border.Color2 = TextBoxBorderColor;
             inputCommon.StateNormal.Content.ShortText.Color1 = Color.Black;
-            // Active State
+
+            // Active State (set to black instead of ButtonBorderColor to avoid purple/blue highlight)
             inputCommon.StateActive.Back.Color1 = TextBoxBackColor;
             inputCommon.StateActive.Back.Color2 = TextBoxBackColor;
-            inputCommon.StateActive.Border.Color1 = ButtonBorderColor;
-            inputCommon.StateActive.Border.Color2 = ButtonBorderColor;
+            inputCommon.StateActive.Border.Color1 = TextBoxBorderColor;
+            inputCommon.StateActive.Border.Color2 = TextBoxBorderColor;
             inputCommon.StateActive.Content.ShortText.Color1 = Color.Black;
+
             // Disabled State
             inputCommon.StateDisabled.Back.Color1 = TextBoxDisabledBackColor;
             inputCommon.StateDisabled.Border.Color1 = Color.Gray;
@@ -172,7 +178,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
             dtpCommon.StateCommon.Back.Color2 = TextBoxBackColor;
             dtpCommon.StateCommon.Border.Color1 = TextBoxBorderColor;
             dtpCommon.StateCommon.Border.Color2 = TextBoxBorderColor;
-            dtpCommon.StateCommon.Border.Rounding = 3;
+            dtpCommon.StateCommon.Border.Rounding = 0;
             dtpCommon.StateCommon.Border.DrawBorders = PaletteDrawBorders.All;
             dtpCommon.StateCommon.Border.Width = 1;
             dtpCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
@@ -206,7 +212,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
             comboCommon.StateCommon.Border.Color1 = Color.Black;
             comboCommon.StateCommon.Border.Color2 = Color.Black;
-            comboCommon.StateCommon.Border.Rounding = 3;
+            comboCommon.StateCommon.Border.Rounding = 0;
             comboCommon.StateCommon.Content.Padding = new Padding(3);
             comboCommon.StateCommon.Content.ShortText.Color1 = Color.Black;
             comboCommon.StateCommon.Content.ShortText.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
@@ -261,7 +267,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
         /// </summary>
         private void InitializeGeneralStyles()
         {
-            GlobalPalette.Common.StateCommon.Border.Rounding = 10;
+            GlobalPalette.Common.StateCommon.Border.Rounding = 0;
         }
 
         /// <summary>
@@ -285,6 +291,7 @@ namespace CSIMS.BusinessLogic.SettingsManager
 
                 ApplyPaletteToTextBox(control as KryptonTextBox);
                 ApplyPaletteToComboBox(control as KryptonComboBox);
+
                 ApplyPaletteToTableLayoutPanel(control as KryptonTableLayoutPanel);
 
                 // Add child controls to the stack
@@ -314,9 +321,11 @@ namespace CSIMS.BusinessLogic.SettingsManager
                 cmb.StateCommon.DropBack.Color1 = Color.SteelBlue;
                 cmb.StateCommon.DropBack.Color2 = Color.LightSteelBlue;
                 cmb.StateCommon.ComboBox.Border.DrawBorders = PaletteDrawBorders.All;
-                //cmb.AlwaysActive = true;
+
             }
         }
+
+       
 
         private void ApplyPaletteToTableLayoutPanel(KryptonTableLayoutPanel ktlp)
         {

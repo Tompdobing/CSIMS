@@ -283,7 +283,7 @@ namespace CSIMS.Admissions
         private void Adm_stu_addrAdd_clear_btn_Click(object sender, EventArgs e)
         {
             ResetControl();
-            //KryptonMessageBox.Show("This feature is currently under development.", "Under Development", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Information);
+            
         }
     }
 }

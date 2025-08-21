@@ -1,6 +1,8 @@
 using CSIMS.BusinessLogic.SettingsManager;
 using Krypton.Toolkit;
 using System;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -9,20 +11,35 @@ namespace CSIMS.Utilities
 {
     public class BaseForm : KryptonForm
     {
+        private static bool IsDesignModeStatic =>
+            LicenseManager.UsageMode == LicenseUsageMode.Designtime ||
+            (Process.GetCurrentProcess()?.ProcessName?.Equals("devenv", StringComparison.OrdinalIgnoreCase) ?? false);
+
+        protected bool IsDesignMode =>
+            IsDesignModeStatic || (Site?.DesignMode ?? false) || DesignMode;
+
         public BaseForm()
         {
             // Do not call InitializeComponent here
             this.PaletteMode = PaletteMode.Global;
-            //this.Palette = PaletteManager.Instance.GlobalPalette;
             this.DoubleBuffered = true;
-            this.Paint += BaseForm_Paint; // Subscribe to Paint event
+
+            // Avoid palette/graphics calls in the designer
+            if (!IsDesignModeStatic)
+            {
+                this.Paint += BaseForm_Paint; // Subscribe to Paint event at runtime only
+            }
         }
 
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            //InitializeComponent();
-            PaletteManager.Instance.ApplyPaletteToControls(this);
+
+            // Skip palette application in the designer to avoid service initialization issues
+            if (!IsDesignMode)
+            {
+                PaletteManager.Instance.ApplyPaletteToControls(this);
+            }
         }
 
         private void InitializeComponent()
@@ -42,7 +59,6 @@ namespace CSIMS.Utilities
         {
             if (ageTextBox == null)
             {
-                // Handle the case where the TextBox is not provided (optional but good practice)
                 return;
             }
 
@@ -51,16 +67,14 @@ namespace CSIMS.Utilities
             int years = now.Year - dateOfBirth.Year;
             int months = now.Month - dateOfBirth.Month;
 
-            // Adjust years and months if the current month is before the birth month
             if (months < 0)
             {
                 years--;
                 months += 12;
             }
 
-            // Ensure years and months are not negative (can happen with future dates)
             if (years < 0) years = 0;
-            if (months < 0) months = 0; // Should not happen after the above adjustment, but for safety
+            if (months < 0) months = 0;
 
             ageTextBox.Text = $"{years} Years {months} Months";
         }
@@ -76,7 +90,12 @@ namespace CSIMS.Utilities
         /// </summary>
         protected virtual void BaseForm_Paint(object sender, PaintEventArgs e)
         {
-           PaletteManager.Instance.DrawFormBackground(e.Graphics, this.ClientRectangle);
+            if (IsDesignMode || e?.Graphics == null || this.ClientRectangle.Width <= 0 || this.ClientRectangle.Height <= 0)
+            {
+                return;
+            }
+
+            PaletteManager.Instance.DrawFormBackground(e.Graphics, this.ClientRectangle);
         }
     }
 }
