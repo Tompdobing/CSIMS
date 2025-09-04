@@ -50,13 +50,19 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IntegrationTests\AdmissionsValidationsTests.cs" />
+    <Compile Include="IntegrationTests\EntryValidatorTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UnitTestAdmissions.cs" />
+    <Compile Include="IntegrationTests\UnitTestAdmissions.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CSIMS.BusinessLogic.DataLayer\CSIMS.BusinessLogic.DataLayer.csproj">
       <Project>{01388414-2d2c-4e46-b439-fb90c903dd8f}</Project>
       <Name>CSIMS.BusinessLogic.DataLayer</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CSIMS.BusinessLogic.Validator\CSIMS.BusinessLogic.Validator.csproj">
+      <Project>{5268f920-d91e-49e7-86e1-5e12c50a8b26}</Project>
+      <Name>CSIMS.BusinessLogic.Validator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

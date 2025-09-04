@@ -4,7 +4,6 @@ using CSIMS.BusinessLogic.Validator;
 using CSIMS.Utilities;
 using Krypton.Toolkit;
 using System;
-using System.Threading;
 using System.Windows.Forms;
 
 namespace CSIMS.Admissions
@@ -28,7 +27,7 @@ namespace CSIMS.Admissions
         {
             InitializeComponent();
             FormLoad();
-            kryptonCommand1.Execute += kryptonCommand1_Execute;
+          
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
@@ -40,13 +39,14 @@ namespace CSIMS.Admissions
             GlobalFormSetup.StaticFormSettings(this);
             GlobalFormSetup.DynamicFormSettings(this, "Admissions - Submit : Classification: Restricted : Area: Staff/Admin");
             localFormSetup.SetFormIcon(this);
+            //Size = new System.Drawing.Size(1540, 655);
             controlSetup.PopulateAdmissionsComboboxes(adm_stu_gender_cmb);
             SetControlFormat();
             PaletteManager.Instance.ApplyPaletteToControls(this);
             adm_stu_dob_dtp.CalendarTodayDate = DateTime.Now;
             adm_stu_RO_age_txt.ReadOnly = true;
             WireValidationEvents();
-            
+            adm_stu_details_tbc.Anchor = (AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right);
         }
 
         private void SetControlFormat()
@@ -57,10 +57,11 @@ namespace CSIMS.Admissions
         }
 
         private void Adm_stu_continue_btn_Click(object sender, EventArgs e)
-        { 
+        {
             // This method is intentionally left empty.
             // Implementation will be added when the continue button functionality is defined.
         }
+        
 
         private void adm_stu_dob_dtp_Leave(object sender, EventArgs e)
         {
@@ -77,32 +78,29 @@ namespace CSIMS.Admissions
 
         private void ValidateRequiredFields(object sender, EventArgs e)
         {
-            bool forenameFilled = !string.IsNullOrWhiteSpace(adm_stu_forname_txt.Text);
-            bool surnameFilled = !string.IsNullOrWhiteSpace(adm_stu_surname_txt.Text);
-            bool genderSelected = adm_stu_gender_cmb.SelectedIndex > 0 ||
-                                  (!string.IsNullOrWhiteSpace(adm_stu_gender_cmb.Text) && adm_stu_gender_cmb.SelectedIndex >= 0);
-            bool dobSelected = adm_stu_dob_dtp.Value.Date != DateTime.MinValue.Date;
+            //bool forenameFilled = !string.IsNullOrWhiteSpace(adm_stu_forname_txt.Text);
+            //bool surnameFilled = !string.IsNullOrWhiteSpace(adm_stu_surname_txt.Text);
+            //bool genderSelected = adm_stu_gender_cmb.SelectedIndex > 0 ||
+            //                      (!string.IsNullOrWhiteSpace(adm_stu_gender_cmb.Text) && adm_stu_gender_cmb.SelectedIndex >= 0);
+            //bool dobSelected = adm_stu_dob_dtp.Value.Date != DateTime.MinValue.Date;
 
-            
+
         }
 
         private void Adm_stu_addaddr_btn_Click(object sender, EventArgs e)
         {
-           
+
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
         }
 
-        private void kryptonCommand1_Execute(object sender, EventArgs e)
-        {
 
-        }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            bool postcodereg  = EntryValidator.IsValidUKPostcode(Adm_stu_addaddrPostCode_txt.Text);
+            bool postcodereg = EntryValidator.IsValidUKPostcode(Adm_stu_addaddrPostCode_txt.Text);
             if (!postcodereg)
             {
                 KryptonMessageBox.Show("The postcode you have entered is not valid. Please check and try again.", "CSIMSHQ - Error", KryptonMessageBoxButtons.OK, KryptonMessageBoxIcon.Error, KryptonMessageBoxDefaultButton.Button1);
@@ -116,6 +114,19 @@ namespace CSIMS.Admissions
         }
 
         private void kryptonLabel23_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+
+        private void adm_stu_details_tbc_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
         {
 
         }

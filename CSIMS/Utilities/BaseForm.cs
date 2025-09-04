@@ -40,6 +40,7 @@ namespace CSIMS.Utilities
             {
                 PaletteManager.Instance.ApplyPaletteToControls(this);
             }
+            AutoScaleMode = AutoScaleMode.None;
         }
 
         private void InitializeComponent()
