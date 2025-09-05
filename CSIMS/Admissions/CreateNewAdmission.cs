@@ -27,7 +27,7 @@ namespace CSIMS.Admissions
         {
             InitializeComponent();
             FormLoad();
-          
+
         }
 
         private void CreateNewAdmission_Load(object sender, EventArgs e)
@@ -61,7 +61,7 @@ namespace CSIMS.Admissions
             // This method is intentionally left empty.
             // Implementation will be added when the continue button functionality is defined.
         }
-        
+
 
         private void adm_stu_dob_dtp_Leave(object sender, EventArgs e)
         {
