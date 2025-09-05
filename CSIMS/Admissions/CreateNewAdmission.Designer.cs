@@ -104,6 +104,14 @@
             this.kryptonTextBox2 = new Krypton.Toolkit.KryptonTextBox();
             this.kryptonLabel12 = new Krypton.Toolkit.KryptonLabel();
             this.adm_stu_details_addm_tbc = new System.Windows.Forms.TabPage();
+            this.stu_per_ChildProtectionPlan_chk = new Krypton.Toolkit.KryptonCheckBox();
+            this.kryptonLabel41 = new Krypton.Toolkit.KryptonLabel();
+            this.stu_per_BehaviourConcerns_chk = new Krypton.Toolkit.KryptonCheckBox();
+            this.kryptonLabel40 = new Krypton.Toolkit.KryptonLabel();
+            this.kryptonLabel36 = new Krypton.Toolkit.KryptonLabel();
+            this.stu_per_CriminalRecord_chk = new Krypton.Toolkit.KryptonCheckBox();
+            this.kryptonLabel39 = new Krypton.Toolkit.KryptonLabel();
+            this.stu_per_Referral_chk = new Krypton.Toolkit.KryptonCheckBox();
             this.kryptonLabel38 = new Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel37 = new Krypton.Toolkit.KryptonLabel();
             this.stu_per_Nationality_cmb = new Krypton.Toolkit.KryptonComboBox();
@@ -120,14 +128,6 @@
             this.kryptonLabel35 = new Krypton.Toolkit.KryptonLabel();
             this.adm_stu_details_tbc = new System.Windows.Forms.TabControl();
             this.kryptonCommand1 = new Krypton.Toolkit.KryptonCommand();
-            this.kryptonLabel39 = new Krypton.Toolkit.KryptonLabel();
-            this.stu_per_Referral_chk = new Krypton.Toolkit.KryptonCheckBox();
-            this.kryptonLabel36 = new Krypton.Toolkit.KryptonLabel();
-            this.stu_per_CriminalRecord_chk = new Krypton.Toolkit.KryptonCheckBox();
-            this.kryptonLabel40 = new Krypton.Toolkit.KryptonLabel();
-            this.stu_per_BehaviourConcerns_chk = new Krypton.Toolkit.KryptonCheckBox();
-            this.kryptonLabel41 = new Krypton.Toolkit.KryptonLabel();
-            this.stu_per_ChildProtectionPlan_chk = new Krypton.Toolkit.KryptonCheckBox();
             this.kryptonToolStrip1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.adm_stu_gender_cmb)).BeginInit();
@@ -156,7 +156,7 @@
             this.kryptonToolStrip1.Location = new System.Drawing.Point(0, 0);
             this.kryptonToolStrip1.Name = "kryptonToolStrip1";
             this.kryptonToolStrip1.Padding = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.kryptonToolStrip1.Size = new System.Drawing.Size(1347, 31);
+            this.kryptonToolStrip1.Size = new System.Drawing.Size(1349, 31);
             this.kryptonToolStrip1.TabIndex = 94;
             this.kryptonToolStrip1.Text = "kryptonToolStrip1";
             // 
@@ -293,7 +293,7 @@
             this.groupBox2.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox2.Size = new System.Drawing.Size(1347, 153);
+            this.groupBox2.Size = new System.Drawing.Size(1349, 153);
             this.groupBox2.TabIndex = 118;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Basic Details";
@@ -381,7 +381,7 @@
             this.adm_stu_details_general.Margin = new System.Windows.Forms.Padding(4);
             this.adm_stu_details_general.Name = "adm_stu_details_general";
             this.adm_stu_details_general.Padding = new System.Windows.Forms.Padding(4);
-            this.adm_stu_details_general.Size = new System.Drawing.Size(1335, 345);
+            this.adm_stu_details_general.Size = new System.Drawing.Size(1339, 345);
             this.adm_stu_details_general.TabIndex = 6;
             this.adm_stu_details_general.Text = "Admission Details";
             this.adm_stu_details_general.UseVisualStyleBackColor = true;
@@ -411,7 +411,7 @@
             this.AdmiEducHistDetTab.Location = new System.Drawing.Point(4, 28);
             this.AdmiEducHistDetTab.Margin = new System.Windows.Forms.Padding(4);
             this.AdmiEducHistDetTab.Name = "AdmiEducHistDetTab";
-            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1335, 345);
+            this.AdmiEducHistDetTab.Size = new System.Drawing.Size(1339, 345);
             this.AdmiEducHistDetTab.TabIndex = 5;
             this.AdmiEducHistDetTab.Text = "Educational History";
             this.AdmiEducHistDetTab.UseVisualStyleBackColor = true;
@@ -1119,9 +1119,105 @@
             this.adm_stu_details_addm_tbc.Margin = new System.Windows.Forms.Padding(4);
             this.adm_stu_details_addm_tbc.Name = "adm_stu_details_addm_tbc";
             this.adm_stu_details_addm_tbc.Padding = new System.Windows.Forms.Padding(4);
-            this.adm_stu_details_addm_tbc.Size = new System.Drawing.Size(1339, 345);
+            this.adm_stu_details_addm_tbc.Size = new System.Drawing.Size(1341, 345);
             this.adm_stu_details_addm_tbc.TabIndex = 1;
             this.adm_stu_details_addm_tbc.Text = "Student Details";
+            // 
+            // stu_per_ChildProtectionPlan_chk
+            // 
+            this.stu_per_ChildProtectionPlan_chk.Location = new System.Drawing.Point(848, 112);
+            this.stu_per_ChildProtectionPlan_chk.Name = "stu_per_ChildProtectionPlan_chk";
+            this.stu_per_ChildProtectionPlan_chk.Size = new System.Drawing.Size(22, 16);
+            this.stu_per_ChildProtectionPlan_chk.TabIndex = 167;
+            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.CloseIntervalDelay = 10000;
+            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.Description = resources.GetString("resource.Description4");
+            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.EnableToolTips = true;
+            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.Heading = "Parental Responsibility";
+            this.stu_per_ChildProtectionPlan_chk.Values.Text = "";
+            // 
+            // kryptonLabel41
+            // 
+            this.kryptonLabel41.Location = new System.Drawing.Point(624, 104);
+            this.kryptonLabel41.Margin = new System.Windows.Forms.Padding(4);
+            this.kryptonLabel41.Name = "kryptonLabel41";
+            this.kryptonLabel41.Size = new System.Drawing.Size(209, 28);
+            this.kryptonLabel41.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel41.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel41.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel41.TabIndex = 166;
+            this.kryptonLabel41.Values.Text = "Child Protection Plan";
+            // 
+            // stu_per_BehaviourConcerns_chk
+            // 
+            this.stu_per_BehaviourConcerns_chk.Location = new System.Drawing.Point(846, 88);
+            this.stu_per_BehaviourConcerns_chk.Name = "stu_per_BehaviourConcerns_chk";
+            this.stu_per_BehaviourConcerns_chk.Size = new System.Drawing.Size(22, 16);
+            this.stu_per_BehaviourConcerns_chk.TabIndex = 165;
+            this.stu_per_BehaviourConcerns_chk.ToolTipValues.CloseIntervalDelay = 10000;
+            this.stu_per_BehaviourConcerns_chk.ToolTipValues.Description = resources.GetString("resource.Description5");
+            this.stu_per_BehaviourConcerns_chk.ToolTipValues.EnableToolTips = true;
+            this.stu_per_BehaviourConcerns_chk.ToolTipValues.Heading = "Parental Responsibility";
+            this.stu_per_BehaviourConcerns_chk.Values.Text = "";
+            // 
+            // kryptonLabel40
+            // 
+            this.kryptonLabel40.Location = new System.Drawing.Point(624, 80);
+            this.kryptonLabel40.Margin = new System.Windows.Forms.Padding(4);
+            this.kryptonLabel40.Name = "kryptonLabel40";
+            this.kryptonLabel40.Size = new System.Drawing.Size(194, 28);
+            this.kryptonLabel40.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel40.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel40.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel40.TabIndex = 164;
+            this.kryptonLabel40.Values.Text = "Behaviour Concerns";
+            // 
+            // kryptonLabel36
+            // 
+            this.kryptonLabel36.Location = new System.Drawing.Point(624, 53);
+            this.kryptonLabel36.Margin = new System.Windows.Forms.Padding(4);
+            this.kryptonLabel36.Name = "kryptonLabel36";
+            this.kryptonLabel36.Size = new System.Drawing.Size(161, 28);
+            this.kryptonLabel36.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel36.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel36.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel36.TabIndex = 163;
+            this.kryptonLabel36.Values.Text = "Criminal Record";
+            // 
+            // stu_per_CriminalRecord_chk
+            // 
+            this.stu_per_CriminalRecord_chk.Location = new System.Drawing.Point(846, 60);
+            this.stu_per_CriminalRecord_chk.Name = "stu_per_CriminalRecord_chk";
+            this.stu_per_CriminalRecord_chk.Size = new System.Drawing.Size(22, 16);
+            this.stu_per_CriminalRecord_chk.TabIndex = 162;
+            this.stu_per_CriminalRecord_chk.ToolTipValues.CloseIntervalDelay = 10000;
+            this.stu_per_CriminalRecord_chk.ToolTipValues.Description = resources.GetString("resource.Description6");
+            this.stu_per_CriminalRecord_chk.ToolTipValues.EnableToolTips = true;
+            this.stu_per_CriminalRecord_chk.ToolTipValues.Heading = "Parental Responsibility";
+            this.stu_per_CriminalRecord_chk.Values.Text = "";
+            // 
+            // kryptonLabel39
+            // 
+            this.kryptonLabel39.Location = new System.Drawing.Point(624, 26);
+            this.kryptonLabel39.Margin = new System.Windows.Forms.Padding(4);
+            this.kryptonLabel39.Name = "kryptonLabel39";
+            this.kryptonLabel39.Size = new System.Drawing.Size(88, 28);
+            this.kryptonLabel39.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel39.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
+            this.kryptonLabel39.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.kryptonLabel39.TabIndex = 161;
+            this.kryptonLabel39.Values.Text = "Referral";
+            // 
+            // stu_per_Referral_chk
+            // 
+            this.stu_per_Referral_chk.Location = new System.Drawing.Point(846, 32);
+            this.stu_per_Referral_chk.Name = "stu_per_Referral_chk";
+            this.stu_per_Referral_chk.Size = new System.Drawing.Size(22, 16);
+            this.stu_per_Referral_chk.TabIndex = 160;
+            this.stu_per_Referral_chk.ToolTipValues.CloseIntervalDelay = 10000;
+            this.stu_per_Referral_chk.ToolTipValues.Description = resources.GetString("resource.Description7");
+            this.stu_per_Referral_chk.ToolTipValues.EnableToolTips = true;
+            this.stu_per_Referral_chk.ToolTipValues.Heading = "Parental Responsibility";
+            this.stu_per_Referral_chk.Values.Text = "";
             // 
             // kryptonLabel38
             // 
@@ -1308,116 +1404,20 @@
             this.adm_stu_details_tbc.Controls.Add(this.AdmiEducHistDetTab);
             this.adm_stu_details_tbc.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.adm_stu_details_tbc.HotTrack = true;
-            this.adm_stu_details_tbc.Location = new System.Drawing.Point(0, 193);
+            this.adm_stu_details_tbc.Location = new System.Drawing.Point(0, 186);
             this.adm_stu_details_tbc.Margin = new System.Windows.Forms.Padding(4);
             this.adm_stu_details_tbc.Name = "adm_stu_details_tbc";
             this.adm_stu_details_tbc.SelectedIndex = 0;
-            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1347, 377);
+            this.adm_stu_details_tbc.Size = new System.Drawing.Size(1349, 377);
             this.adm_stu_details_tbc.SizeMode = System.Windows.Forms.TabSizeMode.FillToRight;
             this.adm_stu_details_tbc.TabIndex = 113;
             this.adm_stu_details_tbc.Click += new System.EventHandler(this.adm_stu_details_tbc_Click);
-            // 
-            // kryptonLabel39
-            // 
-            this.kryptonLabel39.Location = new System.Drawing.Point(624, 26);
-            this.kryptonLabel39.Margin = new System.Windows.Forms.Padding(4);
-            this.kryptonLabel39.Name = "kryptonLabel39";
-            this.kryptonLabel39.Size = new System.Drawing.Size(88, 28);
-            this.kryptonLabel39.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel39.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel39.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel39.TabIndex = 161;
-            this.kryptonLabel39.Values.Text = "Referral";
-            // 
-            // stu_per_Referral_chk
-            // 
-            this.stu_per_Referral_chk.Location = new System.Drawing.Point(846, 32);
-            this.stu_per_Referral_chk.Name = "stu_per_Referral_chk";
-            this.stu_per_Referral_chk.Size = new System.Drawing.Size(22, 16);
-            this.stu_per_Referral_chk.TabIndex = 160;
-            this.stu_per_Referral_chk.ToolTipValues.CloseIntervalDelay = 10000;
-            this.stu_per_Referral_chk.ToolTipValues.Description = resources.GetString("resource.Description7");
-            this.stu_per_Referral_chk.ToolTipValues.EnableToolTips = true;
-            this.stu_per_Referral_chk.ToolTipValues.Heading = "Parental Responsibility";
-            this.stu_per_Referral_chk.Values.Text = "";
-            // 
-            // kryptonLabel36
-            // 
-            this.kryptonLabel36.Location = new System.Drawing.Point(624, 53);
-            this.kryptonLabel36.Margin = new System.Windows.Forms.Padding(4);
-            this.kryptonLabel36.Name = "kryptonLabel36";
-            this.kryptonLabel36.Size = new System.Drawing.Size(161, 28);
-            this.kryptonLabel36.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel36.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel36.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel36.TabIndex = 163;
-            this.kryptonLabel36.Values.Text = "Criminal Record";
-            // 
-            // stu_per_CriminalRecord_chk
-            // 
-            this.stu_per_CriminalRecord_chk.Location = new System.Drawing.Point(846, 60);
-            this.stu_per_CriminalRecord_chk.Name = "stu_per_CriminalRecord_chk";
-            this.stu_per_CriminalRecord_chk.Size = new System.Drawing.Size(22, 16);
-            this.stu_per_CriminalRecord_chk.TabIndex = 162;
-            this.stu_per_CriminalRecord_chk.ToolTipValues.CloseIntervalDelay = 10000;
-            this.stu_per_CriminalRecord_chk.ToolTipValues.Description = resources.GetString("resource.Description6");
-            this.stu_per_CriminalRecord_chk.ToolTipValues.EnableToolTips = true;
-            this.stu_per_CriminalRecord_chk.ToolTipValues.Heading = "Parental Responsibility";
-            this.stu_per_CriminalRecord_chk.Values.Text = "";
-            // 
-            // kryptonLabel40
-            // 
-            this.kryptonLabel40.Location = new System.Drawing.Point(624, 80);
-            this.kryptonLabel40.Margin = new System.Windows.Forms.Padding(4);
-            this.kryptonLabel40.Name = "kryptonLabel40";
-            this.kryptonLabel40.Size = new System.Drawing.Size(194, 28);
-            this.kryptonLabel40.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel40.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel40.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel40.TabIndex = 164;
-            this.kryptonLabel40.Values.Text = "Behaviour Concerns";
-            // 
-            // stu_per_BehaviourConcerns_chk
-            // 
-            this.stu_per_BehaviourConcerns_chk.Location = new System.Drawing.Point(846, 88);
-            this.stu_per_BehaviourConcerns_chk.Name = "stu_per_BehaviourConcerns_chk";
-            this.stu_per_BehaviourConcerns_chk.Size = new System.Drawing.Size(22, 16);
-            this.stu_per_BehaviourConcerns_chk.TabIndex = 165;
-            this.stu_per_BehaviourConcerns_chk.ToolTipValues.CloseIntervalDelay = 10000;
-            this.stu_per_BehaviourConcerns_chk.ToolTipValues.Description = resources.GetString("resource.Description5");
-            this.stu_per_BehaviourConcerns_chk.ToolTipValues.EnableToolTips = true;
-            this.stu_per_BehaviourConcerns_chk.ToolTipValues.Heading = "Parental Responsibility";
-            this.stu_per_BehaviourConcerns_chk.Values.Text = "";
-            // 
-            // kryptonLabel41
-            // 
-            this.kryptonLabel41.Location = new System.Drawing.Point(624, 104);
-            this.kryptonLabel41.Margin = new System.Windows.Forms.Padding(4);
-            this.kryptonLabel41.Name = "kryptonLabel41";
-            this.kryptonLabel41.Size = new System.Drawing.Size(209, 28);
-            this.kryptonLabel41.StateCommon.ShortText.Color1 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel41.StateCommon.ShortText.Color2 = System.Drawing.SystemColors.ActiveCaptionText;
-            this.kryptonLabel41.StateCommon.ShortText.Font = new System.Drawing.Font("Trebuchet MS", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.kryptonLabel41.TabIndex = 166;
-            this.kryptonLabel41.Values.Text = "Child Protection Plan";
-            // 
-            // stu_per_ChildProtectionPlan_chk
-            // 
-            this.stu_per_ChildProtectionPlan_chk.Location = new System.Drawing.Point(848, 112);
-            this.stu_per_ChildProtectionPlan_chk.Name = "stu_per_ChildProtectionPlan_chk";
-            this.stu_per_ChildProtectionPlan_chk.Size = new System.Drawing.Size(22, 16);
-            this.stu_per_ChildProtectionPlan_chk.TabIndex = 167;
-            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.CloseIntervalDelay = 10000;
-            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.Description = resources.GetString("resource.Description");
-            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.EnableToolTips = true;
-            this.stu_per_ChildProtectionPlan_chk.ToolTipValues.Heading = "Parental Responsibility";
-            this.stu_per_ChildProtectionPlan_chk.Values.Text = "";
             // 
             // CreateNewAdmission
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1347, 570);
+            this.ClientSize = new System.Drawing.Size(1349, 563);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.adm_stu_details_tbc);
             this.Controls.Add(this.kryptonToolStrip1);

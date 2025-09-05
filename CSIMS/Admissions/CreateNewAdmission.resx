@@ -396,7 +396,7 @@ This status determines access to sensitive student data, eligibility to receive 
 Only contacts marked with parental responsibility can access portals, receive consent forms, and be included in safeguarding workflows.
 Ensure this is accurate for compliance, safeguarding, and communication integrity.</value>
   </data>
-  <data name="resource.Description" xml:space="preserve">
+  <data name="resource.Description4" xml:space="preserve">
     <value>Indicates whether this contact has legal parental responsibility for the student.
 This status determines access to sensitive student data, eligibility to receive official communications, and authority to make decisions regarding the student’s welfare and education.
 Only contacts marked with parental responsibility can access portals, receive consent forms, and be included in safeguarding workflows.
